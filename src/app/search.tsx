@@ -12,13 +12,11 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { pet, suggestedNeeds, trip } from '@/data/mock';
-
-const careOptions = ['Overnight · sitter hosts', 'Overnight · sitter comes to you', 'Daytime care'];
+import { careTypes, getCareType, pet, suggestedNeeds, trip } from '@/data/mock';
 
 export default function CareSearch() {
-  const { needs, setNeeds } = useApp();
-  const [care, setCare] = useState(careOptions[0]);
+  const { needs, setNeeds, careType, setCareType } = useApp();
+  const care = getCareType(careType);
   const [newNeed, setNewNeed] = useState('');
 
   const removeNeed = (n: string) => setNeeds(needs.filter((x) => x !== n));
@@ -30,18 +28,18 @@ export default function CareSearch() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
-      <ScreenHeader title="Find overnight care" />
+      <ScreenHeader title={care.title} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Section title="Type of care">
           <View style={styles.wrap}>
-            {careOptions.map((c) => (
-              <Chip key={c} label={c} selected={care === c} onPress={() => setCare(c)} />
+            {careTypes.map((c) => (
+              <Chip key={c.id} label={c.label} selected={careType === c.id} onPress={() => setCareType(c.id)} />
             ))}
           </View>
         </Section>
 
         <Card padded={false}>
-          <Field icon="calendar-outline" label="Dates" value={trip.datesLabel} hint={`${trip.nights} nights`} />
+          <Field icon="calendar-outline" label="Dates" value={trip.datesLabel} hint={`${trip.nights} ${care.unit}`} />
           <View style={styles.hair} />
           <Field icon="location-outline" label="Area" value={trip.area} hint="Within 5 km" />
           <View style={styles.hair} />

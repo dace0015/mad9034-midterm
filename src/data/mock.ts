@@ -58,6 +58,16 @@ export const defaultNeeds = [
 
 export const suggestedNeeds = ['Sleeps in a crate', 'Slow introductions', 'Food motivated', 'Daily photo updates'];
 
+export type CareTypeId = 'hosts' | 'comes' | 'day';
+
+export const careTypes: { id: CareTypeId; label: string; title: string; unit: string }[] = [
+  { id: 'hosts', label: 'Overnight · sitter hosts', title: 'Find overnight care', unit: 'nights' },
+  { id: 'comes', label: 'Overnight · sitter comes to you', title: 'Find in-home care', unit: 'nights' },
+  { id: 'day', label: 'Daytime care', title: 'Find daytime care', unit: 'days' },
+];
+
+export const getCareType = (id: CareTypeId) => careTypes.find((c) => c.id === id) ?? careTypes[0];
+
 export const trip = {
   careType: 'Overnight · sitter hosts',
   startLabel: 'Fri, Dec 12',

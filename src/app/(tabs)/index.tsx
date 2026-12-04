@@ -12,7 +12,7 @@ import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, shadow, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet, user } from '@/data/mock';
+import { CareTypeId, getSitter, pet, user } from '@/data/mock';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -21,7 +21,7 @@ const greeting = () => {
   return 'Good evening';
 };
 
-const careTypes: { id: string; label: string; caption: string; icon: ComponentProps<typeof Ionicons>['name'] }[] = [
+const careOptions: { id: CareTypeId; label: string; caption: string; icon: ComponentProps<typeof Ionicons>['name'] }[] = [
   { id: 'hosts', label: 'Sitter hosts', caption: 'Overnight at their home', icon: 'home-outline' },
   { id: 'comes', label: 'Sitter comes to you', caption: 'Overnight at your home', icon: 'key-outline' },
   { id: 'day', label: 'Daytime care', caption: 'Drop-in or day stay', icon: 'sunny-outline' },
@@ -29,7 +29,7 @@ const careTypes: { id: string; label: string; caption: string; icon: ComponentPr
 
 export default function Home() {
   const insets = useSafeAreaInsets();
-  const { booking } = useApp();
+  const { booking, setCareType } = useApp();
 
   return (
     <ScrollView
@@ -84,8 +84,14 @@ export default function Home() {
 
       <Section title="What kind of care?">
         <View style={{ gap: space.sm }}>
-          {careTypes.map((c) => (
-            <Card key={c.id} onPress={() => router.push('/search')} accessibilityLabel={`${c.label}, ${c.caption}`}>
+          {careOptions.map((c) => (
+            <Card
+              key={c.id}
+              onPress={() => {
+                setCareType(c.id);
+                router.push('/search');
+              }}
+              accessibilityLabel={`${c.label}, ${c.caption}`}>
               <View style={styles.careRow}>
                 <View style={styles.careIcon}>
                   <Ionicons name={c.icon} size={22} color={colors.brandCoral} />

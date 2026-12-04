@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
 
-import { defaultNeeds, meetSlots } from '@/data/mock';
+import { CareTypeId, defaultNeeds, meetSlots } from '@/data/mock';
 
 export type MeetStatus = 'none' | 'requested' | 'confirmed' | 'completed';
 
@@ -15,6 +15,8 @@ type MeetGreet = {
 type Booking = { sitterId: string; reference: string };
 
 type AppState = {
+  careType: CareTypeId;
+  setCareType: (c: CareTypeId) => void;
   needs: string[];
   setNeeds: (n: string[]) => void;
   meet: MeetGreet | null;
@@ -29,12 +31,15 @@ type AppState = {
 const AppContext = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [careType, setCareType] = useState<CareTypeId>('hosts');
   const [needs, setNeeds] = useState<string[]>(defaultNeeds);
   const [meet, setMeet] = useState<MeetGreet | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
 
   const value = useMemo<AppState>(
     () => ({
+      careType,
+      setCareType,
       needs,
       setNeeds,
       meet,
@@ -45,12 +50,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       booking,
       confirmBooking: (sitterId) => setBooking({ sitterId, reference: 'PC-48213' }),
       resetDemo: () => {
+        setCareType('hosts');
         setNeeds(defaultNeeds);
         setMeet(null);
         setBooking(null);
       },
     }),
-    [needs, meet, booking]
+    [careType, needs, meet, booking]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

@@ -9,7 +9,8 @@ import { Chip } from '@/components/Chip';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SitterCard } from '@/components/SitterCard';
 import { colors, screenPadding, space } from '@/constants/theme';
-import { sitters, trip } from '@/data/mock';
+import { useApp } from '@/context/AppContext';
+import { getCareType, sitters, trip } from '@/data/mock';
 
 type FilterKey = 'available' | 'near' | 'anxious';
 const filterLabels: Record<FilterKey, string> = {
@@ -19,6 +20,7 @@ const filterLabels: Record<FilterKey, string> = {
 };
 
 export default function Results() {
+  const care = getCareType(useApp().careType);
   const [filters, setFilters] = useState<Record<FilterKey, boolean>>({ available: true, near: false, anxious: false });
   const toggle = (k: FilterKey) => setFilters((f) => ({ ...f, [k]: !f[k] }));
 
@@ -36,7 +38,7 @@ export default function Results() {
       <View style={styles.summary}>
         <Ionicons name="moon-outline" size={16} color={colors.textSecondary} />
         <AppText variant="bodySmall" color="textSecondary">
-          {trip.careType} · {trip.shortDates} · {trip.nights} nights
+          {care.label} · {trip.shortDates} · {trip.nights} {care.unit}
         </AppText>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters} style={{ flexGrow: 0, flexShrink: 0 }}>
