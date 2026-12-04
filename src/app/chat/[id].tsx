@@ -20,7 +20,7 @@ export default function Chat() {
   const [extra, setExtra] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const msgs = [...visibleMessages(s, meet?.status ?? 'completed', !!booking || !meet), ...extra];
+  const msgs = [...visibleMessages(s, meet?.status ?? 'completed', !!booking || !meet, meet?.message), ...extra];
 
   const send = () => {
     const text = draft.trim();

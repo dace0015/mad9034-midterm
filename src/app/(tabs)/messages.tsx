@@ -15,7 +15,7 @@ export default function Messages() {
   const insets = useSafeAreaInsets();
   const { meet, booking } = useApp();
   const sitter = meet ? getSitter(meet.sitterId) : null;
-  const msgs = sitter ? visibleMessages(sitter, meet?.status, !!booking) : [];
+  const msgs = sitter ? visibleMessages(sitter, meet?.status, !!booking, meet?.message) : [];
   const last = msgs[msgs.length - 1];
 
   return (

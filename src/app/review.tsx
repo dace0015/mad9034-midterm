@@ -12,12 +12,13 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet, priceFor, trip } from '@/data/mock';
+import { getSitter, pet, priceFor, stayFor, trip } from '@/data/mock';
 
 export default function ReviewAndPay() {
-  const { meet, needs, confirmBooking } = useApp();
+  const { meet, needs, confirmBooking, careType } = useApp();
   const s = getSitter(meet?.sitterId);
-  const p = priceFor(s);
+  const p = priceFor(s, careType);
+  const stay = stayFor(careType, s);
 
   const confirm = () => {
     confirmBooking(s.id);
@@ -32,7 +33,9 @@ export default function ReviewAndPay() {
         <Card style={styles.sitterRow}>
           <Photo uri={s.photo} style={styles.avatar} />
           <View style={{ flex: 1 }}>
-            <AppText variant="h5">Overnight stay with {s.firstName}</AppText>
+            <AppText variant="h5">
+              {stay.title} with {s.firstName}
+            </AppText>
             <AppText variant="bodySmall" color="textSecondary">
               {s.neighbourhood} · ★ {s.rating.toFixed(1)}
             </AppText>
@@ -41,8 +44,8 @@ export default function ReviewAndPay() {
 
         <Section title="Your stay">
           <Card style={{ gap: space.md }}>
-            <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${trip.nights} nights · drop-off Fri 5 pm, pick-up Sun 4 pm`} />
-            <IconRow icon="home-outline" label="Sitter hosts" value={`At ${s.firstName}'s home in ${s.neighbourhood}`} />
+            <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${stay.length} · ${stay.schedule}`} />
+            <IconRow icon="home-outline" label={stay.typeLabel} value={stay.where} />
           </Card>
         </Section>
 
@@ -66,7 +69,7 @@ export default function ReviewAndPay() {
 
         <Section title="Price details">
           <Card>
-            <PriceBreakdown sitter={s} />
+            <PriceBreakdown sitter={s} care={careType} />
           </Card>
         </Section>
 
@@ -90,7 +93,7 @@ export default function ReviewAndPay() {
         <View style={styles.policy}>
           <Ionicons name="shield-checkmark-outline" size={20} color={colors.sage} />
           <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
-            Free cancellation until Wed, Dec 9. After that, 50% of the nightly rate is refunded. Every stay includes
+            Free cancellation until Wed, Dec 9. After that, 50% of the {stay.unit === "day" ? "daily" : "nightly"} rate is refunded. Every stay includes
             PawConnect care protection.
           </AppText>
         </View>

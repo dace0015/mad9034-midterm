@@ -12,7 +12,7 @@ type MeetGreet = {
   comfortable: boolean;
 };
 
-type Booking = { sitterId: string; reference: string };
+type Booking = { sitterId: string; reference: string; careType: CareTypeId };
 
 type AppState = {
   careType: CareTypeId;
@@ -48,7 +48,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       confirmMeet: () => setMeet((m) => (m ? { ...m, status: 'confirmed' } : m)),
       completeMeet: (comfortable) => setMeet((m) => (m ? { ...m, status: 'completed', comfortable } : m)),
       booking,
-      confirmBooking: (sitterId) => setBooking({ sitterId, reference: 'PC-48213' }),
+      confirmBooking: (sitterId) => setBooking({ sitterId, reference: 'PC-48213', careType }),
       resetDemo: () => {
         setCareType('hosts');
         setNeeds(defaultNeeds);

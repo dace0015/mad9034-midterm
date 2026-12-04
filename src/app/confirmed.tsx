@@ -11,12 +11,14 @@ import { Photo } from '@/components/Photo';
 import { Divider, IconRow } from '@/components/Section';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet, priceFor, trip } from '@/data/mock';
+import { getSitter, pet, priceFor, stayFor, trip } from '@/data/mock';
 
 export default function BookingConfirmed() {
   const { booking } = useApp();
   const s = getSitter(booking?.sitterId);
-  const p = priceFor(s);
+  const care = booking?.careType ?? 'hosts';
+  const p = priceFor(s, care);
+  const stay = stayFor(care, s);
   const insets = useSafeAreaInsets();
   const pop = useState(() => new Animated.Value(0))[0];
 
@@ -36,7 +38,8 @@ export default function BookingConfirmed() {
           {"You're all set"}
         </AppText>
         <AppText variant="body" color="textSecondary" align="center">
-          {s.firstName} is looking forward to hosting {pet.name} and already has his care plan and routine.
+          {s.firstName} is looking forward to {care === 'comes' ? 'staying with' : 'hosting'} {pet.name} and already has his
+          care plan and routine.
         </AppText>
       </View>
 
@@ -51,8 +54,8 @@ export default function BookingConfirmed() {
           </View>
         </View>
         <Divider />
-        <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${trip.nights} nights · drop-off Fri 5 pm`} />
-        <IconRow icon="location-outline" label={`${s.firstName}'s home`} value={`48 Sunnyside Ave, ${s.neighbourhood}`} />
+        <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${stay.length} · ${stay.schedule}`} />
+        <IconRow icon="location-outline" label={stay.placeLabel} value={stay.address} />
         <IconRow icon="card-outline" label={`$${p.total} total`} value="Visa ending 4242" />
       </Card>
 

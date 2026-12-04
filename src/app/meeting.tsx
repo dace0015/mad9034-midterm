@@ -29,7 +29,7 @@ const steps: { key: MeetStatus; label: string }[] = [
 ];
 
 export default function MeetingDetails() {
-  const { meet, confirmMeet, completeMeet, booking } = useApp();
+  const { meet, confirmMeet, completeMeet, booking, careType } = useApp();
   const [checked, setChecked] = useState<string[]>([]);
   const [notComfortable, setNotComfortable] = useState(false);
 
@@ -174,7 +174,7 @@ export default function MeetingDetails() {
 
       {meet.status === 'completed' && meet.comfortable && !booking && (
         <BottomBar>
-          <Button label="Book this stay" onPress={() => router.push('/review')} />
+          <Button label={careType === 'day' ? 'Book daytime care' : 'Book this stay'} onPress={() => router.push('/review')} />
         </BottomBar>
       )}
     </View>

@@ -13,12 +13,14 @@ import { PriceBreakdown } from '@/components/PriceBreakdown';
 import { IconButton } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
+import { useApp } from '@/context/AppContext';
 import { getSitter, pet, priceFor, trip } from '@/data/mock';
 
 export default function SitterProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
-  const p = priceFor(s);
+  const { careType } = useApp();
+  const p = priceFor(s, careType);
   const insets = useSafeAreaInsets();
   const hasOtherDogs = s.home.some((h) => h.label.includes('dogs live'));
 
@@ -125,7 +127,7 @@ export default function SitterProfile() {
 
           <Section title="Price for your stay" caption={`${trip.datesLabel}`}>
             <Card>
-              <PriceBreakdown sitter={s} />
+              <PriceBreakdown sitter={s} care={careType} />
             </Card>
           </Section>
         </View>
@@ -136,7 +138,7 @@ export default function SitterProfile() {
           <View>
             <AppText variant="h4">${p.total} total</AppText>
             <AppText variant="caption" color="textSecondary">
-              {trip.shortDates} · {trip.nights} nights
+              {trip.shortDates} · {p.length}
             </AppText>
           </View>
           <Button

@@ -39,7 +39,7 @@ export default function CareSearch() {
         </Section>
 
         <Card padded={false}>
-          <Field icon="calendar-outline" label="Dates" value={trip.datesLabel} hint={`${trip.nights} ${care.unit}`} />
+          <Field icon="calendar-outline" label="Dates" value={trip.datesLabel} hint={care.length} />
           <View style={styles.hair} />
           <Field icon="location-outline" label="Area" value={trip.area} hint="Within 5 km" />
           <View style={styles.hair} />

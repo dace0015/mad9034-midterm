@@ -36,9 +36,9 @@ export default function Results() {
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
       <ScreenHeader title="Sitters near Glebe" />
       <View style={styles.summary}>
-        <Ionicons name="moon-outline" size={16} color={colors.textSecondary} />
+        <Ionicons name={care.id === 'day' ? 'sunny-outline' : 'moon-outline'} size={16} color={colors.textSecondary} />
         <AppText variant="bodySmall" color="textSecondary">
-          {care.label} · {trip.shortDates} · {trip.nights} {care.unit}
+          {care.label} · {trip.shortDates} · {care.length}
         </AppText>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters} style={{ flexGrow: 0, flexShrink: 0 }}>

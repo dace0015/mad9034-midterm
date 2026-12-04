@@ -40,6 +40,8 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 9. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
 10. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
 
+**Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
+
 ### Screens
 
 1. Splash · 2. Loading · 3. Home (Find care) · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide

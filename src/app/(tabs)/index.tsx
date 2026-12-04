@@ -72,7 +72,7 @@ export default function Home() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
             <Ionicons name="checkmark-circle" size={28} color={colors.success} />
             <View style={{ flex: 1 }}>
-              <AppText variant="h6">Upcoming stay with {getSitter(booking.sitterId).firstName}</AppText>
+              <AppText variant="h6">Upcoming booking with {getSitter(booking.sitterId).firstName}</AppText>
               <AppText variant="bodySmall" color="textSecondary">
                 Fri, Dec 12 – Sun, Dec 14
               </AppText>

@@ -11,7 +11,7 @@ import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { slotFor, useApp } from '@/context/AppContext';
-import { getSitter, pet, priceFor, trip } from '@/data/mock';
+import { getSitter, pet, priceFor, stayFor, trip } from '@/data/mock';
 
 export default function Bookings() {
   const insets = useSafeAreaInsets();
@@ -42,20 +42,23 @@ export default function Bookings() {
       )}
 
       {booking && (
-        <Section title="Upcoming stay">
+        <Section title="Upcoming">
           {(() => {
             const s = getSitter(booking.sitterId);
+            const stay = stayFor(booking.careType, s);
             return (
-              <Card padded={false} accessibilityLabel={`Stay with ${s.name}`}>
+              <Card padded={false} accessibilityLabel={`${stay.title} with ${s.name}`}>
                 <Photo uri={s.homePhoto} style={styles.cover} />
                 <View style={styles.body}>
                   <Badge label="Confirmed" tone="success" icon="checkmark-circle-outline" />
-                  <AppText variant="h4">Overnight stay with {s.firstName}</AppText>
-                  <AppText variant="bodySmall" color="textSecondary">
-                    {trip.datesLabel} · {trip.nights} nights
+                  <AppText variant="h4">
+                    {stay.title} with {s.firstName}
                   </AppText>
                   <AppText variant="bodySmall" color="textSecondary">
-                    {s.neighbourhood} · ${priceFor(s).total} total · {booking.reference}
+                    {trip.datesLabel} · {stay.length}
+                  </AppText>
+                  <AppText variant="bodySmall" color="textSecondary">
+                    {stay.placeLabel} · ${priceFor(s, booking.careType).total} total · {booking.reference}
                   </AppText>
                   <View style={styles.actions}>
                     <Button

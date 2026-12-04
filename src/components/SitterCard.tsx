@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radius, space } from '@/constants/theme';
-import { priceFor, Sitter, trip } from '@/data/mock';
+import { useApp } from '@/context/AppContext';
+import { priceFor, Sitter } from '@/data/mock';
 import { AppText } from './AppText';
 import { Badge } from './Badge';
 import { Card } from './Card';
@@ -11,12 +12,12 @@ import { Photo } from './Photo';
 type Props = { sitter: Sitter; onPress: () => void };
 
 export function SitterCard({ sitter, onPress }: Props) {
-  const p = priceFor(sitter);
+  const p = priceFor(sitter, useApp().careType);
   return (
     <Card
       onPress={onPress}
       padded={false}
-      accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${sitter.distanceKm} kilometres, rated ${sitter.rating}, $${p.total} total for ${trip.nights} nights`}>
+      accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${sitter.distanceKm} kilometres, rated ${sitter.rating}, $${p.total} total for ${p.length}`}>
       <Photo uri={sitter.photo} style={styles.photo} />
       <View style={styles.body}>
         <View style={styles.top}>
@@ -41,7 +42,7 @@ export function SitterCard({ sitter, onPress }: Props) {
         <View style={styles.priceRow}>
           <AppText variant="h4">${p.total} total</AppText>
           <AppText variant="bodySmall" color="textSecondary">
-            · {trip.nights} nights, fees included
+            · {p.length}, fees included
           </AppText>
         </View>
       </View>
