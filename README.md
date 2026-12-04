@@ -150,13 +150,13 @@ src/
     search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
     meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx,
     pet.tsx (Milo's profile), stay.tsx (stay updates), style-guide.tsx
-assets/
-  screenshots/      README screenshots
-  video/            Scenario 1 walkthrough (MP4)
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
   constants/theme.ts  Design tokens
   context/          App state (dates, area, Milo's profile and needs, meet-and-greet and booking status)
   data/             Mock data (no backend)
+assets/
+  screenshots/      README screenshots
+  video/            Scenario 1 walkthrough (MP4)
 ```
 
 ---
