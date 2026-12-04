@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
@@ -15,11 +15,12 @@ import { colors, screenPadding, space } from '@/constants/theme';
 import { MeetFeeling, MeetStatus, slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet } from '@/data/mock';
 
-const checklistItems = [
-  "Bring Milo's favourite treats",
-  'Bring his blanket so the home smells familiar',
-  'Let Milo approach on his own terms',
-  'Ask about the evening walk route',
+/** Reminders to read before the visit (not a to-do list, nothing to tick off). */
+const prepTips: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }[] = [
+  { icon: 'heart-outline', text: "Bring Milo's favourite treats" },
+  { icon: 'bed-outline', text: 'Bring his blanket so the home smells familiar' },
+  { icon: 'paw-outline', text: 'Let Milo approach on his own terms' },
+  { icon: 'walk-outline', text: 'Ask about the evening walk route' },
 ];
 
 const steps: { key: MeetStatus; label: string }[] = [
@@ -30,7 +31,6 @@ const steps: { key: MeetStatus; label: string }[] = [
 
 export default function MeetingDetails() {
   const { meet, confirmMeet, booking, meetUpdate, clearMeetUpdate } = useApp();
-  const [checked, setChecked] = useState<string[]>([]);
 
   // Erin is already looking at it, so the sitter's reply isn't "new" for the Bookings badge.
   useEffect(() => {
@@ -52,7 +52,6 @@ export default function MeetingDetails() {
   const s = getSitter(meet.sitterId);
   const slot = slotFor(meet.slotId);
   const stepIndex = steps.findIndex((x) => x.key === meet.status);
-  const toggle = (item: string) => setChecked((c) => (c.includes(item) ? c.filter((x) => x !== item) : [...c, item]));
 
   const statusBadge =
     meet.status === 'requested' ? (
@@ -117,24 +116,16 @@ export default function MeetingDetails() {
         </Section>
 
         {meet.status === 'confirmed' && (
-          <Section title="Prep checklist" caption="Small things that help an anxious dog feel safe.">
+          <Section title="Before you go" caption="Small things that help an anxious dog feel safe.">
             <Card padded={false}>
-              {checklistItems.map((item, i) => {
-                const on = checked.includes(item);
-                return (
-                  <Pressable
-                    key={item}
-                    onPress={() => toggle(item)}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: on }}
-                    style={[styles.checkRow, i > 0 && styles.checkBorder]}>
-                    <Ionicons name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? colors.sage : colors.textTertiary} />
-                    <AppText variant="bodySmall" style={{ flex: 1 }}>
-                      {item}
-                    </AppText>
-                  </Pressable>
-                );
-              })}
+              {prepTips.map((tip, i) => (
+                <View key={tip.text} style={[styles.tipRow, i > 0 && styles.tipBorder]}>
+                  <Ionicons name={tip.icon} size={20} color={colors.sage} />
+                  <AppText variant="bodySmall" style={{ flex: 1 }}>
+                    {tip.text}
+                  </AppText>
+                </View>
+              ))}
             </Card>
           </Section>
         )}
@@ -228,8 +219,8 @@ const styles = StyleSheet.create({
   dotDone: { backgroundColor: colors.success, borderColor: colors.success },
   line: { position: 'absolute', top: 11, left: '50%', right: '-50%', height: 2, backgroundColor: colors.border },
   lineDone: { backgroundColor: colors.success },
-  checkRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, minHeight: 52 },
-  checkBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  tipRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, minHeight: 52 },
+  tipBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   fit: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   notes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space.xxs },
 });
