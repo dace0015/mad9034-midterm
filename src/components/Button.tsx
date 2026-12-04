@@ -62,7 +62,12 @@ export function Button({
         {icon && (
           <Ionicons name={icon} size={18} color={disabled ? colors.textTertiary : colors[p.text]} />
         )}
-        <AppText variant={size === 'small' ? 'label' : 'button'} color={disabled ? 'textTertiary' : p.text}>
+        <AppText
+          variant={size === 'small' ? 'label' : 'button'}
+          color={disabled ? 'textTertiary' : p.text}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.85}>
           {label}
         </AppText>
       </View>

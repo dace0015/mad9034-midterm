@@ -1,12 +1,137 @@
-import { View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
-import { colors } from '@/constants/theme';
+import { Badge } from '@/components/Badge';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { Photo } from '@/components/Photo';
+import { Section } from '@/components/Section';
+import { colors, radius, screenPadding, space } from '@/constants/theme';
+import { slotFor, useApp } from '@/context/AppContext';
+import { getSitter, pet, priceFor, trip } from '@/data/mock';
 
 export default function Bookings() {
+  const insets = useSafeAreaInsets();
+  const { booking, meet } = useApp();
+  const empty = !booking && !meet;
+
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.ivory }}>
-      <AppText variant="h3">Bookings</AppText>
-    </View>
+    <ScrollView
+      style={{ backgroundColor: colors.ivory }}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.md }]}>
+      <AppText variant="h1" accessibilityRole="header">
+        Bookings
+      </AppText>
+
+      {empty && (
+        <View style={styles.empty}>
+          <View style={styles.emptyIcon}>
+            <Ionicons name="calendar-outline" size={36} color={colors.brandCoral} />
+          </View>
+          <AppText variant="h4" align="center">
+            No bookings yet
+          </AppText>
+          <AppText variant="body" color="textSecondary" align="center">
+            When you book a meet-and-greet or a stay for {pet.name}, it will show up here.
+          </AppText>
+          <Button label="Find care" onPress={() => router.navigate('/search')} style={{ alignSelf: 'stretch' }} />
+        </View>
+      )}
+
+      {booking && (
+        <Section title="Upcoming stay">
+          {(() => {
+            const s = getSitter(booking.sitterId);
+            return (
+              <Card padded={false} accessibilityLabel={`Stay with ${s.name}`}>
+                <Photo uri={s.homePhoto} style={styles.cover} />
+                <View style={styles.body}>
+                  <Badge label="Confirmed" tone="success" icon="checkmark-circle-outline" />
+                  <AppText variant="h4">Overnight stay with {s.firstName}</AppText>
+                  <AppText variant="bodySmall" color="textSecondary">
+                    {trip.datesLabel} · {trip.nights} nights
+                  </AppText>
+                  <AppText variant="bodySmall" color="textSecondary">
+                    {s.neighbourhood} · ${priceFor(s).total} total · {booking.reference}
+                  </AppText>
+                  <View style={styles.actions}>
+                    <Button
+                      label="Message"
+                      size="small"
+                      variant="outline"
+                      icon="chatbubble-ellipses-outline"
+                      onPress={() => router.push({ pathname: '/chat/[id]', params: { id: s.id } })}
+                      style={{ flex: 1 }}
+                    />
+                    <Button
+                      label="Care plan"
+                      size="small"
+                      variant="secondary"
+                      icon="document-text-outline"
+                      onPress={() => router.push('/(tabs)/profile')}
+                      style={{ flex: 1 }}
+                    />
+                  </View>
+                </View>
+              </Card>
+            );
+          })()}
+        </Section>
+      )}
+
+      {meet && (
+        <Section title={meet.status === 'completed' ? 'Past' : 'Meet-and-greet'}>
+          {(() => {
+            const s = getSitter(meet.sitterId);
+            const slot = slotFor(meet.slotId);
+            const badge =
+              meet.status === 'completed' ? (
+                <Badge label="Completed" tone="sage" icon="checkmark-done-outline" />
+              ) : meet.status === 'confirmed' ? (
+                <Badge label="Confirmed" tone="success" />
+              ) : (
+                <Badge label="Requested" tone="warning" icon="time-outline" />
+              );
+            return (
+              <Card onPress={() => router.push('/meeting')} accessibilityLabel={`Meet-and-greet with ${s.name}`}>
+                <View style={styles.row}>
+                  <Photo uri={s.photo} style={styles.avatar} />
+                  <View style={{ flex: 1, gap: 4 }}>
+                    {badge}
+                    <AppText variant="h5">Meet-and-greet with {s.firstName}</AppText>
+                    <AppText variant="bodySmall" color="textSecondary">
+                      {slot.day} · {slot.time}
+                    </AppText>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
+                </View>
+              </Card>
+            );
+          })()}
+        </Section>
+      )}
+    </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  content: { paddingHorizontal: screenPadding, paddingBottom: space.xxxl, gap: space.xl },
+  empty: { alignItems: 'center', gap: space.sm, paddingTop: space.xxl },
+  emptyIcon: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: colors.coralTint,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space.xs,
+  },
+  cover: { width: '100%', height: 140, borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card },
+  body: { padding: space.md, gap: space.xxs + 2 },
+  actions: { flexDirection: 'row', gap: space.xs, marginTop: space.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  avatar: { width: 56, height: 56, borderRadius: 28 },
+});

@@ -277,9 +277,9 @@ export const priceFor = (s: Sitter, nights = trip.nights) => {
 };
 
 export const meetSlots = [
+  { id: 'c', day: 'Sat, Dec 5', time: '11:00 am' },
   { id: 'a', day: 'Tue, Dec 8', time: '6:00 pm' },
   { id: 'b', day: 'Wed, Dec 9', time: '5:30 pm' },
-  { id: 'c', day: 'Sat, Dec 5', time: '11:00 am' },
 ];
 
 export const defaultMeetMessage = (sitterFirst: string) =>

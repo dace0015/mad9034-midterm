@@ -17,7 +17,7 @@ export function Logo({ variant = 'full', color = 'coral', size = 40 }: Props) {
   const wordColor = color === 'coral' ? colors.text : colors.ivory;
 
   const pin = (
-    <Svg width={size} height={size} viewBox="0 0 52 52" accessibilityElementsHidden>
+    <Svg width={size} height={size} viewBox="0 0 52 52">
       <Path d="M26 47 C26 47 10 31 10 20 A16 16 0 0 1 42 20 C42 31 26 47 26 47 Z" fill={pinFill} />
       <Ellipse cx="26" cy="24" rx="5" ry="4.2" fill={pawFill} />
       <Circle cx="20" cy="18" r="2.2" fill={pawFill} />

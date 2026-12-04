@@ -1,0 +1,89 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { Photo } from '@/components/Photo';
+import { Divider, IconRow } from '@/components/Section';
+import { colors, screenPadding, space } from '@/constants/theme';
+import { useApp } from '@/context/AppContext';
+import { getSitter, pet, priceFor, trip } from '@/data/mock';
+
+export default function BookingConfirmed() {
+  const { booking } = useApp();
+  const s = getSitter(booking?.sitterId);
+  const p = priceFor(s);
+  const insets = useSafeAreaInsets();
+  const pop = useState(() => new Animated.Value(0))[0];
+
+  useEffect(() => {
+    Animated.spring(pop, { toValue: 1, friction: 5, tension: 80, useNativeDriver: true }).start();
+  }, [pop]);
+
+  return (
+    <ScrollView
+      style={{ backgroundColor: colors.ivory }}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.xl }]}>
+      <View style={styles.hero}>
+        <Animated.View style={[styles.check, { transform: [{ scale: pop }] }]}>
+          <Ionicons name="checkmark" size={48} color={colors.white} />
+        </Animated.View>
+        <AppText variant="h1" align="center" accessibilityRole="header">
+          {"You're all set"}
+        </AppText>
+        <AppText variant="body" color="textSecondary" align="center">
+          {s.firstName} is looking forward to hosting {pet.name} and already has his care plan and routine.
+        </AppText>
+      </View>
+
+      <Card style={{ gap: space.md }}>
+        <View style={styles.sitterRow}>
+          <Photo uri={s.photo} style={styles.avatar} />
+          <View style={{ flex: 1 }}>
+            <AppText variant="h5">{s.name}</AppText>
+            <AppText variant="bodySmall" color="textSecondary">
+              Booking {booking?.reference ?? 'PC-48213'}
+            </AppText>
+          </View>
+        </View>
+        <Divider />
+        <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${trip.nights} nights · drop-off Fri 5 pm`} />
+        <IconRow icon="location-outline" label={`${s.firstName}'s home`} value={`48 Sunnyside Ave, ${s.neighbourhood}`} />
+        <IconRow icon="card-outline" label={`$${p.total} total`} value="Visa ending 4242" />
+      </Card>
+
+      <View style={{ gap: space.sm }}>
+        <Button label="View booking" onPress={() => router.replace('/(tabs)/bookings')} />
+        <Button
+          label={`Message ${s.firstName}`}
+          variant="outline"
+          icon="chatbubble-ellipses-outline"
+          onPress={() => {
+            router.replace('/(tabs)/messages');
+            router.push({ pathname: '/chat/[id]', params: { id: s.id } });
+          }}
+        />
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { paddingHorizontal: screenPadding, gap: space.xl },
+  hero: { alignItems: 'center', gap: space.sm },
+  check: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: colors.success,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space.sm,
+  },
+  sitterRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  avatar: { width: 52, height: 52, borderRadius: 26 },
+});

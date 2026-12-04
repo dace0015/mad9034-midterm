@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { colors, space } from '@/constants/theme';
@@ -11,8 +11,8 @@ import { Logo } from './Logo';
  */
 export function IntroScreens({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<'splash' | 'loading'>('splash');
-  const fade = useRef(new Animated.Value(1)).current;
-  const pulse = useRef(new Animated.Value(0)).current;
+  const fade = useState(() => new Animated.Value(1))[0];
+  const pulse = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase('loading'), 1400);

@@ -6,11 +6,15 @@ import { colors, fonts } from '@/constants/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-const icon =
-  (outline: IconName, filled: IconName) =>
-  ({ focused }: { focused: boolean }) => (
-    <Ionicons name={focused ? filled : outline} size={24} color={focused ? colors.primary : colors.textSecondary} />
-  );
+function TabIcon({ focused, outline, filled }: { focused: boolean; outline: IconName; filled: IconName }) {
+  return <Ionicons name={focused ? filled : outline} size={24} color={focused ? colors.primary : colors.textSecondary} />;
+}
+
+// Outline icon when inactive, filled icon when active (per the style guide).
+const icon = (outline: IconName, filled: IconName) => {
+  const render = ({ focused }: { focused: boolean }) => <TabIcon focused={focused} outline={outline} filled={filled} />;
+  return render;
+};
 
 export default function TabLayout() {
   return (
