@@ -7,11 +7,13 @@ import { datesInfo, distanceTo, getArea, homeArea } from '@/data/trip';
  * Reads the care type, dates and area Erin picked in Care search.
  */
 export function useTrip() {
-  const { dates, areaId, careType } = useApp();
+  const { dates, datesChosen, areaId, careType } = useApp();
   const info = datesInfo(dates);
   const area = getArea(areaId);
   return {
     dates,
+    /** False until Erin has picked (or accepted) her dates; show nightly rates instead of totals. */
+    datesChosen,
     info,
     area,
     isHome: areaId === homeArea,

@@ -18,7 +18,7 @@ import { careTypes, getCareType, pet, suggestedNeeds } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 
 export default function CareSearch() {
-  const { needs, setNeeds, careType, setCareType, dates, setDates, areaId, setAreaId } = useApp();
+  const { needs, setNeeds, careType, setCareType, dates, setDates, confirmDates, areaId, setAreaId } = useApp();
   const care = getCareType(careType);
   const trip = useTrip();
   const [newNeed, setNewNeed] = useState('');
@@ -94,7 +94,12 @@ export default function CareSearch() {
         </Section>
       </ScrollView>
       <BottomBar aboveTabBar>
-        <Button label="Show sitters" icon="search" onPress={() => router.push('/results')} />
+        <Button label="Show sitters" icon="search" onPress={() => {
+            // Showing sitters accepts the dates on screen, even if Erin kept the default weekend.
+            confirmDates();
+            router.push('/results');
+          }}
+        />
       </BottomBar>
 
       <DatePickerSheet

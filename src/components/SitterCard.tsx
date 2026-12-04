@@ -19,7 +19,9 @@ export function SitterCard({ sitter, onPress }: Props) {
     <Card
       onPress={onPress}
       padded={false}
-      accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${km} kilometres, rated ${sitter.rating}, $${p.total} total for ${p.length}`}>
+      accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${km} kilometres, rated ${sitter.rating}, ${
+        trip.datesChosen ? `$${p.total} total for ${p.length}` : `$${p.rate} per ${p.unit}`
+      }`}>
       <Photo uri={sitter.photo} style={styles.photo} />
       <View style={styles.body}>
         <View style={styles.top}>
@@ -41,12 +43,24 @@ export function SitterCard({ sitter, onPress }: Props) {
           <Badge label="Verified" icon="shield-checkmark-outline" />
           <Badge label={sitter.experienceBadge} tone={sitter.anxiousDogExperience ? 'coral' : 'neutral'} />
         </View>
-        <View style={styles.priceRow}>
-          <AppText variant="h4">${p.total} total</AppText>
-          <AppText variant="bodySmall" color="textSecondary">
-            · {p.length}, fees included
-          </AppText>
-        </View>
+        {trip.datesChosen ? (
+          <View style={styles.priceRow}>
+            <AppText variant="h4">${p.total} total</AppText>
+            <AppText variant="bodySmall" color="textSecondary">
+              · {p.length}, fees included
+            </AppText>
+          </View>
+        ) : (
+          // No dates yet (browsing from Home): show the rate, not a made-up total.
+          <View style={styles.priceRow}>
+            <AppText variant="h4">
+              ${p.rate} / {p.unit}
+            </AppText>
+            <AppText variant="bodySmall" color="textSecondary">
+              · add dates for a total
+            </AppText>
+          </View>
+        )}
       </View>
     </Card>
   );

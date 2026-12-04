@@ -59,7 +59,8 @@ export default function FindSitter() {
         </ScrollView>
 
         <AppText variant="caption" color="textSecondary">
-          {matches.length} {matches.length === 1 ? 'sitter' : 'sitters'} · prices for {care.label.toLowerCase()}, {trip.info.shortDates}
+          {matches.length} {matches.length === 1 ? 'sitter' : 'sitters'} ·{' '}
+          {trip.datesChosen ? `prices for ${care.label.toLowerCase()}, ${trip.info.shortDates}` : `rates for ${care.label.toLowerCase()}`}
         </AppText>
 
         {matches.length === 0 ? (

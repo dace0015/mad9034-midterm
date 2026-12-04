@@ -7,7 +7,6 @@ import {
   dayLabel,
   daysInMonth,
   datesInfo,
-  defaultDates,
   firstBookableDay,
   firstWeekday,
   isValidRange,
@@ -19,7 +18,8 @@ import { Sheet } from './Sheet';
 
 type Props = {
   visible: boolean;
-  value: Dates;
+  /** Current dates, or null to open with nothing selected (Erin hasn't picked any yet). */
+  value: Dates | null;
   /** Overnight care needs a start and a later end; daytime care can be one day. */
   overnight: boolean;
   onClose: () => void;
@@ -30,8 +30,8 @@ const weekHeader = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 /** Calendar sheet for picking stay dates in December 2026. Tap a first day, then a last day. */
 export function DatePickerSheet({ visible, value, overnight, onClose, onDone }: Props) {
-  const [start, setStart] = useState<number | null>(value.start);
-  const [end, setEnd] = useState<number | null>(value.end);
+  const [start, setStart] = useState<number | null>(value?.start ?? null);
+  const [end, setEnd] = useState<number | null>(value?.end ?? null);
 
   const tap = (d: number) => {
     if (start === null || end !== null) {
@@ -64,8 +64,8 @@ export function DatePickerSheet({ visible, value, overnight, onClose, onDone }: 
       visible={visible}
       onClose={onClose}
       onShow={() => {
-        setStart(value.start);
-        setEnd(value.end);
+        setStart(value?.start ?? null);
+        setEnd(value?.end ?? null);
       }}
       title="When do you need care?"
       subtitle={overnight ? 'Tap the drop-off day, then the pick-up day.' : 'Tap the first day, then the last day.'}>
@@ -121,11 +121,11 @@ export function DatePickerSheet({ visible, value, overnight, onClose, onDone }: 
 
       <View style={styles.actions}>
         <Button
-          label="Reset"
+          label="Clear"
           variant="ghost"
           onPress={() => {
-            setStart(defaultDates.start);
-            setEnd(defaultDates.end);
+            setStart(null);
+            setEnd(null);
           }}
           style={{ flex: 1 }}
         />

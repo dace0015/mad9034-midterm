@@ -26,7 +26,14 @@ type AppState = {
   setCareType: (c: CareTypeId) => void;
   /** Stay dates (days in December 2026). Default: Erin's weekend, Fri Dec 11 – Sun Dec 13. */
   dates: Dates;
+  /** Picking dates also marks them as chosen. */
   setDates: (d: Dates) => void;
+  /**
+   * False until Erin picks dates (calendar) or accepts them in Care search ("Show sitters").
+   * Until then, sitters reached from Home show nightly rates and ask her to add dates.
+   */
+  datesChosen: boolean;
+  confirmDates: () => void;
   /** Area to search from. Default: Erin's home, Glebe. */
   areaId: AreaId;
   setAreaId: (a: AreaId) => void;
@@ -48,7 +55,8 @@ const AppContext = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [careType, setCareTypeState] = useState<CareTypeId>('hosts');
-  const [dates, setDates] = useState<Dates>(defaultDates);
+  const [dates, setDatesState] = useState<Dates>(defaultDates);
+  const [datesChosen, setDatesChosen] = useState(false);
   const [areaId, setAreaId] = useState<AreaId>(homeArea);
   const [needs, setNeeds] = useState<string[]>(defaultNeeds);
   const [meet, setMeet] = useState<MeetGreet | null>(null);
@@ -72,10 +80,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // Overnight care needs at least one night, so stretch a single-day range.
       setCareType: (c) => {
         setCareTypeState(c);
-        if (c !== 'day') setDates((d) => (d.end > d.start ? d : { start: d.start, end: Math.min(d.start + 1, 31) }));
+        if (c !== 'day') setDatesState((d) => (d.end > d.start ? d : { start: d.start, end: Math.min(d.start + 1, 31) }));
       },
       dates,
-      setDates,
+      setDates: (d) => {
+        setDatesState(d);
+        setDatesChosen(true);
+      },
+      datesChosen,
+      confirmDates: () => setDatesChosen(true),
       areaId,
       setAreaId,
       needs,
@@ -91,7 +104,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       confirmBooking: (sitterId, skippedMeet) => setBooking({ sitterId, reference: 'PC-48213', careType, dates, areaId, skippedMeet }),
       resetDemo: () => {
         setCareTypeState('hosts');
-        setDates(defaultDates);
+        setDatesState(defaultDates);
+        setDatesChosen(false);
         setAreaId(homeArea);
         setNeeds(defaultNeeds);
         setMeet(null);
@@ -99,7 +113,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setMeetUpdate(false);
       },
     }),
-    [careType, dates, areaId, needs, meet, booking, meetUpdate]
+    [careType, dates, datesChosen, areaId, needs, meet, booking, meetUpdate]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

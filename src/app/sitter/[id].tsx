@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -9,6 +9,7 @@ import { Badge } from '@/components/Badge';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { DatePickerSheet } from '@/components/DatePickerSheet';
 import { Photo } from '@/components/Photo';
 import { PriceBreakdown } from '@/components/PriceBreakdown';
 import { IconButton } from '@/components/ScreenHeader';
@@ -21,7 +22,9 @@ import { useTrip } from '@/hooks/useTrip';
 export default function SitterProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
-  const { careType } = useApp();
+  const { careType, setDates } = useApp();
+  const [pickingDates, setPickingDates] = useState(false);
+  const rateUnit = careType === 'day' ? 'day' : 'night';
   const trip = useTrip();
   const p = trip.price(s);
   const insets = useSafeAreaInsets();
@@ -129,11 +132,22 @@ export default function SitterProfile() {
             ))}
           </Section>
 
-          <Section title="Price for your stay" caption={trip.info.datesLabel}>
-            <Card>
-              <PriceBreakdown sitter={s} care={careType} dates={trip.dates} />
-            </Card>
-          </Section>
+          {trip.datesChosen ? (
+            <Section title="Price for your stay" caption={trip.info.datesLabel}>
+              <Card>
+                <PriceBreakdown sitter={s} care={careType} dates={trip.dates} />
+              </Card>
+            </Section>
+          ) : (
+            <Section title="Price" caption="Add your dates to see the total for your stay, fees included.">
+              <Card style={{ gap: space.md }}>
+                <AppText variant="h4">
+                  ${p.rate} / {rateUnit}
+                </AppText>
+                <Button label="Add dates" icon="calendar-outline" variant="outline" onPress={() => setPickingDates(true)} />
+              </Card>
+            </Section>
+          )}
         </View>
       </Animated.ScrollView>
 
@@ -150,27 +164,60 @@ export default function SitterProfile() {
       </View>
 
       <BottomBar>
-        <View style={styles.barRow}>
-          <AppText variant="h4">${p.total} total</AppText>
-          <AppText variant="caption" color="textSecondary">
-            {trip.info.shortDates} · {p.length}
-          </AppText>
-        </View>
-        <View style={styles.barButtons}>
-          {/* Booking straight away is allowed, but the meet-and-greet stays the recommended path. */}
-          <Button
-            label="Book now"
-            variant="outline"
-            onPress={() => router.push({ pathname: '/review', params: { id: s.id } })}
-            style={{ flex: 1, paddingHorizontal: space.sm }}
-          />
-          <Button
-            label="Request meet-and-greet"
-            onPress={() => router.push({ pathname: '/meet/[id]', params: { id: s.id } })}
-            style={{ flex: 1.7, paddingHorizontal: space.sm }}
-          />
-        </View>
+        {trip.datesChosen ? (
+          <>
+            <View style={styles.barRow}>
+              <AppText variant="h4">${p.total} total</AppText>
+              <AppText variant="caption" color="textSecondary" style={{ flex: 1 }}>
+                {trip.info.shortDates} · {p.length}
+              </AppText>
+              <Pressable onPress={() => setPickingDates(true)} accessibilityRole="button" accessibilityLabel="Change dates" hitSlop={12}>
+                <AppText variant="label" color="primary">
+                  Change
+                </AppText>
+              </Pressable>
+            </View>
+            <View style={styles.barButtons}>
+              {/* Booking straight away is allowed, but the meet-and-greet stays the recommended path. */}
+              <Button
+                label="Book now"
+                variant="outline"
+                onPress={() => router.push({ pathname: '/review', params: { id: s.id } })}
+                style={{ flex: 1, paddingHorizontal: space.sm }}
+              />
+              <Button
+                label="Request meet-and-greet"
+                onPress={() => router.push({ pathname: '/meet/[id]', params: { id: s.id } })}
+                style={{ flex: 1.7, paddingHorizontal: space.sm }}
+              />
+            </View>
+          </>
+        ) : (
+          // Reached from Home without picking dates: ask for them before showing a total.
+          <View style={styles.barButtons}>
+            <View style={{ flex: 1 }}>
+              <AppText variant="h4">
+                ${p.rate} / {rateUnit}
+              </AppText>
+              <AppText variant="caption" color="textSecondary">
+                Add dates for the total
+              </AppText>
+            </View>
+            <Button label="Add dates" icon="calendar-outline" onPress={() => setPickingDates(true)} style={{ flex: 1.2 }} />
+          </View>
+        )}
       </BottomBar>
+
+      <DatePickerSheet
+        visible={pickingDates}
+        value={trip.datesChosen ? trip.dates : null}
+        overnight={careType !== 'day'}
+        onClose={() => setPickingDates(false)}
+        onDone={(d) => {
+          setDates(d);
+          setPickingDates(false);
+        }}
+      />
     </View>
   );
 }
