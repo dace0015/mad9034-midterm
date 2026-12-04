@@ -1,0 +1,166 @@
+# PawConnect — Project Brief for Claude Code
+
+This file gives you (Claude Code) the full context for this project. Read it fully before doing anything. It was written together with the student in a planning chat; every design decision below is theirs and already approved.
+
+## Who you're working with
+
+- A UX design student (course MAD9034 – UX Design) who is **new to Claude and new to React Native**.
+- **Deadline: Friday, December 4, 2026.** Speed matters, but quality and a working flow matter more.
+- Keep explanations short and plain-language. Before each step, say in one or two sentences what you're about to do and why. After each screen, tell them exactly how to check it on their phone.
+- Never assume they know terminal or Git commands — tell them what to run, or run it yourself and explain what happened.
+
+## The assignment (Mid-Term: Prototype, 20% of final grade)
+
+Course page: https://mad9034.vercel.app/deliverables/major-project/6-midterm-prototype/
+
+The course explicitly allows the prototype to be "built with your AI coding agent of choice, delivered as a clickable prototype," and allows the style guide to live "in your coded prototype." The professor approved a React Native build as long as it represents **Scenario 1** with the primary persona, Erin.
+
+Requirements this build must satisfy:
+
+1. **Brand identity:** primary logo (+ compact version), splash screen and loading screen using the logo and theme, accessible contrast.
+2. **Visual style definition (shown in-app on a Style Guide screen):** colors with hex values (primary, secondary, accent, neutrals, success/warning/error, interaction states), WCAG contrast; font pair with H1–H6, body, caption, label rules; UI styles for buttons (default, pressed, disabled), inputs, cards, modals, nav bar, tab bar, icon style, spacing/grid rules.
+3. **High-fidelity screens:** splash, loading, home, one main feature flow (3–5+ screens) for Scenario 1, plus supporting screens.
+4. **Guiding user flow:** exploring content, moving between sections, doing in-app actions, screens changing based on user choices, realistic task.
+5. Consistent color, typography, spacing and components throughout.
+
+Submission: a GitHub repo to the professor.
+
+## Project background (from the student's research, Assignments 1–5)
+
+**PawConnect** is a pet-care marketplace connecting pet owners with pet sitters — either the sitter hosts the pet, or the sitter comes to the owner's home. Based on interview themes, it **prioritizes care and safety over price**. Competitors (Rover, Pawshake, Bark, PetBacker, Trusted Housesitters) feel dated; PawConnect should feel **modern, "Apple modern"** — sleek but approachable, not luxurious. Inspiration: Airbnb, Swimply, Turo, ResortPass (white space, one confident brand color, soft rounded cards, big photos).
+
+**Primary persona — Erin Parker:** 42, Ottawa, Communications Coordinator (full-time), lives with her partner and her dog **Milo, a 7-year-old rescue (beagle mix) who is anxious around unfamiliar people**. Comfortable with apps, reads reviews. Personality: caring, protective, cautious, conscientious.
+- Quote: "I need to know that whoever looks after my dog understands his needs and will keep me updated while I'm away."
+- Goals: safe personalized care that respects Milo's temperament and routine; freedom to travel/work; feel comfortable leaving him with someone.
+- Frustrations: (1) stressful when trusted friends/family are unavailable, (2) hard to judge if an unfamiliar sitter can handle Milo's needs, (3) comparing caregivers is time-consuming when services, **pricing**, availability and expectations aren't presented consistently.
+
+**Secondary persona — Liam Carter:** 34, Ottawa, freelance graphic designer and pet sitter (2 dogs of his own). Use him as one of the sitters in the data.
+
+**Scenario 1 — Finding overnight care (THE flow to build):** Erin has a weekend trip; her usual relatives can't help. She needs an experienced overnight sitter who will follow Milo's routine.
+Tasks: 1) search for overnight care on her dates, 2) provide Milo's routine and anxiety needs, 3) narrow results by availability, location and relevant experience, 4) compare sitter profiles, reviews and **total prices**, 5) contact a promising sitter and arrange a **meet-and-greet**, 6) confirm Milo is comfortable and complete the booking.
+Resolution: after a positive meet-and-greet, Erin books a sitter who understands Milo's routine and knows the care plan and total cost before leaving.
+
+**Information architecture (4 tabs):** Find care · Bookings · Messages · Profile. Meet-and-greets come before any stay is booked.
+
+## Tech stack
+
+- **Expo** (latest SDK) with **Expo Router** (file-based routing, tab layout), **TypeScript**.
+- Fonts: `@expo-google-fonts/plus-jakarta-sans` and `@expo-google-fonts/inter` via `expo-font`.
+- Icons: `@expo/vector-icons` — use **Ionicons outline** style consistently (filled variant only for the active tab).
+- SVG logo: `react-native-svg`.
+- Splash: `expo-splash-screen` (native splash = coral background + logo), then an in-app animated loading screen.
+- **No backend.** All data is mock data in local files. Keep app state (selected sitter, booking status, meet-and-greet status) in a simple React Context so the flow feels real (e.g. the new booking appears in the Bookings tab).
+- **Light mode only.**
+- The student tests with **Expo Go** on their phone (`npx expo start`, scan the QR code).
+- Machine: macOS, Node, VS Code, Git installed, GitHub account exists.
+
+If `create-expo-app` refuses to run because this folder isn't empty (it contains this CLAUDE.md), scaffold into a temporary subfolder and move the files up, keeping this CLAUDE.md.
+
+## Brand
+
+### Colors (all contrast-checked)
+
+| Token | Hex | Use |
+|---|---|---|
+| `brandCoral` | `#E8604C` | Logo, splash background, illustrations, large headings, icons. **Not** for small text or white-text buttons (3.38:1 on white). |
+| `primary` (button coral) | `#C94A3A` | Primary buttons with white text (4.64:1), active tab, links on white. |
+| `primaryPressed` | `#B8432F` | Pressed state; links/coral text on ivory (5.07:1). |
+| `coralTint` | `#FCE9E4` | Selected chips, badges. Text on it: `#9E3A2A` (5.79:1). |
+| `sage` (secondary) | `#4A6B5D` | Secondary buttons, trust/safety badges (e.g. "Verified"), accents. White text 5.9:1. |
+| `sageTint` | `#E7EFEA` | Sage badge backgrounds (text in `sage`). |
+| `ivory` | `#FBF7F2` | App background. |
+| `surface` | `#FFFFFF` | Cards, sheets, inputs. |
+| `text` (charcoal) | `#2B2522` | Primary text (14.2:1 on ivory). |
+| `textSecondary` | `#6B635B` | Secondary text (5.5:1 on ivory). |
+| `textTertiary` | `#8A837B` | Placeholders, disabled text and icons only (not body text). |
+| `border` | `#E8E1D9` | Hairlines, card borders, dividers. |
+| `success` | `#1A7F45` | Confirmed states (5.0:1 on white). |
+| `warning` | `#B25E00` | Warnings (4.7:1 on white). |
+| `error` | `#D92D20` | Errors (4.8:1 on white). |
+| `disabledBg` | `#EDE7E0` | Disabled button background (text `textTertiary`). |
+
+Interaction states: pressed = darker shade (`primaryPressed`) + slight scale (0.98); focus/selected = `coralTint` background with `primary` border.
+
+### Typography
+
+- **Headings:** Plus Jakarta Sans (SemiBold 600 / Bold 700), slightly negative letter-spacing on large sizes.
+- **Body/UI:** Inter (Regular 400 / Medium 500 / SemiBold 600).
+- Suggested scale: H1 32/38 Bold · H2 26/32 Bold · H3 22/28 SemiBold · H4 18/24 SemiBold · H5 16/22 SemiBold · H6 14/20 SemiBold (Jakarta) · Body 16/24 Inter Regular · Body small 14/20 · Label 14/20 Inter Medium · Caption 12/16 Inter Regular · Button 16 Inter SemiBold.
+
+### Spacing, shape, layout
+
+- 4-pt spacing scale: 4, 8, 12, 16, 20, 24, 32, 40. Screen side padding 20.
+- Radii: buttons 14, cards 16, chips/pills 999, inputs 12, sheets/modals 24 (top corners).
+- Cards: white surface, 1px `border`, very soft shadow (subtle, Apple-like — never heavy).
+- Minimum touch target 44×44. Every icon-only button gets an `accessibilityLabel`.
+
+### Logo — "Paw pin" (approved option 3)
+
+A map pin shape in brand coral with an ivory paw print inside, followed by the wordmark "PawConnect" in Plus Jakarta Sans Bold, charcoal. Compact version = the pin alone (used for app icon, tab/header, small spots). On the splash screen: ivory pin + ivory wordmark on full `brandCoral` background.
+
+Reference SVG (viewBox 0 0 52 52):
+
+```svg
+<path d="M26 47 C26 47 10 31 10 20 A16 16 0 0 1 42 20 C42 31 26 47 26 47 Z" fill="#E8604C"/>
+<ellipse cx="26" cy="24" rx="5" ry="4.2" fill="#FBF7F2"/>
+<circle cx="20" cy="18" r="2.2" fill="#FBF7F2"/>
+<circle cx="24" cy="15" r="2.2" fill="#FBF7F2"/>
+<circle cx="28" cy="15" r="2.2" fill="#FBF7F2"/>
+<circle cx="32" cy="18" r="2.2" fill="#FBF7F2"/>
+```
+
+Build it as a reusable `<Logo variant="full|compact" color="coral|ivory" size={…} />` component. Also export a PNG app icon (pin on coral or ivory square) for `app.json`.
+
+### Voice
+
+Warm, calm, reassuring, plain. Sentence case. Short. E.g. "Find care for Milo", "Request meet-and-greet", "You're all set".
+
+## Screens (approved list)
+
+Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; flow screens push on top with a back button.
+
+1. **Splash** — full coral, ivory paw-pin logo + wordmark, tagline "Trusted care, close to home."
+2. **Loading** — same theme, gentle animated loading indicator (e.g. pulsing pin), ~1.5s, then Home.
+3. **Home (Find care tab)** — "Good evening, Erin" (time-based greeting), large search card ("Where and when?" → opens Care search), care-type options (Sitter hosts · Sitter comes to you · Daytime care), Milo's card (photo, "Anxious around strangers"), maybe a short "Why PawConnect" trust row (verified sitters, meet before you book).
+4. **Care search** — care type pre-selected **Overnight · sitter hosts**; dates (Fri Dec 12 – Sun Dec 14, 2026, 2 nights); area (Glebe, Ottawa); **Milo's needs pre-filled** from his profile as editable chips: Anxious around strangers · Needs a calm home · Walks 7am and 6pm · Dinner at 5:30pm · No other dogs preferred. "Show sitters" button. (Tasks 1 & 2)
+5. **Search results** — filter chips (Available these dates ✓, Within 5 km, Anxious-dog experience) that actually filter the list; sort indicator; sitter cards with photo, name, neighbourhood + distance, rating + review count, an experience badge, and **total price for the stay** prominently ("$142 total · 2 nights"). (Tasks 3 & 4)
+6. **Sitter profile** — large photo, name, verified badge (sage), rating, about, "Experience with anxious dogs" section, home details (fenced yard, no other pets, etc.), reviews (2–3), **price breakdown** (nightly × nights + service fee = total), sticky bottom bar with total + "Request meet-and-greet". (Task 4)
+7. **Meet-and-greet request** — pick one of 3 time slots, location (sitter's home), pre-written editable message about Milo, "Send request". (Task 5)
+8. **Meeting details** — status: Requested → Confirmed (simulate with a short delay or tap) with date/time/place and a short prep checklist; then a "How did it go?" step: "Milo felt comfortable" → reveals "Book this stay" button (matches "care fit agreed"). (Task 6)
+9. **Review and pay** — sitter, dates, Milo's care plan summary, price breakdown, saved card ("Visa ending 4242", fake), cancellation note, "Confirm booking".
+10. **Booking confirmed** — success state (success color + check), summary, buttons "View booking" (→ Bookings tab) and "Message Sarah" (→ conversation).
+11. **Bookings tab** — upcoming: the new booking (from context) + the completed meet-and-greet; empty state if none.
+12. **Messages tab** — conversation list; one conversation with the booked sitter with a few realistic messages (and a photo update placeholder is a nice touch).
+13. **Profile tab** — Erin's info, "My pets" with Milo, settings rows (non-functional OK), and a row "Style guide" → screen 14.
+14. **Style guide** — in-app design system: logo (full + compact), all colors with name + hex + usage, type scale H1–H6/body/caption/label rendered live, buttons (default / pressed / disabled, primary + secondary), input, chips, card, badge, modal/sheet example, tab bar note, icon style, spacing scale and radii.
+
+Must-haves if time runs short: 1–10. Keep 11–14 simple but present.
+
+## Mock data
+
+- **Erin Parker** — signed in. Area: Glebe, Ottawa.
+- **Milo** — 7-year-old rescue beagle mix; anxious around strangers; routine: walks 7am and 6pm, dinner 5:30pm, sleeps in his crate with a blanket; likes slow introductions and treats.
+- **Sitters** (Ottawa neighbourhoods, prices in CAD, all available Dec 12–14 unless noted):
+  1. **Sarah Mitchell** — Old Ottawa South, 1.8 km, 4.9 (62 reviews), $65/night, former vet tech, specializes in anxious and rescue dogs, fenced yard, no other pets. Total: $130 + $12 service fee = **$142**. *(The sitter Erin ends up booking.)*
+  2. **Liam Carter** — Hintonburg, 3.6 km, 4.8 (41 reviews), $58/night, has 2 friendly dogs (so less ideal for Milo), dog trainer background. Total $116 + $11 = $127.
+  3. **Priya Nair** — Westboro, 4.4 km, 4.9 (88 reviews), $72/night, quiet home, works from home. Total $144 + $13 = $157.
+  4. **Daniel Okafor** — Alta Vista, 6.2 km, 4.7 (23 reviews), $55/night, no specific anxious-dog experience. Total $110 + $10 = $120. (Hidden by "Within 5 km" / "Anxious-dog experience" filters.)
+- Meet-and-greets are free.
+- Photos: free stock photos from **Unsplash** (people with dogs, a beagle for Milo, cozy homes). Use stable image URLs or download them into `assets/images/`. List photo credits in the README.
+
+## How to work
+
+1. Set up the project, theme (`constants/theme.ts`), fonts, and reusable components first (Button, Chip, Card, SitterCard, Badge, Logo, ScreenHeader, PriceBreakdown).
+2. Then build screens **in flow order**, one at a time. After each screen: make sure it runs with no errors, tell the student what to tap to see it in Expo Go, and **commit to Git** with a clear message (e.g. "Add sitter profile screen").
+3. Set up a GitHub repo early (once the project runs) and push regularly. If the GitHub CLI (`gh`) isn't installed or signed in, walk the student through creating an empty repo on github.com and connecting it.
+4. Use theme tokens everywhere — never hard-code colors or font sizes in screens.
+5. Make sure the full flow works end to end: Home → Care search → Results → Profile → Meet-and-greet → Meeting details → Review and pay → Confirmed → Bookings shows the booking.
+6. Finish with a **README.md**: what PawConnect is, the persona and Scenario 1, the screen list and the flow to test, how to run it (`npm install`, `npx expo start`, Expo Go), the design system summary, screenshots (the student can add these), photo credits, and an honest note that it was built with the help of Claude Code (an AI coding agent, which the course allows).
+
+Don't add features beyond this list without asking. If something is ambiguous, make a sensible choice, mention it in one line, and keep going.
+
+## Expo template notes
+
+Expo's own agent guidance (from the project template) is in AGENTS.md:
+
+@AGENTS.md
