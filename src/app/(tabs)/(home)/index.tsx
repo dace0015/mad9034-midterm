@@ -12,7 +12,7 @@ import { Section } from '@/components/Section';
 import { SitterMiniCard } from '@/components/SitterMiniCard';
 import { colors, pressedScale, radius, screenPadding, shadow, space, touchTarget } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { CareTypeId, getSitter, pet, photos, sitters, user } from '@/data/mock';
+import { CareTypeId, getSitter, pet, petHeadline, photos, sitters, user } from '@/data/mock';
 import { datesInfo } from '@/data/trip';
 import { useTrip } from '@/hooks/useTrip';
 
@@ -39,7 +39,8 @@ const openSitter = (id: string) => router.push({ pathname: '/sitter/[id]', param
 
 export default function Home() {
   const insets = useSafeAreaInsets();
-  const { booking, setCareType } = useApp();
+  const { booking, setCareType, petCare } = useApp();
+  const headline = petHeadline(petCare);
   const trip = useTrip();
   const nearby = [...sitters].sort((a, b) => trip.distance(a) - trip.distance(b));
 
@@ -75,7 +76,7 @@ export default function Home() {
             </AppText>
           </Pressable>
 
-          <Card padded={false} onPress={() => router.push('/(tabs)/profile')} accessibilityLabel={`${pet.name}, ${pet.breed}, ${pet.temperament}`}>
+          <Card padded={false} onPress={() => router.push('/pet')} accessibilityLabel={`${pet.name}'s profile. ${pet.breed}${headline ? `, ${headline}` : ''}`}>
             <View style={styles.petRow}>
               <Photo uri={pet.photo} style={styles.petPhoto} />
               <View style={{ flex: 1, gap: 4 }}>
@@ -83,7 +84,7 @@ export default function Home() {
                 <AppText variant="bodySmall" color="textSecondary">
                   {pet.breed} · {pet.age}
                 </AppText>
-                <Badge label={pet.temperament} tone="warning" icon="alert-circle-outline" />
+                {headline && <Badge label={headline} tone="warning" icon="alert-circle-outline" />}
               </View>
               <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
             </View>

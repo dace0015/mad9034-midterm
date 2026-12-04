@@ -37,9 +37,11 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
 7. **Sarah replies:** about 4 seconds later she confirms (simulated). A **1** badge appears on the Bookings tab (and on Messages, since Sarah also sent a message; opening her chat clears it) and the card is highlighted: "New · Sarah confirmed your meet-and-greet". Tap the card to open **Meeting details**, read the "Before you go" tips, then tap **Tell us how it went** (this stands in for coming back after the visit).
 8. **How did it go?:** choose **Good fit**, tap **Save**, then **Continue to booking**. ("Not a fit" shows the other path.)
-9. **Review and pay:** see "Meet-and-greet done", your visit notes in the care plan, and the total ($142). Tap **Confirm booking**.
+9. **Review and pay:** see "Meet-and-greet done", Milo's care plan (routine and needs), and the total ($142). Tap **Confirm booking**.
 10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
 11. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
+
+**Milo's profile:** tap Milo's card on Home (or **Profile → My pets**, or **Pet** in Care search). It shows his personality traits grouped by *Around people*, *Around other animals* and *At home*, plus his daily routine, how to help him settle, and health details. Tap **Edit** to change them: traits marked with an alert icon need extra care (like "Anxious around strangers"). After **Save changes**, those traits and his walk and dinner times become the needs pre-filled in Care search, his first extra-care trait becomes the badge on his cards, and the care plan in Review and pay follows. Try adding **Needs slow introductions**, then open Care search.
 
 **Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
 
@@ -51,7 +53,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 ### Screens
 
-1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 8b. How did it go? · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide
+1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 8b. How did it go? · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 13b. Milo's profile (view and edit) · 14. Style guide
 
 ---
 
@@ -180,6 +182,11 @@ Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fres
   </tr>
   <tr>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/19-profile.png" width="220" alt="Profile"><br><sub>Profile</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/27-pet-profile.png" width="220" alt="Milo's profile"><br><sub>Milo's profile</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/28-pet-routine.png" width="220" alt="Routine, settling tips and health"><br><sub>Routine, settling tips and health</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/29-pet-edit.png" width="220" alt="Editing Milo's personality"><br><sub>Editing Milo's personality</sub></td>
   </tr>
 </table>
 

@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 
-import { CareTypeId, defaultNeeds, meetSlots } from '@/data/mock';
+import { CareTypeId, defaultNeeds, defaultPetCare, meetSlots, needsFromPet, PetCare } from '@/data/mock';
 import { AreaId, Dates, defaultDates, homeArea } from '@/data/trip';
 
 export type MeetStatus = 'none' | 'requested' | 'confirmed' | 'completed';
@@ -35,6 +35,10 @@ type AppState = {
   /** Area to search from. Default: Erin's home, Glebe. */
   areaId: AreaId;
   setAreaId: (a: AreaId) => void;
+  /** Milo's editable profile: traits, routine, settling notes, health. */
+  petCare: PetCare;
+  /** Saves the profile and refreshes the needs pre-filled in Care search. */
+  savePetCare: (c: PetCare) => void;
   needs: string[];
   setNeeds: (n: string[]) => void;
   meet: MeetGreet | null;
@@ -59,6 +63,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [dates, setDatesState] = useState<Dates>(defaultDates);
   const [datesChosen, setDatesChosen] = useState(false);
   const [areaId, setAreaId] = useState<AreaId>(homeArea);
+  const [petCare, setPetCare] = useState<PetCare>(defaultPetCare);
   const [needs, setNeeds] = useState<string[]>(defaultNeeds);
   const [meet, setMeet] = useState<MeetGreet | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
@@ -93,6 +98,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       confirmDates: () => setDatesChosen(true),
       areaId,
       setAreaId,
+      petCare,
+      savePetCare: (c) => {
+        setPetCare(c);
+        setNeeds(needsFromPet(c));
+      },
       needs,
       setNeeds,
       meet,
@@ -112,6 +122,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setDatesState(defaultDates);
         setDatesChosen(false);
         setAreaId(homeArea);
+        setPetCare(defaultPetCare);
         setNeeds(defaultNeeds);
         setMeet(null);
         setBooking(null);
@@ -119,7 +130,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setSeenMessages({});
       },
     }),
-    [careType, dates, datesChosen, areaId, needs, meet, booking, meetUpdate, seenMessages]
+    [careType, dates, datesChosen, areaId, petCare, needs, meet, booking, meetUpdate, seenMessages]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

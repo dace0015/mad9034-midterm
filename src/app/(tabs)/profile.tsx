@@ -10,12 +10,13 @@ import { Photo } from '@/components/Photo';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { pet, user } from '@/data/mock';
+import { pet, petHeadline, petRoutine, user } from '@/data/mock';
 
 
 export default function Profile() {
   const insets = useSafeAreaInsets();
-  const { resetDemo } = useApp();
+  const { resetDemo, petCare } = useApp();
+  const headline = petHeadline(petCare);
 
   return (
     <ScrollView
@@ -38,8 +39,16 @@ export default function Profile() {
         </View>
       </View>
 
-      <Section title="My pets">
-        <Card padded={false}>
+      <Section
+        title="My pets"
+        right={
+          <Pressable onPress={() => router.push('/pet')} accessibilityRole="button" hitSlop={10} style={styles.link}>
+            <AppText variant="label" color="primary">
+              Edit
+            </AppText>
+          </Pressable>
+        }>
+        <Card padded={false} onPress={() => router.push('/pet')} accessibilityLabel={`${pet.name}'s profile`}>
           <View style={styles.petTop}>
             <Photo uri={pet.photo} style={styles.petPhoto} label="Milo" />
             <View style={{ flex: 1, gap: 4 }}>
@@ -47,14 +56,15 @@ export default function Profile() {
               <AppText variant="bodySmall" color="textSecondary">
                 {pet.breed} · {pet.age}
               </AppText>
-              <Badge label={pet.temperament} tone="warning" icon="alert-circle-outline" />
+              {headline && <Badge label={headline} tone="warning" icon="alert-circle-outline" />}
             </View>
+            <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
           </View>
           <View style={styles.routine}>
             <AppText variant="h6" color="textSecondary">
               Routine and care plan
             </AppText>
-            {pet.routine.map((r) => (
+            {petRoutine(petCare).map((r) => (
               <IconRow key={r.label} icon={r.icon} label={r.label} value={r.value} />
             ))}
           </View>
@@ -123,7 +133,8 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: screenPadding, paddingBottom: space.xxxl, gap: space.xl },
   userRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   userPhoto: { width: 80, height: 80, borderRadius: 40 },
-  petTop: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm },
+  petTop: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm, paddingRight: space.md },
+  link: { minHeight: 44, justifyContent: 'center' },
   petPhoto: { width: 84, height: 84, borderRadius: radius.input },
   routine: {
     gap: space.sm,

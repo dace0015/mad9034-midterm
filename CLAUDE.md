@@ -141,6 +141,7 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
 - Sitters reached from Home (search bar, "Sitters near Glebe") show a nightly rate and "Pick dates" until Erin picks dates; the sheet there also lets her choose the care type (student decision, Dec 3), and the calendar opens empty. "Show sitters" in Care search counts as accepting the dates shown.
 - **No second pet.** Milo stays the only pet, so Erin and Milo remain at the heart of the scenario.
 - "How did it go?" (Dec 4): only two answers, **Good fit** and **Not a fit** ("Was Sarah a good fit for Milo?"). No "A bit unsure" option and no "What did you notice?" chips.
+- **Milo's profile** (Dec 4): a pet profile screen (from Home's Milo card, Profile → My pets, and Care search) with personality traits in three groups (Around people · Around other animals · At home), daily routine, "How to help him settle", and health. Erin can edit it; traits that need extra care plus walk/dinner times pre-fill Care search needs, and the first extra-care trait is Milo's badge. Name, breed, age and photo stay fixed.
 - Later pass (not yet): the meet-and-greet prep checklist should be defined by the user, not fixed.
 
 Must-haves if time runs short: 1–10. Keep 11–14 simple but present.

@@ -12,13 +12,13 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet } from '@/data/mock';
+import { getSitter, pet, petRoutine } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 
 export default function ReviewAndPay() {
   // `id` is set when Erin taps "Book now" on a profile; otherwise it's the sitter she met.
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const { meet, needs, confirmBooking, careType } = useApp();
+  const { meet, needs, confirmBooking, careType, petCare } = useApp();
   const s = getSitter(id ?? meet?.sitterId);
   const trip = useTrip();
   const p = trip.price(s);
@@ -41,7 +41,7 @@ export default function ReviewAndPay() {
             <View style={{ flex: 1, gap: space.xxs }}>
               <AppText variant="h6">{`You haven't met ${s.firstName} yet`}</AppText>
               <AppText variant="bodySmall" color="textSecondary">
-                Since {pet.name} is anxious around strangers, we recommend a free meet-and-greet first. You can still book now.
+                {petCare.traits.includes('strangers') ? `Since ${pet.name} is anxious around strangers, we` : 'We'} recommend a free meet-and-greet first. You can still book now.
               </AppText>
               <Pressable
                 onPress={() => router.replace({ pathname: '/meet/[id]', params: { id: s.id } })}
@@ -84,7 +84,7 @@ export default function ReviewAndPay() {
 
         <Section title={`${pet.name}'s care plan`} caption={`${s.firstName} will see this before the stay.`}>
           <Card style={{ gap: space.sm }}>
-            {pet.routine.map((r) => (
+            {petRoutine(petCare).map((r) => (
               <IconRow key={r.label} icon={r.icon} label={r.label} value={r.value} />
             ))}
             <View style={styles.needs}>

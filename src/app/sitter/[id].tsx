@@ -22,13 +22,13 @@ import { useTrip } from '@/hooks/useTrip';
 export default function SitterProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
-  const { careType, setCareType, setDates } = useApp();
+  const { careType, setCareType, setDates, petCare } = useApp();
   const [pickingDates, setPickingDates] = useState(false);
   const rateUnit = careType === 'day' ? 'day' : 'night';
   const trip = useTrip();
   const p = trip.price(s);
   const insets = useSafeAreaInsets();
-  const hasOtherDogs = s.home.some((h) => h.label.includes('dogs live'));
+  const hasOtherDogs = s.home.some((h) => h.label.includes('dogs live')) && petCare.traits.includes('noDogs');
   // Scroll position drives the app bar: hidden over the photo, fades in as the photo scrolls away.
   const [scrollY] = useState(() => new Animated.Value(0));
   const barOpacity = scrollY.interpolate({ inputRange: [heroHeight - 140, heroHeight - 80], outputRange: [0, 1], extrapolate: 'clamp' });

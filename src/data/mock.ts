@@ -39,27 +39,114 @@ export const user = {
   photo: photos.erin,
 };
 
+/** Milo's fixed details. What Erin can edit (traits, routine, notes, health) lives in PetCare below. */
 export const pet = {
   name: 'Milo',
   breed: 'Beagle mix · rescue',
   age: '7 years',
   photo: photos.milo,
-  temperament: 'Anxious around strangers',
-  routine: [
-    { icon: 'walk-outline', label: 'Walks', value: '7:00 am and 6:00 pm' },
-    { icon: 'restaurant-outline', label: 'Dinner', value: '5:30 pm' },
-    { icon: 'bed-outline', label: 'Sleep', value: 'In his crate with his blanket' },
-    { icon: 'heart-outline', label: 'Likes', value: 'Slow introductions and treats' },
-  ] as const,
+  sex: 'Male · neutered',
+  weight: '11 kg',
+  adopted: 'Adopted in 2021',
 };
 
-export const defaultNeeds = [
-  'Anxious around strangers',
-  'Needs a calm home',
-  'Walks 7am and 6pm',
-  'Dinner at 5:30pm',
-  'No other dogs preferred',
+export type PetTrait = {
+  id: string;
+  label: string;
+  /** Needs extra care: shown in warning colours and passed to sitters as a need. */
+  care?: boolean;
+};
+
+export const traitGroups: { title: string; icon: IconName; traits: PetTrait[] }[] = [
+  {
+    title: 'Around people',
+    icon: 'people-outline',
+    traits: [
+      { id: 'strangers', label: 'Anxious around strangers', care: true },
+      { id: 'slowIntro', label: 'Needs slow introductions', care: true },
+      { id: 'friendly', label: 'Friendly with everyone' },
+      { id: 'kids', label: 'Good with kids' },
+    ],
+  },
+  {
+    title: 'Around other animals',
+    icon: 'paw-outline',
+    traits: [
+      { id: 'noDogs', label: 'No other dogs preferred', care: true },
+      { id: 'leash', label: 'Reactive on leash', care: true },
+      { id: 'dogFriendly', label: 'Plays well with dogs' },
+      { id: 'cats', label: 'Fine with cats' },
+    ],
+  },
+  {
+    title: 'At home',
+    icon: 'home-outline',
+    traits: [
+      { id: 'calm', label: 'Needs a calm home', care: true },
+      { id: 'separation', label: 'Separation anxiety', care: true },
+      { id: 'noise', label: 'Scared of loud noises', care: true },
+      { id: 'crate', label: 'Crate trained' },
+      { id: 'house', label: 'House trained' },
+      { id: 'alone', label: 'Fine alone for a few hours' },
+    ],
+  },
 ];
+
+const allTraits = traitGroups.flatMap((g) => g.traits);
+export const getTrait = (id: string) => allTraits.find((t) => t.id === id);
+
+/** The parts of Milo's profile Erin can edit. */
+export type PetCare = {
+  traits: string[];
+  walks: string;
+  dinner: string;
+  sleep: string;
+  likes: string;
+  /** How a new person can help him settle in. */
+  settle: string;
+  vaccines: string;
+  meds: string;
+  allergies: string;
+  vet: string;
+};
+
+export const defaultPetCare: PetCare = {
+  traits: ['strangers', 'noDogs', 'calm', 'crate', 'house'],
+  walks: '7am and 6pm',
+  dinner: '5:30pm',
+  sleep: 'In his crate with his blanket',
+  likes: 'Slow introductions and treats',
+  settle: 'Let him come to you. Sit low, skip eye contact and offer a treat. He usually relaxes after about 15 minutes.',
+  vaccines: 'Up to date (May 2026)',
+  meds: 'None',
+  allergies: 'Chicken',
+  vet: 'Dr. Amira Haddad · 613-555-0142',
+};
+
+/** Selected traits in display order (group order, then trait order). */
+export const selectedTraits = (c: PetCare) => allTraits.filter((t) => c.traits.includes(t.id));
+
+/** The trait shown as Milo's badge: his first trait that needs extra care. */
+export const petHeadline = (c: PetCare) => selectedTraits(c).find((t) => t.care)?.label ?? null;
+
+export const petRoutine = (c: PetCare): { icon: IconName; label: string; value: string }[] =>
+  [
+    { icon: 'walk-outline' as const, label: 'Walks', value: c.walks },
+    { icon: 'restaurant-outline' as const, label: 'Dinner', value: c.dinner },
+    { icon: 'bed-outline' as const, label: 'Sleep', value: c.sleep },
+    { icon: 'heart-outline' as const, label: 'Likes', value: c.likes },
+  ].filter((r) => r.value.trim());
+
+/** Needs pre-filled in Care search: traits that need extra care, then the fixed times of his routine. */
+export const needsFromPet = (c: PetCare) => [
+  ...selectedTraits(c)
+    .filter((t) => t.care)
+    .map((t) => t.label),
+  ...(c.walks.trim() ? [`Walks ${c.walks.trim()}`] : []),
+  ...(c.dinner.trim() ? [`Dinner at ${c.dinner.trim()}`] : []),
+];
+
+export const defaultNeeds = needsFromPet(defaultPetCare);
 
 export const suggestedNeeds = ['Sleeps in a crate', 'Slow introductions', 'Food motivated', 'Daily photo updates'];
 

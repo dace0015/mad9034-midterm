@@ -11,12 +11,14 @@ type Props = {
   title?: string;
   onBack?: () => void;
   showBack?: boolean;
+  /** Replaces the back button, e.g. "Cancel" while editing. */
+  left?: ReactNode;
   right?: ReactNode;
   transparent?: boolean;
 };
 
 /** Top navigation bar for pushed (flow) screens: back button + centered title. */
-export function ScreenHeader({ title, onBack, showBack = true, right, transparent }: Props) {
+export function ScreenHeader({ title, onBack, showBack = true, left, right, transparent }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <View
@@ -26,7 +28,7 @@ export function ScreenHeader({ title, onBack, showBack = true, right, transparen
         !transparent && { backgroundColor: colors.ivory, borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth },
       ]}>
       <View style={styles.side}>
-        {showBack && <IconButton icon="chevron-back" label="Go back" onPress={onBack ?? (() => router.back())} filled={transparent} />}
+        {left ?? (showBack && <IconButton icon="chevron-back" label="Go back" onPress={onBack ?? (() => router.back())} filled={transparent} />)}
       </View>
       <AppText variant="h5" numberOfLines={1} style={styles.title}>
         {title}

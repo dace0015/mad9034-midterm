@@ -60,12 +60,19 @@ export default function CareSearch() {
             onPress={() => setPicker('area')}
           />
           <View style={styles.hair} />
-          <Field icon="paw-outline" label="Pet" value={`${pet.name} · ${pet.breed}`} />
+          <Field icon="paw-outline" label="Pet" value={`${pet.name} · ${pet.breed}`} onPress={() => router.push('/pet')} />
         </Card>
 
         <Section
           title={`${pet.name}'s needs`}
-          caption="Pre-filled from his profile. Sitters see this before they reply.">
+          caption="Pre-filled from his profile. Changes here apply to this trip only."
+          right={
+            <Pressable onPress={() => router.push('/pet')} accessibilityRole="button" hitSlop={10} style={styles.link}>
+              <AppText variant="label" color="primary">
+                Edit profile
+              </AppText>
+            </Pressable>
+          }>
           <View style={styles.wrap}>
             {needs.map((n) => (
               <Chip key={n} label={n} selected removable onPress={() => removeNeed(n)} />
@@ -167,6 +174,7 @@ const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   field: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, minHeight: 64 },
   hair: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginLeft: 50 },
+  link: { minHeight: 44, justifyContent: 'center', marginLeft: space.sm },
   addRow: { flexDirection: 'row', gap: space.xs, alignItems: 'center' },
   input: {
     flex: 1,
