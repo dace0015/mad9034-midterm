@@ -142,6 +142,11 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
 - **No second pet.** Milo stays the only pet, so Erin and Milo remain at the heart of the scenario.
 - "How did it go?" (Dec 4): only two answers, **Good fit** and **Not a fit** ("Was Sarah a good fit for Milo?"). No "A bit unsure" option and no "What did you notice?" chips.
 - **Milo's profile** (Dec 4): a pet profile screen (from Home's Milo card, Profile → My pets, and Care search) with personality traits in three groups (Around people · Around other animals · At home), daily routine, "How to help him settle", and health. Erin can edit it; traits that need extra care plus walk/dinner times pre-fill Care search needs, and the first extra-care trait is Milo's badge. Name, breed, age and photo stay fixed.
+- **Matching, compare, Not a fit, stay updates** (Dec 4):
+  - Each sitter is checked against Milo's extra-care traits. Cards show "Fits all N of Milo's needs" or "Fits X of N · reason", profiles get a "How {sitter} fits Milo" section, and Results sort best match first.
+  - Results let Erin pick 2–3 sitters to **Compare** side by side: total, fit, rating, distance, experience, other pets, home and replies.
+  - "Not a fit" suggests the next best match and moves that sitter to the end of Results.
+  - Bookings links to a **Stay updates** preview: a day-by-day timeline of walks, meals, bedtime and photos that follows Milo's routine.
 - Later pass (not yet): the meet-and-greet prep checklist should be defined by the user, not fixed.
 
 Must-haves if time runs short: 1–10. Keep 11–14 simple but present.

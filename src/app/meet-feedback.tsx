@@ -8,9 +8,12 @@ import { Button } from '@/components/Button';
 import { Icon, IconName } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Section } from '@/components/Section';
+import { SitterCard } from '@/components/SitterCard';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { MeetFeeling, slotFor, useApp } from '@/context/AppContext';
-import { getSitter, pet } from '@/data/mock';
+import { byMatch, getSitter, pet, sitters } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 
 
 const options: { id: MeetFeeling; icon: IconName; label: string; caption: string }[] = [
@@ -31,13 +34,14 @@ const outcome: Record<MeetFeeling, { icon: IconName; color: string; bg: string; 
     color: colors.sage,
     bg: colors.sageTint,
     title: 'Thanks for telling us',
-    text: () => `Finding the right person for ${pet.name} matters most. Meet-and-greets are always free.`,
+    text: (first) => `Finding the right person for ${pet.name} matters most. We'll move ${first} to the end of your results. Meet-and-greets are always free.`,
   },
 };
 
 /** "How did it go?" — Erin's feedback after the meet-and-greet, then the next step. */
 export default function MeetFeedback() {
-  const { meet, completeMeet, booking } = useApp();
+  const { meet, completeMeet, booking, petCare } = useApp();
+  const trip = useTrip();
   const s = getSitter(meet?.sitterId);
   const slot = slotFor(meet?.slotId);
   const [feeling, setFeeling] = useState<MeetFeeling | null>(meet?.feeling ?? null);
@@ -50,6 +54,9 @@ export default function MeetFeedback() {
   };
 
   const r = feeling ? outcome[feeling] : null;
+  // After "Not a fit": the best remaining match for Milo, so Erin always has a next step.
+  const next = sitters.filter((x) => x.available && x.id !== s.id).sort(byMatch(petCare, trip.distance))[0];
+  const showNext = submitted && feeling === 'notFit' && next;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
@@ -124,13 +131,27 @@ export default function MeetFeedback() {
             </Pressable>
           </View>
         )}
+
+        {showNext && (
+          <Section title={`Next best match for ${pet.name}`} caption="Based on his profile, rating and distance.">
+            <SitterCard sitter={next} onPress={() => router.push({ pathname: '/sitter/[id]', params: { id: next.id } })} />
+          </Section>
+        )}
       </ScrollView>
 
       <BottomBar>
         {!submitted ? (
           <Button label="Save" onPress={save} disabled={!feeling} />
         ) : feeling === 'notFit' ? (
-          <Button label="Meet another sitter" onPress={() => router.navigate('/results')} />
+          <View style={{ gap: space.xs }}>
+            {next && (
+              <Button
+                label={`View ${next.firstName}'s profile`}
+                onPress={() => router.push({ pathname: '/sitter/[id]', params: { id: next.id } })}
+              />
+            )}
+            <Button label="See all sitters" variant="outline" onPress={() => router.navigate('/results')} />
+          </View>
         ) : booking ? (
           <Button label="View booking" variant="secondary" onPress={() => router.navigate('/(tabs)/bookings')} />
         ) : (

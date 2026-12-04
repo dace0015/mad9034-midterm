@@ -20,8 +20,8 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 |---|---|
 | 1. Search for overnight care on her dates | Home → Care search |
 | 2. Provide Milo's routine and anxiety needs | Milo's profile (personality traits, routine, settling tips, health) → pre-fills his needs in Care search, editable per trip |
-| 3. Narrow results by availability, location, experience | Search results filter chips |
-| 4. Compare profiles, reviews and total prices | Search results → Sitter profile |
+| 3. Narrow results by availability, location, experience | Search results filter chips, sorted by how well each sitter fits Milo's needs |
+| 4. Compare profiles, reviews and total prices | Search results ("Fits all 3 of Milo's needs") → **Compare** 2–3 sitters side by side → Sitter profile ("How Sarah fits Milo") |
 | 5. Contact a sitter and arrange a meet-and-greet | Meet-and-greet request |
 | 6. Confirm Milo is comfortable and book | Meeting details → How did it go? (**Good fit**) → Review and pay → Booking confirmed |
 
@@ -36,14 +36,15 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 1. Wait for the **splash** and **loading** screens.
 2. **Home:** under "What kind of care?", tap **Sitter hosts**.
 3. **Care search:** see dates, area and Milo's needs (tap a chip to remove it, or add one). Tap **Dates** to pick different days in a calendar, or **Area** to search from another neighbourhood (Glebe, Erin's home, is the default). Prices and distances update everywhere. Tap **Show sitters**.
-4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Tap **Sarah Mitchell**.
-5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
+4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Each card says how many of Milo's needs the sitter fits (Liam: "Fits 1 of 3 · 2 dogs live here"), and best matches come first. Tap **+ Compare** on two or three sitters, then **Compare** to see total price, fit, rating, distance and home side by side. Go back and tap **Sarah Mitchell**.
+5. **Sitter profile:** scroll through **How Sarah fits Milo** (each of his needs, checked against her home and experience), experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
 6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
 7. **Sarah replies:** about 4 seconds later she confirms (simulated). A **1** badge appears on the Bookings tab (and on Messages, since Sarah also sent a message; opening her chat clears it) and the card is highlighted: "New · Sarah confirmed your meet-and-greet". Tap the card to open **Meeting details**, read the "Before you go" tips, then tap **Tell us how it went** (this stands in for coming back after the visit).
-8. **How did it go?:** choose **Good fit**, tap **Save**, then **Continue to booking**. ("Not a fit" shows the other path.)
+8. **How did it go?:** choose **Good fit**, tap **Save**, then **Continue to booking**. (Choosing **Not a fit** instead suggests the next best match for Milo, Priya, and moves Sarah to the end of the results.)
 9. **Review and pay:** see "Meet-and-greet done", Milo's care plan (routine and needs), and the total ($142). Tap **Confirm booking**.
 10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
-11. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
+11. **Bookings → Stay updates:** a preview of what Erin sees while she's away: a day-by-day timeline of walks, meals, bedtime and photo updates that follows Milo's routine.
+12. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
 
 **Milo's profile:** tap Milo's card on Home (or **Profile → My pets**, or **Pet** in Care search). It shows his personality traits grouped by *Around people*, *Around other animals* and *At home*, plus his daily routine, how to help him settle, and health details. Tap **Edit** to change them: traits marked with an alert icon need extra care (like "Anxious around strangers"). After **Save changes**, those traits and his walk and dinner times become the needs pre-filled in Care search, his first extra-care trait becomes the badge on his cards, and the care plan in Review and pay follows. Try adding **Needs slow introductions**, then open Care search.
 
@@ -57,7 +58,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 ### Screens
 
-1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 8b. How did it go? · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 13b. Milo's profile (view and edit) · 14. Style guide
+1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 5b. Compare sitters · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 8b. How did it go? (Not a fit → next best match) · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 11b. Stay updates · 12. Messages (+ conversation) · 13. Profile · 13b. Milo's profile (view and edit) · 14. Style guide
 
 ---
 
@@ -72,11 +73,11 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 | Typography: font pair and H1–H6, body, caption, label rules | **Style guide → Typography** (Plus Jakarta Sans + Inter, rendered live) |
 | UI styles: buttons, inputs, dropdowns, cards, modals, nav and tab bars, icons, spacing, grid | **Style guide → Buttons / Inputs / Layout and grid**. Buttons show default, pressed and disabled. Hover isn't used on touch screens. |
 | Splash, Home, and a main feature flow (3–5+ screens) | Splash → Home → Care search → Results → Sitter profile → Meet-and-greet → Meeting details → How did it go? → Review and pay → Booking confirmed |
-| Supporting screens | Bookings, Messages + chat, Profile, Milo's profile (view and edit), Sitter search |
+| Supporting screens | Bookings, Stay updates, Messages + chat, Profile, Milo's profile (view and edit), Sitter search, Compare sitters |
 | Guiding user flow: explore content | Home care types, sitters near Glebe, sitter search, sitter profiles and reviews |
 | Guiding user flow: move between sections | 4-tab bar (Find care · Bookings · Messages · Profile) plus pushed flow screens with a back button |
-| Guiding user flow: in-app actions | Pick dates and area, edit needs, filter results, request a meet-and-greet, give feedback, book, message, edit Milo's profile |
-| Guiding user flow: screens change with choices | Filters change the results. Dates and area change prices and distances. Good fit / Not a fit lead to different next steps. Book now (without meeting) shows a reminder. Milo's profile changes the needs in Care search. |
+| Guiding user flow: in-app actions | Pick dates and area, edit needs, filter results, compare sitters, request a meet-and-greet, give feedback, book, message, edit Milo's profile |
+| Guiding user flow: screens change with choices | Filters change the results. Dates and area change prices and distances. Milo's needs decide which sitters come first and how each one fits. Good fit leads to booking; Not a fit suggests the next best match. Book now (without meeting) shows a reminder. Milo's profile changes the needs in Care search. |
 | Guiding user flow: realistic task | Scenario 1, end to end (see above) |
 | Consistent colour, type, spacing, components | All screens use shared tokens ([`theme.ts`](src/constants/theme.ts)) and shared components |
 
@@ -139,10 +140,10 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 src/
   app/              Screens (Expo Router — each file is a screen)
     (tabs)/         Find care · Bookings · Messages · Profile
-      (home)/       Find care stack: Home, Care search, Results, Sitter search
+      (home)/       Find care stack: Home, Care search, Results, Compare, Sitter search
     search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
     meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx,
-    pet.tsx (Milo's profile), style-guide.tsx
+    pet.tsx (Milo's profile), stay.tsx (stay updates), style-guide.tsx
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
   constants/theme.ts  Design tokens
   context/          App state (dates, area, Milo's profile and needs, meet-and-greet and booking status)
@@ -174,6 +175,8 @@ Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fres
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/06-sitter-profile.png" width="220" alt="Sitter profile"><br><sub>Sitter profile</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/30-compare.png" width="220" alt="Compare sitters"><br><sub>Compare sitters</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/31-sitter-fit.png" width="220" alt="How Sarah fits Milo"><br><sub>How Sarah fits Milo</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/07-profile-price.png" width="220" alt="Price for the stay"><br><sub>Price for the stay</sub></td>
   </tr>
 </table>
@@ -199,6 +202,7 @@ Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fres
   <tr>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/14-review-price-payment.png" width="220" alt="Price and payment"><br><sub>Price and payment</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/15-booking-confirmed.png" width="220" alt="Booking confirmed"><br><sub>Booking confirmed</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/32-not-a-fit.png" width="220" alt="Not a fit: next best match"><br><sub>Other path: Not a fit → next best match</sub></td>
   </tr>
 </table>
 
@@ -207,15 +211,16 @@ Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fres
 <table>
   <tr>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/16-bookings.png" width="220" alt="Bookings"><br><sub>Bookings</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/33-stay-updates.png" width="220" alt="Stay updates"><br><sub>Stay updates (preview)</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/17-messages.png" width="220" alt="Messages"><br><sub>Messages</sub></td>
-    <td align="center" valign="top" width="33%"><img src="assets/screenshots/18-chat.png" width="220" alt="Chat with Sarah"><br><sub>Chat with Sarah</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/18-chat.png" width="220" alt="Chat with Sarah"><br><sub>Chat with Sarah</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/19-profile.png" width="220" alt="Profile"><br><sub>Profile</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/27-pet-profile.png" width="220" alt="Milo's profile"><br><sub>Milo's profile</sub></td>
-    <td align="center" valign="top" width="33%"><img src="assets/screenshots/28-pet-routine.png" width="220" alt="Routine, settling tips and health"><br><sub>Routine, settling tips and health</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/28-pet-routine.png" width="220" alt="Routine, settling tips and health"><br><sub>Routine, settling tips and health</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/29-pet-edit.png" width="220" alt="Editing Milo's personality"><br><sub>Editing Milo's personality</sub></td>
   </tr>
 </table>

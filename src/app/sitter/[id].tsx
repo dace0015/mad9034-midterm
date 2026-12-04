@@ -16,7 +16,7 @@ import { IconButton } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getCareType, getSitter, pet } from '@/data/mock';
+import { getCareType, getSitter, matchFor, pet } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 
 export default function SitterProfile() {
@@ -28,7 +28,7 @@ export default function SitterProfile() {
   const trip = useTrip();
   const p = trip.price(s);
   const insets = useSafeAreaInsets();
-  const hasOtherDogs = s.home.some((h) => h.label.includes('dogs live')) && petCare.traits.includes('noDogs');
+  const match = matchFor(s, petCare);
   // Scroll position drives the app bar: hidden over the photo, fades in as the photo scrolls away.
   const [scrollY] = useState(() => new Animated.Value(0));
   const barOpacity = scrollY.interpolate({ inputRange: [heroHeight - 140, heroHeight - 80], outputRange: [0, 1], extrapolate: 'clamp' });
@@ -70,6 +70,30 @@ export default function SitterProfile() {
             <Stat value="Free" label="Meet-and-greet" />
           </View>
 
+          {match.total > 0 && (
+            <Section
+              title={`How ${s.firstName} fits ${pet.name}`}
+              caption={`${match.met} of ${match.total} of ${pet.name}'s needs, from his profile`}>
+              <Card style={{ gap: space.sm }}>
+                {match.items.map((m) => (
+                  <View key={m.id} style={styles.check}>
+                    <Icon
+                      name={m.ok ? 'checkmark-circle' : 'alert-circle-outline'}
+                      size={20}
+                      color={m.ok ? colors.sage : colors.warning}
+                    />
+                    <View style={{ flex: 1 }}>
+                      <AppText variant="label">{m.label}</AppText>
+                      <AppText variant="bodySmall" style={{ color: m.ok ? colors.textSecondary : colors.warning }}>
+                        {m.note}
+                      </AppText>
+                    </View>
+                  </View>
+                ))}
+              </Card>
+            </Section>
+          )}
+
           <Section title="About">
             <AppText variant="body">{s.about}</AppText>
           </Section>
@@ -96,14 +120,6 @@ export default function SitterProfile() {
                 <IconRow key={h.label} icon={h.icon} label={h.label} />
               ))}
             </View>
-            {hasOtherDogs && (
-              <View style={styles.note}>
-                <Icon name="information-circle-outline" size={18} color={colors.warning} />
-                <AppText variant="bodySmall" style={{ flex: 1, color: colors.warning }}>
-                  You noted {pet.name} prefers no other dogs.
-                </AppText>
-              </View>
-            )}
           </Section>
 
           <Section title={`Reviews · ${s.rating.toFixed(1)}`} caption={`${s.reviewCount} reviews from pet owners`}>
@@ -257,13 +273,6 @@ const styles = StyleSheet.create({
   stat: { flex: 1, alignItems: 'center', gap: 2 },
   check: { flexDirection: 'row', gap: space.xs, alignItems: 'flex-start' },
   homePhoto: { width: '100%', height: 180, borderRadius: radius.card },
-  note: {
-    flexDirection: 'row',
-    gap: space.xs,
-    padding: space.sm,
-    backgroundColor: colors.warningTint,
-    borderRadius: radius.input,
-  },
   reviewTop: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   initial: {
     width: 36,

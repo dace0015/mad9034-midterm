@@ -92,6 +92,8 @@ export const traitGroups: { title: string; icon: IconName; traits: PetTrait[] }[
   },
 ];
 
+export type CareTraitId = 'strangers' | 'slowIntro' | 'noDogs' | 'leash' | 'calm' | 'separation' | 'noise';
+
 const allTraits = traitGroups.flatMap((g) => g.traits);
 export const getTrait = (id: string) => allTraits.find((t) => t.id === id);
 
@@ -148,6 +150,24 @@ export const needsFromPet = (c: PetCare) => [
 
 export const defaultNeeds = needsFromPet(defaultPetCare);
 
+export type MatchItem = { id: CareTraitId; label: string; ok: boolean; note: string };
+
+/** How a sitter fits Milo: one row per selected trait that needs extra care. */
+export function matchFor(s: Sitter, c: PetCare) {
+  const items: MatchItem[] = selectedTraits(c)
+    .filter((t) => t.care)
+    .map((t) => {
+      const f = s.fit[t.id as CareTraitId];
+      return { id: t.id as CareTraitId, label: t.label, ok: f.ok, note: f.note };
+    });
+  const met = items.filter((i) => i.ok).length;
+  return { items, met, total: items.length, all: met === items.length, gaps: items.filter((i) => !i.ok) };
+}
+
+/** Best match first: most of Milo's needs met, then rating, then distance. */
+export const byMatch = (c: PetCare, distance: (s: Sitter) => number) => (a: Sitter, b: Sitter) =>
+  matchFor(b, c).met - matchFor(a, c).met || b.rating - a.rating || distance(a) - distance(b);
+
 export const suggestedNeeds = ['Sleeps in a crate', 'Slow introductions', 'Food motivated', 'Daily photo updates'];
 
 export type CareTypeId = 'hosts' | 'comes' | 'day';
@@ -180,6 +200,8 @@ export type Sitter = {
   available: boolean;
   anxiousDogExperience: boolean;
   experienceBadge: string;
+  /** How this sitter handles each trait that needs extra care (see traitGroups). Drives the Milo match. */
+  fit: Record<CareTraitId, { ok: boolean; note: string }>;
   headline: string;
   about: string;
   anxiousExperience: string[];
@@ -208,6 +230,15 @@ export const sitters: Sitter[] = [
     available: true,
     anxiousDogExperience: true,
     experienceBadge: 'Anxious & rescue dogs',
+    fit: {
+      strangers: { ok: true, note: 'Specializes in anxious and rescue dogs' },
+      slowIntro: { ok: true, note: 'Lets dogs come to her' },
+      noDogs: { ok: true, note: 'No other pets' },
+      leash: { ok: true, note: 'Quiet walking routes' },
+      calm: { ok: true, note: 'Calm, quiet home' },
+      separation: { ok: true, note: 'Works part-time from home' },
+      noise: { ok: true, note: 'Quiet street' },
+    },
     headline: 'Former vet tech · calm, quiet home',
     about:
       "I spent eight years as a vet tech, and most of my guests now are rescues who need a little extra patience. I keep a slow, predictable routine and send photo updates morning and night so you never have to wonder.",
@@ -264,6 +295,15 @@ export const sitters: Sitter[] = [
     available: true,
     anxiousDogExperience: true,
     experienceBadge: 'Dog trainer',
+    fit: {
+      strangers: { ok: true, note: 'Trained with shy dogs' },
+      slowIntro: { ok: true, note: 'Positive-reinforcement trainer' },
+      noDogs: { ok: false, note: '2 dogs live here' },
+      leash: { ok: true, note: 'Experienced with reactive dogs' },
+      calm: { ok: false, note: 'Lively home with 2 dogs' },
+      separation: { ok: true, note: 'Works from home' },
+      noise: { ok: true, note: 'Quiet home' },
+    },
     headline: 'Dog trainer · two friendly dogs at home',
     about:
       "I'm a freelance designer and certified dog trainer working from home. My two friendly dogs love company, so your pup will always have playmates and plenty of attention.",
@@ -312,6 +352,15 @@ export const sitters: Sitter[] = [
     available: true,
     anxiousDogExperience: true,
     experienceBadge: 'Quiet home',
+    fit: {
+      strangers: { ok: true, note: 'Has cared for nervous dogs' },
+      slowIntro: { ok: true, note: 'Patient, slow introductions' },
+      noDogs: { ok: true, note: 'No other pets' },
+      leash: { ok: true, note: 'Quiet river trails' },
+      calm: { ok: true, note: 'Quiet apartment' },
+      separation: { ok: true, note: 'Home all day' },
+      noise: { ok: false, note: 'Apartment building noise' },
+    },
     headline: 'Works from home · quiet apartment',
     about:
       'I work from home as a translator, so there is always someone around. My apartment is calm and quiet, and I love long, slow walks along the river.',
@@ -356,6 +405,15 @@ export const sitters: Sitter[] = [
     available: true,
     anxiousDogExperience: false,
     experienceBadge: 'Active dogs',
+    fit: {
+      strangers: { ok: false, note: 'No anxious-dog experience yet' },
+      slowIntro: { ok: false, note: 'No anxious-dog experience yet' },
+      noDogs: { ok: true, note: 'No other pets' },
+      leash: { ok: false, note: 'No reactive-dog experience' },
+      calm: { ok: false, note: 'Busy, active home' },
+      separation: { ok: false, note: 'Out during the day' },
+      noise: { ok: true, note: 'Quiet street' },
+    },
     headline: 'Big backyard · loves active dogs',
     about: 'Active, outdoorsy and always up for a long hike. Best for energetic dogs who love to play.',
     anxiousExperience: [],

@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, radius, space } from '@/constants/theme';
+import { colors, radius, shadow, space, touchTarget } from '@/constants/theme';
 import { Sitter } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 import { AppText } from './AppText';
@@ -8,10 +8,18 @@ import { Badge } from './Badge';
 import { Card } from './Card';
 import { Photo } from './Photo';
 import { Icon } from '@/components/Icon';
+import { MatchLine } from './MatchLine';
 
-type Props = { sitter: Sitter; onPress: () => void };
+type Props = {
+  sitter: Sitter;
+  onPress: () => void;
+  /** Shows a "Compare" toggle on the photo (Results). */
+  compare?: { selected: boolean; onToggle: () => void };
+  /** Shown instead of the match line, e.g. after Erin marked this sitter "Not a fit". */
+  note?: string;
+};
 
-export function SitterCard({ sitter, onPress }: Props) {
+export function SitterCard({ sitter, onPress, compare, note }: Props) {
   const trip = useTrip();
   const p = trip.price(sitter);
   const km = trip.distance(sitter);
@@ -22,7 +30,25 @@ export function SitterCard({ sitter, onPress }: Props) {
       accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${km} kilometres, rated ${sitter.rating}, ${
         trip.datesChosen ? `$${p.total} total for ${p.length}` : `$${p.rate} per ${p.unit}`
       }`}>
-      <Photo uri={sitter.photo} style={styles.photo} />
+      <View>
+        <Photo uri={sitter.photo} style={styles.photo} />
+        {compare && (
+          <Pressable
+            onPress={compare.onToggle}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: compare.selected }}
+            accessibilityLabel={`Compare ${sitter.name}`}
+            hitSlop={8}
+            style={styles.compareWrap}>
+            <View style={[styles.compare, compare.selected && styles.compareOn]}>
+              <Icon name={compare.selected ? 'checkmark' : 'add'} size={16} weight="semibold" color={compare.selected ? colors.white : colors.text} />
+              <AppText variant="label" style={{ color: compare.selected ? colors.white : colors.text }}>
+                {compare.selected ? 'Comparing' : 'Compare'}
+              </AppText>
+            </View>
+          </Pressable>
+        )}
+      </View>
       <View style={styles.body}>
         <View style={styles.top}>
           <AppText variant="h4" style={{ flex: 1 }}>
@@ -42,6 +68,18 @@ export function SitterCard({ sitter, onPress }: Props) {
         <View style={styles.badges}>
           <Badge label="Verified" icon="shield-checkmark-outline" />
           <Badge label={sitter.experienceBadge} tone={sitter.anxiousDogExperience ? 'coral' : 'neutral'} />
+        </View>
+        <View style={{ marginTop: space.xxs }}>
+          {note ? (
+            <View style={styles.noteRow}>
+              <Icon name="information-circle-outline" size={16} color={colors.textSecondary} />
+              <AppText variant="label" color="textSecondary">
+                {note}
+              </AppText>
+            </View>
+          ) : (
+            <MatchLine sitter={sitter} />
+          )}
         </View>
         {trip.datesChosen ? (
           <View style={styles.priceRow}>
@@ -72,5 +110,18 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   rating: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   badges: { flexDirection: 'row', gap: space.xs, marginTop: space.xxs, flexWrap: 'wrap' },
+  compareWrap: { position: 'absolute', top: space.xs, right: space.xs, minHeight: touchTarget, justifyContent: 'center' },
+  compare: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: space.sm,
+    height: 34,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surface,
+    ...shadow,
+  },
+  compareOn: { backgroundColor: colors.primary },
+  noteRow: { flexDirection: 'row', alignItems: 'center', gap: space.xxs + 2 },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4, marginTop: space.xs },
 });

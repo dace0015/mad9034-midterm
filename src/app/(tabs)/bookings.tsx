@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -75,11 +75,27 @@ export default function Bookings() {
                       size="small"
                       variant="secondary"
                       icon="document-text-outline"
-                      onPress={() => router.push('/(tabs)/profile')}
+                      onPress={() => router.push('/pet')}
                       style={{ flex: 1 }}
                     />
                   </View>
                 </View>
+                <Pressable
+                  onPress={() => router.push('/stay')}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Stay updates. ${s.firstName} posts after every walk, meal and bedtime`}
+                  style={({ pressed }) => [styles.updates, pressed && { backgroundColor: colors.ivory }]}>
+                  <View style={styles.updatesIcon}>
+                    <Icon name="camera-outline" size={20} color={colors.sage} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <AppText variant="label">Stay updates</AppText>
+                    <AppText variant="caption" color="textSecondary">
+                      {s.firstName} posts after every walk, meal and bedtime
+                    </AppText>
+                  </View>
+                  <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
+                </Pressable>
               </Card>
             );
           })()}
@@ -162,6 +178,18 @@ const styles = StyleSheet.create({
   cover: { width: '100%', height: 140, borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card },
   body: { padding: space.md, gap: space.xxs + 2 },
   actions: { flexDirection: 'row', gap: space.xs, marginTop: space.sm },
+  updates: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    paddingHorizontal: space.md,
+    minHeight: 64,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+    borderBottomLeftRadius: radius.card,
+    borderBottomRightRadius: radius.card,
+  },
+  updatesIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.sageTint, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   avatar: { width: 56, height: 56, borderRadius: 28 },
   newCard: { borderColor: colors.primary, backgroundColor: colors.coralTint },
