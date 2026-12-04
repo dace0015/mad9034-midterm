@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, radius, space } from '@/constants/theme';
 import { AreaId, areas, homeArea } from '@/data/trip';
 import { AppText } from './AppText';
 import { Sheet } from './Sheet';
+import { Icon } from '@/components/Icon';
 
 type Props = { visible: boolean; value: AreaId; onClose: () => void; onSelect: (a: AreaId) => void };
 
@@ -24,7 +24,7 @@ export function AreaPickerSheet({ visible, value, onClose, onSelect }: Props) {
               accessibilityState={{ selected }}
               accessibilityLabel={home ? `${a.name}, your home` : a.name}
               style={[styles.row, selected && styles.rowSelected]}>
-              <Ionicons name={home ? 'home-outline' : 'location-outline'} size={20} color={colors.brandCoral} />
+              <Icon name={home ? 'home-outline' : 'location-outline'} size={20} color={colors.brandCoral} />
               <View style={{ flex: 1 }}>
                 <AppText variant="label">{a.name}</AppText>
                 {home && (
@@ -33,7 +33,7 @@ export function AreaPickerSheet({ visible, value, onClose, onSelect }: Props) {
                   </AppText>
                 )}
               </View>
-              <Ionicons
+              <Icon
                 name={selected ? 'radio-button-on' : 'radio-button-off'}
                 size={22}
                 color={selected ? colors.primary : colors.textTertiary}

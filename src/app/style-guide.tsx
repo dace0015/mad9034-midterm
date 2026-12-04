@@ -1,5 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
-import { ComponentProps, useState } from 'react';
+import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
@@ -7,12 +6,13 @@ import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
+import { Icon, IconName } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Section } from '@/components/Section';
 import { colorDocs, colors, radius, screenPadding, space, type, typeDocs } from '@/constants/theme';
 
-const icons: ComponentProps<typeof Ionicons>['name'][] = [
+const icons: IconName[] = [
   'search-outline',
   'calendar-outline',
   'chatbubble-ellipses-outline',
@@ -142,7 +142,7 @@ export default function StyleGuide() {
             <Button label="Outline" variant="outline" icon="chatbubble-ellipses-outline" />
             <Button label="Text button" variant="ghost" />
             <View style={styles.note}>
-              <Ionicons name="hand-left-outline" size={18} color={colors.textSecondary} />
+              <Icon name="hand-left-outline" size={18} color={colors.textSecondary} />
               <AppText variant="caption" color="textSecondary" style={{ flex: 1 }}>
                 Hover: phones have no hover, so pressed is the touch feedback. On web or desktop, hover uses the
                 pressed shade ({colors.primaryPressed}) without the scale.
@@ -187,7 +187,7 @@ export default function StyleGuide() {
                 accessibilityState={{ expanded: menuOpen }}
                 style={[styles.input, styles.select, menuOpen && styles.inputFocus]}>
                 <AppText variant="bodySmall">{area}</AppText>
-                <Ionicons name={menuOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textSecondary} />
+                <Icon name={menuOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textSecondary} />
               </Pressable>
               {menuOpen && (
                 <View style={styles.menu}>
@@ -204,7 +204,7 @@ export default function StyleGuide() {
                       <AppText variant="bodySmall" style={a === area ? { color: colors.coralTintText } : undefined}>
                         {a}
                       </AppText>
-                      {a === area && <Ionicons name="checkmark" size={18} color={colors.coralTintText} />}
+                      {a === area && <Icon name="checkmark" weight="semibold" size={18} color={colors.coralTintText} />}
                     </Pressable>
                   ))}
                 </View>
@@ -247,31 +247,33 @@ export default function StyleGuide() {
               Nav bar: back chevron (44×44 target) + centered H5 title on ivory, hairline bottom border.
             </AppText>
             <View style={styles.tabDemo}>
-              {[
-                ['search', 'Find care', true],
-                ['calendar-outline', 'Bookings', false],
-                ['chatbubble-ellipses-outline', 'Messages', false],
-                ['person-circle-outline', 'Profile', false],
-              ].map(([icon, label, active]) => (
-                <View key={label as string} style={styles.tabItem}>
-                  <Ionicons name={icon as never} size={22} color={active ? colors.primary : colors.textSecondary} />
+              {(
+                [
+                  ['search', 'Find care', true],
+                  ['calendar-outline', 'Bookings', false],
+                  ['chatbubble-ellipses-outline', 'Messages', false],
+                  ['person-circle-outline', 'Profile', false],
+                ] as [IconName, string, boolean][]
+              ).map(([icon, label, active]) => (
+                <View key={label} style={styles.tabItem}>
+                  <Icon name={icon} size={22} color={active ? colors.primary : colors.textSecondary} />
                   <AppText variant="caption" style={{ color: active ? colors.primary : colors.textSecondary }}>
-                    {label as string}
+                    {label}
                   </AppText>
                 </View>
               ))}
             </View>
             <AppText variant="bodySmall" color="textSecondary">
-              Tab bar: 4 tabs. Active = filled icon in primary coral; inactive = outline icon in secondary text.
+              Tab bar: 4 tabs. Active = primary coral (filled symbol where one exists); inactive = outline symbol in secondary text.
             </AppText>
           </Card>
         </Section>
 
         {/* ICONS */}
-        <Section title="Icons" caption="Ionicons, outline style, 20–24px. Filled only for the active tab.">
+        <Section title="Icons" caption="Apple SF Symbols (Human Interface Guidelines), regular weight, outline style, 20–24px. Filled only for the active tab. Android shows matching Ionicons, since SF Symbols are licensed for Apple platforms only.">
           <Card style={styles.iconGrid}>
             {icons.map((i) => (
-              <Ionicons key={i} name={i} size={24} color={colors.text} />
+              <Icon key={i} name={i} size={24} color={colors.text} />
             ))}
           </Card>
         </Section>

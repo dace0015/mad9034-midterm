@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -6,6 +5,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { Icon } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SitterCard } from '@/components/SitterCard';
 import { colors, screenPadding, space } from '@/constants/theme';
@@ -35,7 +35,7 @@ export default function Results() {
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
       <ScreenHeader title={`Sitters near ${trip.area.name}`} />
       <View style={styles.summary}>
-        <Ionicons name={care.id === 'day' ? 'sunny-outline' : 'moon-outline'} size={16} color={colors.textSecondary} />
+        <Icon name={care.id === 'day' ? 'sunny-outline' : 'moon-outline'} size={16} color={colors.textSecondary} />
         <AppText variant="bodySmall" color="textSecondary">
           {care.label} · {trip.info.shortDates} · {trip.length}
         </AppText>
@@ -51,7 +51,7 @@ export default function Results() {
             {list.length} {list.length === 1 ? 'sitter' : 'sitters'} available
           </AppText>
           <View style={styles.sort}>
-            <Ionicons name="swap-vertical-outline" size={16} color={colors.textSecondary} />
+            <Icon name="swap-vertical-outline" size={16} color={colors.textSecondary} />
             <AppText variant="bodySmall" color="textSecondary">
               Sorted by best match
             </AppText>
@@ -65,7 +65,7 @@ export default function Results() {
         ))}
         {list.length === 0 && (
           <View style={styles.empty}>
-            <Ionicons name="search-outline" size={32} color={colors.textTertiary} />
+            <Icon name="search-outline" size={32} color={colors.textTertiary} />
             <AppText variant="h5">No sitters match all filters</AppText>
             <Button label="Clear filters" variant="outline" size="small" onPress={() => setFilters({ available: true, near: false, anxious: false })} />
           </View>

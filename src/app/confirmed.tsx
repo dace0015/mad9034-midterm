@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { Divider, IconRow } from '@/components/Section';
 import { colors, screenPadding, space } from '@/constants/theme';
@@ -35,7 +35,7 @@ export default function BookingConfirmed() {
       contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.xl }]}>
       <View style={styles.hero}>
         <Animated.View style={[styles.check, { transform: [{ scale: pop }] }]}>
-          <Ionicons name="checkmark" size={48} color={colors.white} />
+          <Icon name="checkmark" weight="bold" size={48} color={colors.white} />
         </Animated.View>
         <AppText variant="h1" align="center" accessibilityRole="header">
           {"You're all set"}

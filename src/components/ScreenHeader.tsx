@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -6,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, screenPadding, space, touchTarget } from '@/constants/theme';
 import { AppText } from './AppText';
+import { Icon, IconName } from '@/components/Icon';
 
 type Props = {
   title?: string;
@@ -42,7 +42,7 @@ export function IconButton({
   onPress,
   filled,
 }: {
-  icon: React.ComponentProps<typeof Ionicons>['name'];
+  icon: IconName;
   label: string;
   onPress: () => void;
   filled?: boolean;
@@ -54,7 +54,7 @@ export function IconButton({
       accessibilityLabel={label}
       hitSlop={4}
       style={({ pressed }) => [styles.iconBtn, filled && styles.iconFilled, pressed && { opacity: 0.6 }]}>
-      <Ionicons name={icon} size={22} color={colors.text} />
+      <Icon name={icon} size={22} color={colors.text} />
     </Pressable>
   );
 }

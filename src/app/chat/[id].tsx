@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
+import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
@@ -87,7 +87,7 @@ export default function Chat() {
           accessibilityRole="button"
           accessibilityLabel="Send message"
           style={[styles.send, !draft.trim() && { backgroundColor: colors.disabledBg }]}>
-          <Ionicons name="arrow-up" size={20} color={draft.trim() ? colors.white : colors.textTertiary} />
+          <Icon name="arrow-up" size={20} color={draft.trim() ? colors.white : colors.textTertiary} />
         </Pressable>
       </View>
     </KeyboardAvoidingView>

@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image, ImageStyle } from 'expo-image';
 import { useState } from 'react';
 import { StyleProp, StyleSheet, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
+import { Icon } from '@/components/Icon';
 
 type Props = { uri: string; style?: StyleProp<ImageStyle>; label?: string };
 
@@ -17,7 +17,7 @@ export function Photo({ uri, style, label }: Props) {
         accessible={!!label}
         accessibilityRole="image"
         accessibilityLabel={label}>
-        <Ionicons name="paw-outline" size={28} color={colors.brandCoral} />
+        <Icon name="paw-outline" size={28} color={colors.brandCoral} />
       </View>
     );
   }

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, pressedScale, radius, shadow, space } from '@/constants/theme';
@@ -6,6 +5,7 @@ import { Sitter } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 import { AppText } from './AppText';
 import { Photo } from './Photo';
+import { Icon } from '@/components/Icon';
 
 type Props = { sitter: Sitter; onPress: () => void };
 
@@ -24,7 +24,7 @@ export function SitterMiniCard({ sitter, onPress }: Props) {
           {sitter.name}
         </AppText>
         <View style={styles.meta}>
-          <Ionicons name="star" size={12} color={colors.text} />
+          <Icon name="star" size={12} color={colors.text} />
           <AppText variant="caption">{sitter.rating.toFixed(1)}</AppText>
           <AppText variant="caption" color="textSecondary" numberOfLines={1} style={{ flexShrink: 1 }}>
             · {km} km

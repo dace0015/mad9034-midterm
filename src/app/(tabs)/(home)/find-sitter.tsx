@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Chip } from '@/components/Chip';
+import { Icon } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SitterCard } from '@/components/SitterCard';
 import { colors, radius, screenPadding, space, touchTarget, type } from '@/constants/theme';
@@ -31,7 +31,7 @@ export default function FindSitter() {
       <ScreenHeader title="Search sitters" />
       <View style={styles.searchWrap}>
         <View style={styles.search}>
-          <Ionicons name="search-outline" size={20} color={colors.textSecondary} />
+          <Icon name="search-outline" size={20} color={colors.textSecondary} />
           <TextInput
             value={query}
             onChangeText={setQuery}
@@ -45,7 +45,7 @@ export default function FindSitter() {
           />
           {query.length > 0 && (
             <Pressable onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={10} style={styles.clear}>
-              <Ionicons name="close-circle" size={20} color={colors.textTertiary} />
+              <Icon name="close-circle" size={20} color={colors.textTertiary} />
             </Pressable>
           )}
         </View>
@@ -65,7 +65,7 @@ export default function FindSitter() {
 
         {matches.length === 0 ? (
           <View style={styles.empty}>
-            <Ionicons name="search-outline" size={32} color={colors.brandCoral} />
+            <Icon name="search-outline" size={32} color={colors.brandCoral} />
             <AppText variant="h5" align="center">
               No sitters match “{query.trim()}”
             </AppText>

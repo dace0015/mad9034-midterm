@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
-import { ComponentProps, ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, space } from '@/constants/theme';
 import { AppText } from './AppText';
+import { Icon, IconName } from '@/components/Icon';
 
 /** Section with an H4 title and optional caption. */
 export function Section({ title, caption, children, right }: { title: string; caption?: string; children: ReactNode; right?: ReactNode }) {
@@ -34,7 +34,7 @@ export function IconRow({
   value,
   iconColor = colors.sage,
 }: {
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: IconName;
   label: string;
   value?: string;
   iconColor?: string;
@@ -42,7 +42,7 @@ export function IconRow({
   return (
     <View style={styles.row}>
       <View style={styles.iconWrap}>
-        <Ionicons name={icon} size={18} color={iconColor} />
+        <Icon name={icon} size={18} color={iconColor} />
       </View>
       <View style={{ flex: 1 }}>
         <AppText variant={value ? 'label' : 'body'}>{label}</AppText>

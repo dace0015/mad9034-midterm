@@ -1,3 +1,5 @@
+import type { IconName } from '@/components/Icon';
+
 import { AreaId, Dates, datesInfo, defaultDates, getArea, homeArea } from './trip';
 // All prototype data lives here. No backend.
 
@@ -94,7 +96,7 @@ export type Sitter = {
   headline: string;
   about: string;
   anxiousExperience: string[];
-  home: { icon: string; label: string }[];
+  home: { icon: IconName; label: string }[];
   homePhoto: string;
   responseTime: string;
   repeatClients: number;

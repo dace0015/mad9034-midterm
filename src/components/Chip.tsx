@@ -1,15 +1,14 @@
-import { Ionicons } from '@expo/vector-icons';
-import { ComponentProps } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { colors, radius, space } from '@/constants/theme';
 import { AppText } from './AppText';
+import { Icon, IconName } from '@/components/Icon';
 
 type Props = {
   label: string;
   selected?: boolean;
   onPress?: () => void;
-  icon?: ComponentProps<typeof Ionicons>['name'];
+  icon?: IconName;
   /** Show a small × to remove (editable needs). */
   removable?: boolean;
 };
@@ -29,12 +28,12 @@ export function Chip({ label, selected, onPress, icon, removable }: Props) {
         selected ? styles.selected : styles.default,
         pressed && { opacity: 0.8 },
       ]}>
-      {selected && !removable && !icon && <Ionicons name="checkmark" size={16} color={fg} />}
-      {icon && <Ionicons name={icon} size={16} color={fg} />}
+      {selected && !removable && !icon && <Icon name="checkmark" weight="semibold" size={16} color={fg} />}
+      {icon && <Icon name={icon} size={16} color={fg} />}
       <AppText variant="label" style={{ color: fg }}>
         {label}
       </AppText>
-      {removable && <Ionicons name="close" size={16} color={fg} />}
+      {removable && <Icon name="close" size={16} color={fg} />}
     </Pressable>
   );
 }

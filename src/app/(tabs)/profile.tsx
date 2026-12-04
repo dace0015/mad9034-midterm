@@ -1,19 +1,17 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
+import { Icon, IconName } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { pet, user } from '@/data/mock';
 
-type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export default function Profile() {
   const insets = useSafeAreaInsets();
@@ -107,7 +105,7 @@ function SettingRow({
       accessibilityRole="button"
       accessibilityLabel={label}
       style={({ pressed }) => [styles.setting, !last && styles.settingBorder, pressed && { backgroundColor: colors.ivory }]}>
-      <Ionicons name={icon} size={22} color={highlight ? colors.brandCoral : colors.text} />
+      <Icon name={icon} size={22} color={highlight ? colors.brandCoral : colors.text} />
       <AppText variant="body" style={{ flex: 1 }}>
         {label}
       </AppText>
@@ -116,7 +114,7 @@ function SettingRow({
           {detail}
         </AppText>
       )}
-      <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
+      <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
     </Pressable>
   );
 }

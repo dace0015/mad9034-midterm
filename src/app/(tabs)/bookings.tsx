@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
@@ -30,7 +30,7 @@ export default function Bookings() {
       {empty && (
         <View style={styles.empty}>
           <View style={styles.emptyIcon}>
-            <Ionicons name="calendar-outline" size={36} color={colors.brandCoral} />
+            <Icon name="calendar-outline" size={36} color={colors.brandCoral} />
           </View>
           <AppText variant="h4" align="center">
             No bookings yet
@@ -131,7 +131,7 @@ export default function Bookings() {
                       {slot.day} · {slot.time}
                     </AppText>
                   </View>
-                  <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
+                  <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
                 </View>
                 {hint && (
                   <AppText variant="caption" color="textSecondary" style={styles.hint}>

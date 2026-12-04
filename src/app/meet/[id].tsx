@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -7,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
@@ -55,7 +55,7 @@ export default function MeetRequest() {
                   accessibilityState={{ selected }}
                   accessibilityLabel={`${m.day} at ${m.time}`}
                   style={[styles.slot, selected && styles.slotSelected]}>
-                  <Ionicons
+                  <Icon
                     name={selected ? 'radio-button-on' : 'radio-button-off'}
                     size={22}
                     color={selected ? colors.primary : colors.textTertiary}

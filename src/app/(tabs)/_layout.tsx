@@ -1,15 +1,13 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
-import { ComponentProps } from 'react';
 
 import { colors, fonts } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { unreadCount } from '@/data/conversation';
+import { Icon, IconName } from '@/components/Icon';
 
-type IconName = ComponentProps<typeof Ionicons>['name'];
 
 function TabIcon({ focused, outline, filled }: { focused: boolean; outline: IconName; filled: IconName }) {
-  return <Ionicons name={focused ? filled : outline} size={24} color={focused ? colors.primary : colors.textSecondary} />;
+  return <Icon name={focused ? filled : outline} size={24} color={focused ? colors.primary : colors.textSecondary} />;
 }
 
 // Outline icon when inactive, filled icon when active (per the style guide).

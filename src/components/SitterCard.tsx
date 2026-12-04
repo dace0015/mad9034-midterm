@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radius, space } from '@/constants/theme';
@@ -8,6 +7,7 @@ import { AppText } from './AppText';
 import { Badge } from './Badge';
 import { Card } from './Card';
 import { Photo } from './Photo';
+import { Icon } from '@/components/Icon';
 
 type Props = { sitter: Sitter; onPress: () => void };
 
@@ -29,7 +29,7 @@ export function SitterCard({ sitter, onPress }: Props) {
             {sitter.name}
           </AppText>
           <View style={styles.rating}>
-            <Ionicons name="star" size={14} color={colors.text} />
+            <Icon name="star" size={14} color={colors.text} />
             <AppText variant="label">{sitter.rating.toFixed(1)}</AppText>
             <AppText variant="bodySmall" color="textSecondary">
               ({sitter.reviewCount})

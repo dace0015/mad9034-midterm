@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -8,6 +7,7 @@ import { Badge } from '@/components/Badge';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { Icon, IconName } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
@@ -16,7 +16,7 @@ import { MeetFeeling, MeetStatus, slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet } from '@/data/mock';
 
 /** Reminders to read before the visit (not a to-do list, nothing to tick off). */
-const prepTips: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }[] = [
+const prepTips: { icon: IconName; text: string }[] = [
   { icon: 'heart-outline', text: "Bring Milo's favourite treats" },
   { icon: 'bed-outline', text: 'Bring his blanket so the home smells familiar' },
   { icon: 'paw-outline', text: 'Let Milo approach on his own terms' },
@@ -82,7 +82,7 @@ export default function MeetingDetails() {
               return (
                 <View key={st.key} style={styles.step}>
                   <View style={[styles.dot, done && styles.dotDone]}>
-                    {done && <Ionicons name="checkmark" size={14} color={colors.white} />}
+                    {done && <Icon name="checkmark" weight="bold" size={14} color={colors.white} />}
                   </View>
                   <AppText variant="caption" color={done ? 'text' : 'textTertiary'}>
                     {st.label}
@@ -120,7 +120,7 @@ export default function MeetingDetails() {
             <Card padded={false}>
               {prepTips.map((tip, i) => (
                 <View key={tip.text} style={[styles.tipRow, i > 0 && styles.tipBorder]}>
-                  <Ionicons name={tip.icon} size={20} color={colors.sage} />
+                  <Icon name={tip.icon} size={20} color={colors.sage} />
                   <AppText variant="bodySmall" style={{ flex: 1 }}>
                     {tip.text}
                   </AppText>
@@ -155,7 +155,7 @@ export default function MeetingDetails() {
   );
 }
 
-const results: Record<MeetFeeling, { icon: React.ComponentProps<typeof Ionicons>['name']; color: string; title: string; text: (first: string) => string }> = {
+const results: Record<MeetFeeling, { icon: IconName; color: string; title: string; text: (first: string) => string }> = {
   goodFit: {
     icon: 'heart-circle',
     color: colors.success,
@@ -174,7 +174,7 @@ function VisitResult({ feeling, sitterFirst }: { feeling: MeetFeeling; sitterFir
   const r = results[feeling];
   return (
     <Card style={[styles.fit, { borderColor: r.color }]}>
-      <Ionicons name={r.icon} size={32} color={r.color} />
+      <Icon name={r.icon} size={32} color={r.color} />
       <View style={{ flex: 1, gap: space.xxs }}>
         <AppText variant="h5">{r.title}</AppText>
         <AppText variant="bodySmall" color="textSecondary">

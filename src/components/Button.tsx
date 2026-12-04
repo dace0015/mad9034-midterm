@@ -1,9 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
-import { ComponentProps } from 'react';
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
 import { colors, pressedScale, radius, space, touchTarget } from '@/constants/theme';
 import { AppText } from './AppText';
+import { Icon, IconName } from '@/components/Icon';
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'ghost';
 
@@ -12,7 +11,7 @@ type Props = {
   onPress?: () => void;
   variant?: Variant;
   disabled?: boolean;
-  icon?: ComponentProps<typeof Ionicons>['name'];
+  icon?: IconName;
   size?: 'large' | 'small';
   style?: StyleProp<ViewStyle>;
   /** Force the pressed look (used on the Style guide). */
@@ -60,7 +59,7 @@ export function Button({
       }}>
       <View style={styles.row}>
         {icon && (
-          <Ionicons name={icon} size={18} color={disabled ? colors.textTertiary : colors[p.text]} />
+          <Icon name={icon} size={18} color={disabled ? colors.textTertiary : colors[p.text]} />
         )}
         <AppText
           variant={size === 'small' ? 'label' : 'button'}

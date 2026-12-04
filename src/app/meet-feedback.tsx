@@ -1,22 +1,21 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ComponentProps, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
+import { Icon, IconName } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { MeetFeeling, slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet } from '@/data/mock';
 
-type IconName = ComponentProps<typeof Ionicons>['name'];
 
 const options: { id: MeetFeeling; icon: IconName; label: string; caption: string }[] = [
-  { id: 'goodFit', icon: 'happy-outline', label: 'Good fit', caption: 'You’re happy to book this sitter' },
-  { id: 'notFit', icon: 'sad-outline', label: 'Not a fit', caption: 'Stayed stressed or kept hiding' },
+  { id: 'goodFit', icon: 'thumbs-up-outline', label: 'Good fit', caption: 'You’re happy to book this sitter' },
+  { id: 'notFit', icon: 'thumbs-down-outline', label: 'Not a fit', caption: 'Stayed stressed or kept hiding' },
 ];
 
 const outcome: Record<MeetFeeling, { icon: IconName; color: string; bg: string; title: string; text: (first: string) => string }> = {
@@ -61,7 +60,7 @@ export default function MeetFeedback() {
           <View style={styles.pair}>
             <Photo uri={pet.photo} style={styles.face} label={pet.name} />
             <View style={styles.heart}>
-              <Ionicons name="paw" size={16} color={colors.brandCoral} />
+              <Icon name="paw" size={16} color={colors.brandCoral} />
             </View>
             <Photo uri={s.photo} style={[styles.face, { marginLeft: -16 }]} label={s.name} />
           </View>
@@ -88,7 +87,7 @@ export default function MeetFeedback() {
                     accessibilityLabel={`${o.label}. ${o.caption}`}
                     style={[styles.option, selected && styles.optionSelected]}>
                     <View style={[styles.optionIcon, selected && { backgroundColor: colors.surface }]}>
-                      <Ionicons name={o.icon} size={24} color={colors.brandCoral} />
+                      <Icon name={o.icon} size={24} color={colors.brandCoral} />
                     </View>
                     <View style={{ flex: 1 }}>
                       <AppText variant="h5">{o.label}</AppText>
@@ -96,7 +95,7 @@ export default function MeetFeedback() {
                         {o.caption}
                       </AppText>
                     </View>
-                    <Ionicons
+                    <Icon
                       name={selected ? 'radio-button-on' : 'radio-button-off'}
                       size={22}
                       color={selected ? colors.primary : colors.textTertiary}
@@ -110,7 +109,7 @@ export default function MeetFeedback() {
         ) : (
           <View style={[styles.result, { backgroundColor: r.bg }]} accessibilityLiveRegion="polite">
             <View style={styles.resultIcon}>
-              <Ionicons name={r.icon} size={32} color={r.color} />
+              <Icon name={r.icon} size={32} color={r.color} />
             </View>
             <AppText variant="h3" align="center">
               {r.title}

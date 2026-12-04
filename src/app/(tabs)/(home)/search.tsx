@@ -1,6 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ComponentProps, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
@@ -8,6 +7,7 @@ import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
+import { Icon, IconName } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
@@ -132,7 +132,7 @@ function Field({
   hint,
   onPress,
 }: {
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: IconName;
   label: string;
   value: string;
   hint?: string;
@@ -145,7 +145,7 @@ function Field({
       style={({ pressed }) => [styles.field, pressed && { backgroundColor: colors.ivory }]}
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={`${label}: ${value}${onPress ? '. Change' : ''}`}>
-      <Ionicons name={icon} size={22} color={colors.brandCoral} />
+      <Icon name={icon} size={22} color={colors.brandCoral} />
       <View style={{ flex: 1 }}>
         <AppText variant="caption" color="textSecondary">
           {label}
@@ -157,7 +157,7 @@ function Field({
           {hint}
         </AppText>
       )}
-      {onPress && <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />}
+      {onPress && <Icon name="chevron-forward" size={18} color={colors.textTertiary} />}
     </Pressable>
   );
 }

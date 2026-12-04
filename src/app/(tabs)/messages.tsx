@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
+import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { colors, screenPadding, space } from '@/constants/theme';
@@ -57,7 +57,7 @@ export default function Messages() {
 
       {sitters.length === 0 && (
         <View style={styles.hint}>
-          <Ionicons name="chatbubbles-outline" size={20} color={colors.textSecondary} />
+          <Icon name="chatbubbles-outline" size={20} color={colors.textSecondary} />
           <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
             Conversations with sitters appear here once you request a meet-and-greet.
           </AppText>

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
@@ -10,6 +9,7 @@ import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { DatePickerSheet } from '@/components/DatePickerSheet';
+import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { PriceBreakdown } from '@/components/PriceBreakdown';
 import { IconButton } from '@/components/ScreenHeader';
@@ -54,7 +54,7 @@ export default function SitterProfile() {
               {s.headline}
             </AppText>
             <View style={styles.meta}>
-              <Ionicons name="star" size={16} color={colors.text} />
+              <Icon name="star" size={16} color={colors.text} />
               <AppText variant="label">
                 {s.rating.toFixed(1)} · {s.reviewCount} reviews
               </AppText>
@@ -79,7 +79,7 @@ export default function SitterProfile() {
               <Card style={{ gap: space.sm }}>
                 {s.anxiousExperience.map((e) => (
                   <View key={e} style={styles.check}>
-                    <Ionicons name="checkmark-circle" size={20} color={colors.sage} />
+                    <Icon name="checkmark-circle" size={20} color={colors.sage} />
                     <AppText variant="bodySmall" style={{ flex: 1 }}>
                       {e}
                     </AppText>
@@ -93,12 +93,12 @@ export default function SitterProfile() {
             <Photo uri={s.homePhoto} style={styles.homePhoto} label={`${s.firstName}'s home`} />
             <View style={{ gap: space.sm }}>
               {s.home.map((h) => (
-                <IconRow key={h.label} icon={h.icon as never} label={h.label} />
+                <IconRow key={h.label} icon={h.icon} label={h.label} />
               ))}
             </View>
             {hasOtherDogs && (
               <View style={styles.note}>
-                <Ionicons name="information-circle-outline" size={18} color={colors.warning} />
+                <Icon name="information-circle-outline" size={18} color={colors.warning} />
                 <AppText variant="bodySmall" style={{ flex: 1, color: colors.warning }}>
                   You noted {pet.name} prefers no other dogs.
                 </AppText>
@@ -123,7 +123,7 @@ export default function SitterProfile() {
                   </View>
                   <View style={{ flexDirection: 'row' }} accessibilityLabel={`${r.rating} stars`}>
                     {Array.from({ length: r.rating }).map((_, i) => (
-                      <Ionicons key={i} name="star" size={12} color={colors.brandCoral} />
+                      <Icon key={i} name="star" size={12} color={colors.brandCoral} />
                     ))}
                   </View>
                 </View>

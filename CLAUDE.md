@@ -46,7 +46,7 @@ Resolution: after a positive meet-and-greet, Erin books a sitter who understands
 
 - **Expo** (latest SDK) with **Expo Router** (file-based routing, tab layout), **TypeScript**.
 - Fonts: `@expo-google-fonts/plus-jakarta-sans` and `@expo-google-fonts/inter` via `expo-font`.
-- Icons: `@expo/vector-icons` — use **Ionicons outline** style consistently (filled variant only for the active tab).
+- Icons: **Apple SF Symbols** via `expo-symbols`, through the shared `<Icon>` component (`src/components/Icon.tsx`), outline style (filled variant only for the active tab). *(Student decision, Dec 4: iPhone-first, so use Apple's Human Interface icons. Android falls back to matching Ionicons from `@expo/vector-icons`, since SF Symbols are licensed for Apple platforms only.)* The logo stays a custom SVG.
 - SVG logo: `react-native-svg`.
 - Splash: `expo-splash-screen` (native splash = coral background + logo), then an in-app animated loading screen.
 - **No backend.** All data is mock data in local files. Keep app state (selected sitter, booking status, meet-and-greet status) in a simple React Context so the flow feels real (e.g. the new booking appears in the Bookings tab).

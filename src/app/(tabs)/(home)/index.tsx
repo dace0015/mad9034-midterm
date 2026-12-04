@@ -1,12 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
+import { Icon, IconName } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
@@ -29,7 +28,7 @@ const careOptions: {
   label: string;
   caption: string;
   photo: string;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: IconName;
 }[] = [
   { id: 'hosts', label: 'Sitter hosts', caption: 'Overnight at their home', photo: photos.backyard, icon: 'home-outline' },
   { id: 'comes', label: 'Sitter comes to you', caption: 'Overnight at your home', photo: photos.livingRoom, icon: 'key-outline' },
@@ -70,7 +69,7 @@ export default function Home() {
             accessibilityRole="search"
             accessibilityLabel="Search sitters or neighbourhoods"
             style={({ pressed }) => [styles.search, pressed && { transform: [{ scale: pressedScale }] }]}>
-            <Ionicons name="search-outline" size={20} color={colors.textSecondary} />
+            <Icon name="search-outline" size={20} color={colors.textSecondary} />
             <AppText variant="body" color="textSecondary">
               Search sitters or neighbourhoods
             </AppText>
@@ -86,7 +85,7 @@ export default function Home() {
                 </AppText>
                 <Badge label={pet.temperament} tone="warning" icon="alert-circle-outline" />
               </View>
-              <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
+              <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
             </View>
           </Card>
         </View>
@@ -95,14 +94,14 @@ export default function Home() {
           {booking && (
             <Card onPress={() => router.push('/(tabs)/bookings')} accessibilityLabel="Upcoming stay, view booking">
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                <Ionicons name="checkmark-circle" size={28} color={colors.success} />
+                <Icon name="checkmark-circle" size={28} color={colors.success} />
                 <View style={{ flex: 1 }}>
                   <AppText variant="h6">Upcoming booking with {getSitter(booking.sitterId).firstName}</AppText>
                   <AppText variant="bodySmall" color="textSecondary">
                     {datesInfo(booking.dates).shortLabel}
                   </AppText>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+                <Icon name="chevron-forward" size={20} color={colors.textSecondary} />
               </View>
             </Card>
           )}
@@ -122,7 +121,7 @@ export default function Home() {
                   <View>
                     <Photo uri={c.photo} style={styles.tilePhoto} />
                     <View style={styles.tileIcon}>
-                      <Ionicons name={c.icon} size={16} color={colors.brandCoral} />
+                      <Icon name={c.icon} size={16} color={colors.brandCoral} />
                     </View>
                   </View>
                   <View style={styles.tileBody}>

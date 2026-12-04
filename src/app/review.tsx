@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -6,6 +5,7 @@ import { AppText } from '@/components/AppText';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { PriceBreakdown } from '@/components/PriceBreakdown';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -37,7 +37,7 @@ export default function ReviewAndPay() {
       <ScrollView contentContainerStyle={styles.content}>
         {!metThisSitter && (
           <View style={styles.meetNote}>
-            <Ionicons name="paw-outline" size={20} color={colors.warning} />
+            <Icon name="paw-outline" size={20} color={colors.warning} />
             <View style={{ flex: 1, gap: space.xxs }}>
               <AppText variant="h6">{`You haven't met ${s.firstName} yet`}</AppText>
               <AppText variant="bodySmall" color="textSecondary">
@@ -109,7 +109,7 @@ export default function ReviewAndPay() {
         <Section title="Payment">
           <Card style={styles.payRow}>
             <View style={styles.cardIcon}>
-              <Ionicons name="card-outline" size={20} color={colors.text} />
+              <Icon name="card-outline" size={20} color={colors.text} />
             </View>
             <View style={{ flex: 1 }}>
               <AppText variant="label">Visa ending 4242</AppText>
@@ -124,7 +124,7 @@ export default function ReviewAndPay() {
         </Section>
 
         <View style={styles.policy}>
-          <Ionicons name="shield-checkmark-outline" size={20} color={colors.sage} />
+          <Icon name="shield-checkmark-outline" size={20} color={colors.sage} />
           <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
             Free cancellation until {trip.info.cancelBy}. After that, 50% of the {stay.unit === "day" ? "daily" : "nightly"} rate is refunded. Every stay includes
             PawConnect care protection.
