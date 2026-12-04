@@ -29,15 +29,13 @@ const steps: { key: MeetStatus; label: string }[] = [
 ];
 
 export default function MeetingDetails() {
-  const { meet, confirmMeet, booking } = useApp();
+  const { meet, confirmMeet, booking, meetUpdate, clearMeetUpdate } = useApp();
   const [checked, setChecked] = useState<string[]>([]);
 
-  // Simulate the sitter accepting the request after a short delay.
+  // Erin is already looking at it, so the sitter's reply isn't "new" for the Bookings badge.
   useEffect(() => {
-    if (meet?.status !== 'requested') return;
-    const t = setTimeout(confirmMeet, 3000);
-    return () => clearTimeout(t);
-  }, [meet?.status, confirmMeet]);
+    if (meetUpdate) clearMeetUpdate();
+  }, [meetUpdate, clearMeetUpdate]);
 
   if (!meet) {
     return (
@@ -112,7 +110,7 @@ export default function MeetingDetails() {
             <IconRow
               icon="location-outline"
               label={`${s.firstName}'s home`}
-              value={meet.status === 'requested' ? s.neighbourhood : `48 Sunnyside Ave, ${s.neighbourhood}`}
+              value={meet.status === 'requested' ? s.neighbourhood : `${s.street}, ${s.neighbourhood}`}
             />
             <IconRow icon="paw-outline" label={`${pet.name} and Erin`} value="Free · no commitment to book" />
           </Card>

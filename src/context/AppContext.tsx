@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 
 import { CareTypeId, defaultNeeds, meetSlots } from '@/data/mock';
 
@@ -28,6 +28,9 @@ type AppState = {
   meet: MeetGreet | null;
   requestMeet: (sitterId: string, slotId: string, message: string) => void;
   confirmMeet: () => void;
+  /** True when the sitter replied and Erin hasn't opened the meet-and-greet yet (drives the Bookings tab badge). */
+  meetUpdate: boolean;
+  clearMeetUpdate: () => void;
   completeMeet: (feeling: MeetFeeling, notes: string[]) => void;
   booking: Booking | null;
   confirmBooking: (sitterId: string) => void;
@@ -41,6 +44,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [needs, setNeeds] = useState<string[]>(defaultNeeds);
   const [meet, setMeet] = useState<MeetGreet | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
+  const [meetUpdate, setMeetUpdate] = useState(false);
+
+  // Simulate the sitter replying a few seconds after Erin sends a request,
+  // wherever she is in the app. The Bookings tab then shows a badge.
+  useEffect(() => {
+    if (meet?.status !== 'requested') return;
+    const t = setTimeout(() => {
+      setMeet((m) => (m && m.status === 'requested' ? { ...m, status: 'confirmed' } : m));
+      setMeetUpdate(true);
+    }, 4000);
+    return () => clearTimeout(t);
+  }, [meet?.status]);
 
   const value = useMemo<AppState>(
     () => ({
@@ -52,6 +67,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       requestMeet: (sitterId, slotId, message) =>
         setMeet({ sitterId, slotId, message, status: 'requested', feeling: null, notes: [] }),
       confirmMeet: () => setMeet((m) => (m ? { ...m, status: 'confirmed' } : m)),
+      meetUpdate,
+      clearMeetUpdate: () => setMeetUpdate(false),
       completeMeet: (feeling, notes) => setMeet((m) => (m ? { ...m, status: 'completed', feeling, notes } : m)),
       booking,
       confirmBooking: (sitterId) => setBooking({ sitterId, reference: 'PC-48213', careType }),
@@ -60,9 +77,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setNeeds(defaultNeeds);
         setMeet(null);
         setBooking(null);
+        setMeetUpdate(false);
       },
     }),
-    [careType, needs, meet, booking]
+    [careType, needs, meet, booking, meetUpdate]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

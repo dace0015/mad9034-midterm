@@ -24,7 +24,9 @@ export default function MeetRequest() {
   const send = () => {
     if (!slot) return;
     requestMeet(s.id, slot, message);
-    router.replace('/meeting');
+    // Back to the tabs and onto Bookings, where the request now waits for a reply.
+    router.dismissAll();
+    router.navigate('/(tabs)/bookings');
   };
 
   return (

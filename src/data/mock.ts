@@ -87,6 +87,8 @@ export type Sitter = {
   firstName: string;
   name: string;
   neighbourhood: string;
+  /** Fictional street address, shared only once a meet-and-greet is confirmed. */
+  street: string;
   distanceKm: number;
   rating: number;
   reviewCount: number;
@@ -114,6 +116,7 @@ export const sitters: Sitter[] = [
     firstName: 'Sarah',
     name: 'Sarah Mitchell',
     neighbourhood: 'Old Ottawa South',
+    street: '48 Sunnyside Ave',
     distanceKm: 1.8,
     rating: 4.9,
     reviewCount: 62,
@@ -169,6 +172,7 @@ export const sitters: Sitter[] = [
     firstName: 'Liam',
     name: 'Liam Carter',
     neighbourhood: 'Hintonburg',
+    street: '112 Armstrong St',
     distanceKm: 3.6,
     rating: 4.8,
     reviewCount: 41,
@@ -216,6 +220,7 @@ export const sitters: Sitter[] = [
     firstName: 'Priya',
     name: 'Priya Nair',
     neighbourhood: 'Westboro',
+    street: '305 Tweedsmuir Ave',
     distanceKm: 4.4,
     rating: 4.9,
     reviewCount: 88,
@@ -259,6 +264,7 @@ export const sitters: Sitter[] = [
     firstName: 'Daniel',
     name: 'Daniel Okafor',
     neighbourhood: 'Alta Vista',
+    street: '27 Pleasant Park Rd',
     distanceKm: 6.2,
     rating: 4.7,
     reviewCount: 23,
@@ -304,7 +310,7 @@ export const stayFor = (care: CareTypeId, s: Sitter) => {
       typeLabel: 'Daytime care',
       where: `At ${s.firstName}'s home in ${s.neighbourhood}`,
       placeLabel: `${s.firstName}'s home`,
-      address: `48 Sunnyside Ave, ${s.neighbourhood}`,
+      address: `${s.street}, ${s.neighbourhood}`,
       schedule: 'Drop-off 8 am, pick-up 6 pm each day',
     };
   }
@@ -329,7 +335,7 @@ export const stayFor = (care: CareTypeId, s: Sitter) => {
     typeLabel: 'Sitter hosts',
     where: `At ${s.firstName}'s home in ${s.neighbourhood}`,
     placeLabel: `${s.firstName}'s home`,
-    address: `48 Sunnyside Ave, ${s.neighbourhood}`,
+    address: `${s.street}, ${s.neighbourhood}`,
     schedule: 'Drop-off Fri 5 pm, pick-up Sun 4 pm',
   };
 };

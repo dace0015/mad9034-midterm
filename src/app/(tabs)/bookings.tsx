@@ -15,7 +15,7 @@ import { getSitter, pet, priceFor, stayFor, trip } from '@/data/mock';
 
 export default function Bookings() {
   const insets = useSafeAreaInsets();
-  const { booking, meet } = useApp();
+  const { booking, meet, meetUpdate, clearMeetUpdate } = useApp();
   const empty = !booking && !meet;
 
   return (
@@ -98,8 +98,29 @@ export default function Bookings() {
               ) : (
                 <Badge label="Requested" tone="warning" icon="time-outline" />
               );
+            const isNew = meetUpdate && meet.status === 'confirmed';
+            const hint =
+              meet.status === 'requested'
+                ? `Request sent · ${s.firstName} usually replies within an hour`
+                : meet.status === 'confirmed'
+                  ? 'Tap to get ready, then tell us how it went'
+                  : null;
             return (
-              <Card onPress={() => router.push('/meeting')} accessibilityLabel={`Meet-and-greet with ${s.name}`}>
+              <Card
+                onPress={() => {
+                  clearMeetUpdate();
+                  router.push('/meeting');
+                }}
+                style={isNew && styles.newCard}
+                accessibilityLabel={`Meet-and-greet with ${s.name}${isNew ? `. New: ${s.firstName} confirmed` : ''}`}>
+                {isNew && (
+                  <View style={styles.newRow}>
+                    <View style={styles.newDot} />
+                    <AppText variant="label" color="coralTintText">
+                      New · {s.firstName} confirmed your meet-and-greet
+                    </AppText>
+                  </View>
+                )}
                 <View style={styles.row}>
                   <Photo uri={s.photo} style={styles.avatar} />
                   <View style={{ flex: 1, gap: 4 }}>
@@ -111,6 +132,11 @@ export default function Bookings() {
                   </View>
                   <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
                 </View>
+                {hint && (
+                  <AppText variant="caption" color="textSecondary" style={styles.hint}>
+                    {hint}
+                  </AppText>
+                )}
               </Card>
             );
           })()}
@@ -137,4 +163,8 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', gap: space.xs, marginTop: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   avatar: { width: 56, height: 56, borderRadius: 28 },
+  newCard: { borderColor: colors.primary, backgroundColor: colors.coralTint },
+  newRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginBottom: space.sm },
+  newDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary },
+  hint: { marginTop: space.sm },
 });

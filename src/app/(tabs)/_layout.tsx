@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { ComponentProps } from 'react';
 
 import { colors, fonts } from '@/constants/theme';
+import { useApp } from '@/context/AppContext';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -17,6 +18,7 @@ const icon = (outline: IconName, filled: IconName) => {
 };
 
 export default function TabLayout() {
+  const { meetUpdate } = useApp();
   return (
     <Tabs
       screenOptions={{
@@ -28,7 +30,17 @@ export default function TabLayout() {
         sceneStyle: { backgroundColor: colors.ivory },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Find care', tabBarIcon: icon('search-outline', 'search') }} />
-      <Tabs.Screen name="bookings" options={{ title: 'Bookings', tabBarIcon: icon('calendar-outline', 'calendar') }} />
+      <Tabs.Screen
+        name="bookings"
+        options={{
+          title: 'Bookings',
+          tabBarIcon: icon('calendar-outline', 'calendar'),
+          // Badge appears when the sitter has replied and Erin hasn't looked yet.
+          tabBarBadge: meetUpdate ? 1 : undefined,
+          tabBarBadgeStyle: { backgroundColor: colors.primary, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 11 },
+          tabBarAccessibilityLabel: meetUpdate ? 'Bookings, 1 new update' : 'Bookings',
+        }}
+      />
       <Tabs.Screen
         name="messages"
         options={{ title: 'Messages', tabBarIcon: icon('chatbubble-ellipses-outline', 'chatbubble-ellipses') }}
