@@ -16,13 +16,13 @@ import { IconButton } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet } from '@/data/mock';
+import { getCareType, getSitter, pet } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 
 export default function SitterProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
-  const { careType, setDates } = useApp();
+  const { careType, setCareType, setDates } = useApp();
   const [pickingDates, setPickingDates] = useState(false);
   const rateUnit = careType === 'day' ? 'day' : 'night';
   const trip = useTrip();
@@ -133,7 +133,7 @@ export default function SitterProfile() {
           </Section>
 
           {trip.datesChosen ? (
-            <Section title="Price for your stay" caption={trip.info.datesLabel}>
+            <Section title="Price for your stay" caption={`${getCareType(careType).label} · ${trip.info.datesLabel}`}>
               <Card>
                 <PriceBreakdown sitter={s} care={careType} dates={trip.dates} />
               </Card>
@@ -212,8 +212,10 @@ export default function SitterProfile() {
         visible={pickingDates}
         value={trip.datesChosen ? trip.dates : null}
         overnight={careType !== 'day'}
+        careType={careType}
         onClose={() => setPickingDates(false)}
-        onDone={(d) => {
+        onDone={(d, care) => {
+          if (care) setCareType(care);
           setDates(d);
           setPickingDates(false);
         }}

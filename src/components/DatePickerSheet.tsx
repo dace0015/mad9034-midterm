@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, space } from '@/constants/theme';
+import { CareTypeId, careTypes } from '@/data/mock';
 import {
   Dates,
   dayLabel,
@@ -14,6 +15,7 @@ import {
 } from '@/data/trip';
 import { AppText } from './AppText';
 import { Button } from './Button';
+import { Chip } from './Chip';
 import { Sheet } from './Sheet';
 
 type Props = {
@@ -22,16 +24,29 @@ type Props = {
   value: Dates | null;
   /** Overnight care needs a start and a later end; daytime care can be one day. */
   overnight: boolean;
+  /**
+   * Pass the current care type to also let Erin choose it here (used on a sitter profile
+   * reached from Home, where she hasn't picked a care type yet). Leave out in Care search.
+   */
+  careType?: CareTypeId;
   onClose: () => void;
-  onDone: (d: Dates) => void;
+  onDone: (d: Dates, care?: CareTypeId) => void;
 };
 
 const weekHeader = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 /** Calendar sheet for picking stay dates in December 2026. Tap a first day, then a last day. */
-export function DatePickerSheet({ visible, value, overnight, onClose, onDone }: Props) {
+export function DatePickerSheet({ visible, value, overnight: overnightProp, careType, onClose, onDone }: Props) {
   const [start, setStart] = useState<number | null>(value?.start ?? null);
   const [end, setEnd] = useState<number | null>(value?.end ?? null);
+  const [care, setCare] = useState<CareTypeId | undefined>(careType);
+  const overnight = care ? care !== 'day' : overnightProp;
+
+  const pickCare = (c: CareTypeId) => {
+    setCare(c);
+    // A single day isn't a valid overnight stay: keep the first day and ask for the last.
+    if (c !== 'day' && start !== null && end === start) setEnd(null);
+  };
 
   const tap = (d: number) => {
     if (start === null || end !== null) {
@@ -66,9 +81,20 @@ export function DatePickerSheet({ visible, value, overnight, onClose, onDone }: 
       onShow={() => {
         setStart(value?.start ?? null);
         setEnd(value?.end ?? null);
+        setCare(careType);
       }}
-      title="When do you need care?"
+      title={care ? 'Care and dates' : 'When do you need care?'}
       subtitle={overnight ? 'Tap the drop-off day, then the pick-up day.' : 'Tap the first day, then the last day.'}>
+      {care && (
+        <View style={{ gap: space.xs }}>
+          <AppText variant="label">Type of care</AppText>
+          <View style={styles.careRow} accessibilityRole="radiogroup">
+            {careTypes.map((c) => (
+              <Chip key={c.id} label={c.label} selected={care === c.id} onPress={() => pickCare(c.id)} />
+            ))}
+          </View>
+        </View>
+      )}
       <View style={styles.monthRow}>
         <AppText variant="h5">{monthLabel}</AppText>
         <AppText variant="label" color="primary" accessibilityLiveRegion="polite">
@@ -129,7 +155,7 @@ export function DatePickerSheet({ visible, value, overnight, onClose, onDone }: 
           }}
           style={{ flex: 1 }}
         />
-        <Button label="Done" onPress={() => draft && onDone(draft)} disabled={!valid} style={{ flex: 2 }} />
+        <Button label="Done" onPress={() => draft && onDone(draft, care)} disabled={!valid} style={{ flex: 2 }} />
       </View>
     </Sheet>
   );
@@ -144,4 +170,5 @@ const styles = StyleSheet.create({
   day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   dayEdge: { backgroundColor: colors.primary },
   actions: { flexDirection: 'row', gap: space.xs },
+  careRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
 });

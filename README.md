@@ -47,7 +47,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 **Booking without a meet-and-greet:** on any sitter profile, tap **Book now** instead. Review and pay shows a gentle note, "You haven't met … yet", recommending a free meet-and-greet first, with a link to request one. Erin can still confirm. The chat with that sitter then starts from the booking.
 
-**Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Until Erin picks dates, sitters show their nightly rate ("$65 / night") instead of a total. The profile's **Add dates** button opens an empty calendar; once she picks her days, the total and the booking buttons appear (with **Change** to adjust). Going through **What kind of care?** → **Show sitters** counts as choosing the dates shown there.
+**Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Until Erin picks dates, sitters show their nightly rate ("$65 / night") instead of a total. The profile's **Add dates** button opens a "Care and dates" sheet: type of care (sitter hosts, sitter comes to you, daytime) plus an empty calendar; once she picks her days, the total and the booking buttons appear (with **Change** to adjust). Going through **What kind of care?** → **Show sitters** counts as choosing the dates shown there.
 
 ### Screens
 
