@@ -1,56 +1,139 @@
-# Welcome to your Expo app 👋
+# PawConnect — Mid-term prototype
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**MAD9034 – UX Design · Major project · Mid-term: Prototype**
 
-## Get started
+PawConnect is a pet-care marketplace that connects pet owners with trusted local sitters — either the sitter hosts the pet, or the sitter comes to the owner's home. Based on interview research, it puts **care and safety before price**: verified sitters, a free meet-and-greet before every stay, and clear total prices up front.
 
-1. Install dependencies
+This repository is a clickable, high-fidelity prototype built in React Native (Expo). It follows **Scenario 1** with the primary persona, **Erin Parker**.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## Persona and scenario
 
-   ```bash
-   npx expo start
-   ```
+**Erin Parker**, 42, Ottawa (Glebe). Communications Coordinator. Lives with her partner and **Milo**, a 7-year-old rescue beagle mix who is anxious around unfamiliar people.
 
-In the output, you'll find options to open the app in a
+> "I need to know that whoever looks after my dog understands his needs and will keep me updated while I'm away."
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Scenario 1 — Finding overnight care.** Erin has a weekend trip (Dec 12–14) and her usual relatives can't help. She needs an experienced overnight sitter who will follow Milo's routine.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Task | Where it happens in the prototype |
+|---|---|
+| 1. Search for overnight care on her dates | Home → Care search |
+| 2. Provide Milo's routine and anxiety needs | Care search (needs pre-filled from Milo's profile, editable) |
+| 3. Narrow results by availability, location, experience | Search results filter chips |
+| 4. Compare profiles, reviews and total prices | Search results → Sitter profile |
+| 5. Contact a sitter and arrange a meet-and-greet | Meet-and-greet request |
+| 6. Confirm Milo is comfortable and book | Meeting details → Review and pay → Booking confirmed |
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## Flow to test
+
+1. Wait for the **splash** and **loading** screens.
+2. **Home:** tap **"Where and when?"**.
+3. **Care search:** see dates, area and Milo's needs (tap a chip to remove it, or add one). Tap **Show sitters**.
+4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Tap **Sarah Mitchell**.
+5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
+6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**.
+7. **Meeting details:** after ~3 seconds Sarah confirms (or tap "Simulate Sarah confirming"). Tap **Milo felt comfortable** → **Book this stay**.
+8. **Review and pay:** check the care plan and total ($142). Tap **Confirm booking**.
+9. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
+10. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
+
+### Screens
+
+1. Splash · 2. Loading · 3. Home (Find care) · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide
+
+---
+
+## How to run it
+
+You need [Node.js](https://nodejs.org) and the **Expo Go** app on your phone (App Store / Google Play).
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code with your phone's camera (iPhone) or the Expo Go app (Android). Your phone and computer must be on the same Wi-Fi.
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Design system (summary)
 
-## Learn more
+The full, live style guide is inside the app: **Profile → Style guide**. Tokens live in [`src/constants/theme.ts`](src/constants/theme.ts).
 
-To learn more about developing your project with Expo, look at the following resources:
+**Logo — "Paw pin":** a coral map pin holding an ivory paw print, with the wordmark "PawConnect" in Plus Jakarta Sans Bold. Compact version = the pin alone.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+**Colors**
 
-## Join the community
+| Token | Hex | Use |
+|---|---|---|
+| Brand coral | `#E8604C` | Logo, splash, icons, large headings |
+| Primary | `#C94A3A` | Primary buttons (white text 4.64:1), active tab, links |
+| Primary pressed | `#B8432F` | Pressed state |
+| Coral tint | `#FCE9E4` | Selected chips, badges (text `#9E3A2A`, 5.79:1) |
+| Sage (secondary) | `#4A6B5D` | Secondary buttons, trust badges (white text 5.9:1) |
+| Sage tint | `#E7EFEA` | Sage badge backgrounds |
+| Ivory | `#FBF7F2` | App background |
+| Surface | `#FFFFFF` | Cards, sheets, inputs |
+| Charcoal | `#2B2522` | Primary text (14.2:1 on ivory) |
+| Text secondary | `#6B635B` | Secondary text (5.5:1 on ivory) |
+| Text tertiary | `#8A837B` | Placeholders, disabled only |
+| Border | `#E8E1D9` | Hairlines, card borders |
+| Success / Warning / Error | `#1A7F45` / `#B25E00` / `#D92D20` | Status (all ≥ 4.5:1 on white) |
 
-Join our community of developers creating universal apps.
+**Typography:** Plus Jakarta Sans (headings) + Inter (body/UI). H1 32/38 Bold · H2 26/32 Bold · H3 22/28 SemiBold · H4 18/24 · H5 16/22 · H6 14/20 · Body 16/24 · Body small 14/20 · Label 14/20 Medium · Caption 12/16 · Button 16 SemiBold.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Layout:** 4-pt spacing scale (4–40), 20 px screen padding, 44×44 minimum touch targets. Radii: buttons 14, cards 16, inputs 12, chips pill, sheets 24.
+
+**Components:** buttons (primary/secondary/outline/text; default, pressed, disabled), inputs (default, focus, error), chips, badges, cards, bottom sheet, nav bar, tab bar. Icons: Ionicons outline (filled only for the active tab).
+
+**Voice:** warm, calm, reassuring, plain. Sentence case.
+
+---
+
+## Project structure
+
+```
+src/
+  app/              Screens (Expo Router — each file is a screen)
+    (tabs)/         Find care · Bookings · Messages · Profile
+    search.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
+    meeting.tsx, review.tsx, confirmed.tsx, chat/[id].tsx, style-guide.tsx
+  components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
+  constants/theme.ts  Design tokens
+  context/          App state (meet-and-greet and booking status)
+  data/             Mock data (no backend)
+```
+
+---
+
+## Screenshots
+
+_Add screenshots of the key screens here._
+
+---
+
+## Photo credits
+
+All photos are from [Unsplash](https://unsplash.com) under the Unsplash License.
+
+| Used for | Photographer |
+|---|---|
+| Milo (beagle) | [Дарья Шкаруба](https://unsplash.com/photos/a-beagle-dog-sits-looking-directly-at-the-camera-X-CdDuLR4u8) |
+| Sarah Mitchell | [Nicholas Brownlow](https://unsplash.com/photos/a-woman-kissing-her-dog-on-the-cheek-lx_KwA7hlLU) |
+| Liam Carter | [Jordan Heinz](https://unsplash.com/photos/happy-man-embracing-his-small-dog-on-lush-green-grass-5H_OvTW8Hio) |
+| Priya Nair | [Phước Sang](https://unsplash.com/photos/a-young-woman-smiling-while-sitting-indoors-near-a-window--fQ1hCVLCak) |
+| Daniel Okafor | [Andre Patricio Romero Gutierrez](https://unsplash.com/photos/man-smiling-holding-a-black-dogs-paw-outdoors-obowzZ2Owu4) |
+| Erin Parker | [Beatriz Cattel](https://unsplash.com/photos/a-smiling-woman-with-long-brown-hair--UQ85UBIfwo) |
+| Living room | [Clay Banks](https://unsplash.com/photos/cozy-living-room-with-fireplace-and-sectional-sofa-F0XHA42sHkQ) |
+| Backyard | [Josh Lemmon](https://unsplash.com/photos/backyard-with-wooden-fence-and-houses-McEj5yTaY4A) |
+
+People in the photos are stock models, not the personas. All names, reviews, prices and the payment card ("Visa ending 4242") are fictional.
+
+---
+
+## About how this was built
+
+The research, personas, scenario, information architecture, brand and visual design decisions are my own (Assignments 1–5). The code was written with the help of **Claude Code**, an AI coding agent, which the course allows for the prototype ("built with your AI coding agent of choice"). I directed the design, reviewed each screen, and tested the flow on my phone.
