@@ -132,19 +132,11 @@ export default function SitterProfile() {
             ))}
           </Section>
 
-          {trip.datesChosen ? (
+          {/* Without dates, the bottom bar already shows the rate and "Pick dates", so no price section here. */}
+          {trip.datesChosen && (
             <Section title="Price for your stay" caption={`${getCareType(careType).label} · ${trip.info.datesLabel}`}>
               <Card>
                 <PriceBreakdown sitter={s} care={careType} dates={trip.dates} />
-              </Card>
-            </Section>
-          ) : (
-            <Section title="Price" caption="Pick your dates to see the total for your stay, fees included.">
-              <Card style={{ gap: space.md }}>
-                <AppText variant="h4">
-                  ${p.rate} / {rateUnit}
-                </AppText>
-                <Button label="Pick dates" icon="calendar-outline" variant="outline" onPress={() => setPickingDates(true)} />
               </Card>
             </Section>
           )}
