@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
-import { Icon } from '@/components/Icon';
+import { Icon, IconName } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { colors, screenPadding, space } from '@/constants/theme';
@@ -34,7 +34,8 @@ export default function Messages() {
             onPress={() => router.push({ pathname: '/chat/[id]', params: { id: sitter.id } })}
             avatar={<Photo uri={sitter.photo} style={styles.avatar} />}
             name={sitter.name}
-            preview={last.photo ? '📷 Sent a photo' : (last.from === 'me' ? 'You: ' : '') + last.text}
+            preview={last.photo ? 'Sent a photo' : (last.from === 'me' ? 'You: ' : '') + last.text}
+            previewIcon={last.photo ? 'camera-outline' : undefined}
             time={last.time.split(' ')[0]}
             unread={hasUnread(sitter, meet, booking, seenMessages)}
           />
@@ -71,6 +72,7 @@ function Row({
   avatar,
   name,
   preview,
+  previewIcon,
   time,
   unread,
   onPress,
@@ -78,6 +80,8 @@ function Row({
   avatar: React.ReactNode;
   name: string;
   preview: string;
+  /** Small icon before the preview, e.g. a camera for a photo. */
+  previewIcon?: IconName;
   time: string;
   unread?: boolean;
   onPress?: () => void;
@@ -98,9 +102,12 @@ function Row({
             {time}
           </AppText>
         </View>
-        <AppText variant="bodySmall" color={unread ? 'text' : 'textSecondary'} numberOfLines={1}>
-          {preview}
-        </AppText>
+        <View style={styles.preview}>
+          {previewIcon && <Icon name={previewIcon} size={16} color={unread ? colors.text : colors.textSecondary} />}
+          <AppText variant="bodySmall" color={unread ? 'text' : 'textSecondary'} numberOfLines={1} style={{ flex: 1 }}>
+            {preview}
+          </AppText>
+        </View>
       </View>
       {unread && <View style={styles.dot} accessibilityLabel="Unread" />}
     </Pressable>
@@ -108,6 +115,7 @@ function Row({
 }
 
 const styles = StyleSheet.create({
+  preview: { flexDirection: 'row', alignItems: 'center', gap: space.xxs },
   content: { paddingHorizontal: screenPadding, paddingBottom: space.xxxl },
   row: {
     flexDirection: 'row',
