@@ -140,6 +140,7 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
 - "Book now" lets Erin skip the meet-and-greet. Review and pay then shows a gentle note ("You haven't met X yet… we recommend a free meet-and-greet first") with a link to request one; she can still book. The meet-first path stays the main Scenario 1 flow.
 - Sitters reached from Home (search bar, "Sitters near Glebe") show a nightly rate and "Pick dates" until Erin picks dates; the sheet there also lets her choose the care type (student decision, Dec 3), and the calendar opens empty. "Show sitters" in Care search counts as accepting the dates shown.
 - **No second pet.** Milo stays the only pet, so Erin and Milo remain at the heart of the scenario.
+- "How did it go?" (Dec 4): only two answers, **Good fit** and **Not a fit** ("Was Sarah a good fit for Milo?"). No "A bit unsure" option and no "What did you notice?" chips.
 - Later pass (not yet): the meet-and-greet prep checklist should be defined by the user, not fixed.
 
 Must-haves if time runs short: 1–10. Keep 11–14 simple but present.

@@ -6,10 +6,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
-import { Chip } from '@/components/Chip';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { MeetFeeling, slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet } from '@/data/mock';
@@ -17,26 +15,17 @@ import { getSitter, pet } from '@/data/mock';
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 const options: { id: MeetFeeling; icon: IconName; label: string; caption: string }[] = [
-  { id: 'comfortable', icon: 'happy-outline', label: 'Comfortable', caption: 'Relaxed and curious, warmed up quickly' },
-  { id: 'unsure', icon: 'help-circle-outline', label: 'A bit unsure', caption: 'Needed more time to settle' },
+  { id: 'goodFit', icon: 'happy-outline', label: 'Good fit', caption: 'You’re happy to book this sitter' },
   { id: 'notFit', icon: 'sad-outline', label: 'Not a fit', caption: 'Stayed stressed or kept hiding' },
 ];
 
 const outcome: Record<MeetFeeling, { icon: IconName; color: string; bg: string; title: string; text: (first: string) => string }> = {
-  comfortable: {
+  goodFit: {
     icon: 'heart',
     color: colors.success,
     bg: colors.successTint,
     title: 'Great match',
-    text: (first) => `${pet.name} felt comfortable with ${first}. Your notes will go into his care plan.`,
-  },
-  unsure: {
-    icon: 'time-outline',
-    color: colors.warning,
-    bg: colors.warningTint,
-    title: 'That’s okay',
-    text: (first) =>
-      `Shy dogs often need a second hello. ${first} will see your notes and go slowly. You can still book, or meet someone else.`,
+    text: (first) => `Glad the visit went well. You’re ready to book ${first} for ${pet.name}’s stay.`,
   },
   notFit: {
     icon: 'leaf-outline',
@@ -53,15 +42,11 @@ export default function MeetFeedback() {
   const s = getSitter(meet?.sitterId);
   const slot = slotFor(meet?.slotId);
   const [feeling, setFeeling] = useState<MeetFeeling | null>(meet?.feeling ?? null);
-  const [notes, setNotes] = useState<string[]>(meet?.notes ?? []);
   const [submitted, setSubmitted] = useState(meet?.status === 'completed');
-
-  const noticeChips = ['Took treats', `Let ${s.firstName} pet him`, 'Explored the home', 'Settled after a while', 'Stayed close to me'];
-  const toggleNote = (n: string) => setNotes((c) => (c.includes(n) ? c.filter((x) => x !== n) : [...c, n]));
 
   const save = () => {
     if (!feeling) return;
-    completeMeet(feeling, notes);
+    completeMeet(feeling);
     setSubmitted(true);
   };
 
@@ -88,7 +73,7 @@ export default function MeetFeedback() {
         {!submitted || !r ? (
           <>
             <AppText variant="h3" align="center" accessibilityRole="header">
-              How did {pet.name} feel with {s.firstName}?
+              Was {s.firstName} a good fit for {pet.name}?
             </AppText>
 
             <View style={{ gap: space.xs }} accessibilityRole="radiogroup">
@@ -121,13 +106,6 @@ export default function MeetFeedback() {
               })}
             </View>
 
-            <Section title="What did you notice?" caption={`Optional. This helps ${s.firstName} plan the stay.`}>
-              <View style={styles.chips}>
-                {noticeChips.map((n) => (
-                  <Chip key={n} label={n} selected={notes.includes(n)} onPress={() => toggleNote(n)} />
-                ))}
-              </View>
-            </Section>
           </>
         ) : (
           <View style={[styles.result, { backgroundColor: r.bg }]} accessibilityLiveRegion="polite">
@@ -140,15 +118,6 @@ export default function MeetFeedback() {
             <AppText variant="body" color="textSecondary" align="center">
               {r.text(s.firstName)}
             </AppText>
-            {notes.length > 0 && (
-              <View style={[styles.chips, { justifyContent: 'center' }]}>
-                {notes.map((n) => (
-                  <View key={n} style={styles.noteTag}>
-                    <AppText variant="caption">{n}</AppText>
-                  </View>
-                ))}
-              </View>
-            )}
             <Pressable onPress={() => setSubmitted(false)} accessibilityRole="button" hitSlop={12} style={styles.change}>
               <AppText variant="label" color="primary">
                 Change answer
@@ -166,12 +135,7 @@ export default function MeetFeedback() {
         ) : booking ? (
           <Button label="View booking" variant="secondary" onPress={() => router.navigate('/(tabs)/bookings')} />
         ) : (
-          <View style={{ gap: space.xs }}>
-            <Button label="Continue to booking" icon="arrow-forward" onPress={() => router.push('/review')} />
-            {feeling === 'unsure' && (
-              <Button label="Meet another sitter" variant="outline" onPress={() => router.navigate('/results')} />
-            )}
-          </View>
+          <Button label="Continue to booking" icon="arrow-forward" onPress={() => router.push('/review')} />
         )}
       </BottomBar>
     </View>
@@ -215,7 +179,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   result: { alignItems: 'center', gap: space.sm, padding: space.xl, borderRadius: radius.card },
   resultIcon: {
     width: 64,
@@ -225,6 +188,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  noteTag: { backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
   change: { minHeight: 44, justifyContent: 'center' },
 });

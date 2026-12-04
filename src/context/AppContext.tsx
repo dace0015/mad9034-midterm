@@ -6,7 +6,7 @@ import { AreaId, Dates, defaultDates, homeArea } from '@/data/trip';
 export type MeetStatus = 'none' | 'requested' | 'confirmed' | 'completed';
 
 /** How the pet felt at the meet-and-greet (Erin's answer on the "How did it go?" screen). */
-export type MeetFeeling = 'comfortable' | 'unsure' | 'notFit';
+export type MeetFeeling = 'goodFit' | 'notFit';
 
 export type MeetGreet = {
   sitterId: string;
@@ -15,8 +15,6 @@ export type MeetGreet = {
   status: MeetStatus;
   /** Set after the visit; null until then. */
   feeling: MeetFeeling | null;
-  /** What Erin noticed during the visit (optional chips). */
-  notes: string[];
 };
 
 type Booking = { sitterId: string; reference: string; careType: CareTypeId; dates: Dates; areaId: AreaId; /** True if Erin booked without a meet-and-greet. */ skippedMeet: boolean };
@@ -45,7 +43,7 @@ type AppState = {
   /** True when the sitter replied and Erin hasn't opened the meet-and-greet yet (drives the Bookings tab badge). */
   meetUpdate: boolean;
   clearMeetUpdate: () => void;
-  completeMeet: (feeling: MeetFeeling, notes: string[]) => void;
+  completeMeet: (feeling: MeetFeeling) => void;
   /** Sitter messages Erin has seen, per sitter id (drives the Messages tab badge). */
   seenMessages: Record<string, number>;
   markChatRead: (sitterId: string, count: number) => void;
@@ -99,11 +97,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setNeeds,
       meet,
       requestMeet: (sitterId, slotId, message) =>
-        setMeet({ sitterId, slotId, message, status: 'requested', feeling: null, notes: [] }),
+        setMeet({ sitterId, slotId, message, status: 'requested', feeling: null }),
       confirmMeet: () => setMeet((m) => (m ? { ...m, status: 'confirmed' } : m)),
       meetUpdate,
       clearMeetUpdate: () => setMeetUpdate(false),
-      completeMeet: (feeling, notes) => setMeet((m) => (m ? { ...m, status: 'completed', feeling, notes } : m)),
+      completeMeet: (feeling) => setMeet((m) => (m ? { ...m, status: 'completed', feeling } : m)),
       seenMessages,
       // Returns the same object when nothing changed, so calling it from an effect can't loop.
       markChatRead: (sitterId, count) => setSeenMessages((prev) => (prev[sitterId] === count ? prev : { ...prev, [sitterId]: count })),

@@ -74,7 +74,7 @@ export default function ReviewAndPay() {
               <IconRow
                 icon="checkmark-circle-outline"
                 label="Meet-and-greet done"
-                value={meet.feeling === 'comfortable' ? `${pet.name} felt comfortable with ${s.firstName}` : `${pet.name} was a bit unsure · ${s.firstName} will go slowly`}
+                value={`You agreed ${s.firstName} is a good fit`}
               />
             )}
             <IconRow icon="calendar-outline" label={trip.info.datesLabel} value={`${stay.length} · ${stay.schedule}`} />
@@ -92,13 +92,6 @@ export default function ReviewAndPay() {
                 <View key={n} style={styles.need}>
                   <AppText variant="caption" color="coralTintText">
                     {n}
-                  </AppText>
-                </View>
-              ))}
-              {(metThisSitter ? meet.notes : []).map((n) => (
-                <View key={n} style={[styles.need, { backgroundColor: colors.sageTint }]}>
-                  <AppText variant="caption" color="sage">
-                    Visit: {n}
                   </AppText>
                 </View>
               ))}

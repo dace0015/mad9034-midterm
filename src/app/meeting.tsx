@@ -130,7 +130,7 @@ export default function MeetingDetails() {
           </Section>
         )}
 
-        {meet.status === 'completed' && meet.feeling && <VisitResult feeling={meet.feeling} sitterFirst={s.firstName} notes={meet.notes} />}
+        {meet.status === 'completed' && meet.feeling && <VisitResult feeling={meet.feeling} sitterFirst={s.firstName} />}
       </ScrollView>
 
       {meet.status === 'confirmed' && (
@@ -156,17 +156,11 @@ export default function MeetingDetails() {
 }
 
 const results: Record<MeetFeeling, { icon: React.ComponentProps<typeof Ionicons>['name']; color: string; title: string; text: (first: string) => string }> = {
-  comfortable: {
+  goodFit: {
     icon: 'heart-circle',
     color: colors.success,
     title: 'Care fit agreed',
-    text: (first) => `${pet.name} felt comfortable with ${first}. You're ready to book.`,
-  },
-  unsure: {
-    icon: 'time',
-    color: colors.warning,
-    title: `${pet.name} was a bit unsure`,
-    text: (first) => `That's normal for a shy dog. ${first} knows to go slowly. You can still book, or meet another sitter.`,
+    text: (first) => `You agreed ${first} is a good fit for ${pet.name}. You're ready to book.`,
   },
   notFit: {
     icon: 'close-circle',
@@ -176,7 +170,7 @@ const results: Record<MeetFeeling, { icon: React.ComponentProps<typeof Ionicons>
   },
 };
 
-function VisitResult({ feeling, sitterFirst, notes }: { feeling: MeetFeeling; sitterFirst: string; notes: string[] }) {
+function VisitResult({ feeling, sitterFirst }: { feeling: MeetFeeling; sitterFirst: string }) {
   const r = results[feeling];
   return (
     <Card style={[styles.fit, { borderColor: r.color }]}>
@@ -186,13 +180,6 @@ function VisitResult({ feeling, sitterFirst, notes }: { feeling: MeetFeeling; si
         <AppText variant="bodySmall" color="textSecondary">
           {r.text(sitterFirst)}
         </AppText>
-        {notes.length > 0 && (
-          <View style={styles.notes}>
-            {notes.map((n) => (
-              <Badge key={n} label={n} tone="sage" />
-            ))}
-          </View>
-        )}
       </View>
     </Card>
   );
@@ -222,5 +209,4 @@ const styles = StyleSheet.create({
   tipRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, minHeight: 52 },
   tipBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   fit: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  notes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space.xxs },
 });

@@ -36,7 +36,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
 6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
 7. **Sarah replies:** about 4 seconds later she confirms (simulated). A **1** badge appears on the Bookings tab (and on Messages, since Sarah also sent a message; opening her chat clears it) and the card is highlighted: "New · Sarah confirmed your meet-and-greet". Tap the card to open **Meeting details**, read the "Before you go" tips, then tap **Tell us how it went** (this stands in for coming back after the visit).
-8. **How did it go?:** choose **Comfortable**, optionally tap what you noticed (e.g. "Took treats"), tap **Save**, then **Continue to booking**. ("A bit unsure" and "Not a fit" show the other paths.)
+8. **How did it go?:** choose **Good fit**, tap **Save**, then **Continue to booking**. ("Not a fit" shows the other path.)
 9. **Review and pay:** see "Meet-and-greet done", your visit notes in the care plan, and the total ($142). Tap **Confirm booking**.
 10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
 11. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
