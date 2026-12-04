@@ -196,6 +196,9 @@ Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fres
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/24-style-guide-inputs.png" width="220" alt="Inputs, dropdown, chips"><br><sub>Inputs, dropdown, chips</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/25-style-guide-layout.png" width="220" alt="Layout and grid"><br><sub>Layout and grid</sub></td>
   </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/26-style-guide-icons.png" width="220" alt="Navigation and SF Symbols icons"><br><sub>Navigation and icons (SF Symbols)</sub></td>
+  </tr>
 </table>
 
 ---
