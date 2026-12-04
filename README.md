@@ -19,11 +19,15 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 | Task | Where it happens in the prototype |
 |---|---|
 | 1. Search for overnight care on her dates | Home → Care search |
-| 2. Provide Milo's routine and anxiety needs | Care search (needs pre-filled from Milo's profile, editable) |
+| 2. Provide Milo's routine and anxiety needs | Milo's profile (personality traits, routine, settling tips, health) → pre-fills his needs in Care search, editable per trip |
 | 3. Narrow results by availability, location, experience | Search results filter chips |
 | 4. Compare profiles, reviews and total prices | Search results → Sitter profile |
 | 5. Contact a sitter and arrange a meet-and-greet | Meet-and-greet request |
-| 6. Confirm Milo is comfortable and book | Meeting details → Review and pay → Booking confirmed |
+| 6. Confirm Milo is comfortable and book | Meeting details → How did it go? (**Good fit**) → Review and pay → Booking confirmed |
+
+**Resolution:** after a positive meet-and-greet, Erin books Sarah Mitchell, who knows Milo's routine. Before she leaves, she sees the care plan and the total cost ($65 × 2 nights + $12 service fee = **$142**). The booking then appears in the Bookings tab, and Sarah's chat in Messages.
+
+**Scope:** this prototype covers Scenario 1 in depth with the primary persona, as approved by the professor. The secondary persona, Liam Carter, appears in the prototype as one of the sitters Erin compares.
 
 ---
 
@@ -57,6 +61,27 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 ---
 
+## How this meets the assignment
+
+| Requirement (Mid-term: Prototype) | Where to find it |
+|---|---|
+| Clickable high-fidelity prototype | This Expo app, built with an AI coding agent (allowed by the course) |
+| Primary logo + compact version | Splash, Home header, app icon. Both versions are shown in **Profile → Style guide → Logo** |
+| Splash and loading screens using the logo and theme | Splash (coral background, ivory paw pin, tagline) → loading screen (pulsing pin) |
+| Colour palette with hex values and WCAG contrast | **Style guide → Colors**: primary, secondary, accent, neutrals, success/warning/error and interaction states, each with hex value and contrast ratio |
+| Typography: font pair and H1–H6, body, caption, label rules | **Style guide → Typography** (Plus Jakarta Sans + Inter, rendered live) |
+| UI styles: buttons, inputs, dropdowns, cards, modals, nav and tab bars, icons, spacing, grid | **Style guide → Buttons / Inputs / Layout and grid**. Buttons show default, pressed and disabled. Hover isn't used on touch screens. |
+| Splash, Home, and a main feature flow (3–5+ screens) | Splash → Home → Care search → Results → Sitter profile → Meet-and-greet → Meeting details → How did it go? → Review and pay → Booking confirmed |
+| Supporting screens | Bookings, Messages + chat, Profile, Milo's profile (view and edit), Sitter search |
+| Guiding user flow: explore content | Home care types, sitters near Glebe, sitter search, sitter profiles and reviews |
+| Guiding user flow: move between sections | 4-tab bar (Find care · Bookings · Messages · Profile) plus pushed flow screens with a back button |
+| Guiding user flow: in-app actions | Pick dates and area, edit needs, filter results, request a meet-and-greet, give feedback, book, message, edit Milo's profile |
+| Guiding user flow: screens change with choices | Filters change the results. Dates and area change prices and distances. Good fit / Not a fit lead to different next steps. Book now (without meeting) shows a reminder. Milo's profile changes the needs in Care search. |
+| Guiding user flow: realistic task | Scenario 1, end to end (see above) |
+| Consistent colour, type, spacing, components | All screens use shared tokens ([`theme.ts`](src/constants/theme.ts)) and shared components |
+
+---
+
 ## How to run it
 
 You need [Node.js](https://nodejs.org) and the **Expo Go** app on your phone (App Store / Google Play).
@@ -67,6 +92,10 @@ npx expo start
 ```
 
 Scan the QR code with your phone's camera (iPhone) or the Expo Go app (Android). Your phone and computer must be on the same Wi-Fi.
+
+**Can't run it?** The [Screenshots](#screenshots) section below walks through the whole Scenario 1 flow, screen by screen, in order.
+
+**Tip:** the prototype has no backend, so app state resets when the app restarts. To replay the flow, use **Profile → Restart demo**.
 
 ---
 
@@ -112,10 +141,11 @@ src/
     (tabs)/         Find care · Bookings · Messages · Profile
       (home)/       Find care stack: Home, Care search, Results, Sitter search
     search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
-    meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx, style-guide.tsx
+    meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx,
+    pet.tsx (Milo's profile), style-guide.tsx
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
   constants/theme.ts  Design tokens
-  context/          App state (meet-and-greet and booking status)
+  context/          App state (dates, area, Milo's profile and needs, meet-and-greet and booking status)
   data/             Mock data (no backend)
 ```
 
