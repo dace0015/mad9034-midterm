@@ -25,9 +25,22 @@ const icons: ComponentProps<typeof Ionicons>['name'][] = [
   'heart-outline',
 ];
 
+const areas = ['Glebe', 'Old Ottawa South', 'Westboro'];
+
+const layoutRules: [string, string][] = [
+  ['Screen padding', '20 left and right'],
+  ['Columns', 'Single column; 2 or 3 equal columns for tiles and buttons, 12 gap'],
+  ['Between sections', '24–32'],
+  ['Inside cards', '16 padding, 8–12 between items'],
+  ['Baseline', 'Every size snaps to the 4-pt scale'],
+  ['Bottom bar', 'Sticky actions above the safe area'],
+];
+
 export default function StyleGuide() {
   const [sheet, setSheet] = useState(false);
   const [chip, setChip] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [area, setArea] = useState(areas[0]);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
@@ -128,6 +141,13 @@ export default function StyleGuide() {
             </AppText>
             <Button label="Outline" variant="outline" icon="chatbubble-ellipses-outline" />
             <Button label="Text button" variant="ghost" />
+            <View style={styles.note}>
+              <Ionicons name="hand-left-outline" size={18} color={colors.textSecondary} />
+              <AppText variant="caption" color="textSecondary" style={{ flex: 1 }}>
+                Hover: phones have no hover, so pressed is the touch feedback. On web or desktop, hover uses the
+                pressed shade ({colors.primaryPressed}) without the scale.
+              </AppText>
+            </View>
           </Card>
         </Section>
 
@@ -156,6 +176,42 @@ export default function StyleGuide() {
               </View>
               <AppText variant="caption" color="error">
                 Please choose your dates
+              </AppText>
+            </View>
+            <View style={{ gap: 6 }}>
+              <AppText variant="label">Dropdown</AppText>
+              <Pressable
+                onPress={() => setMenuOpen(!menuOpen)}
+                accessibilityRole="button"
+                accessibilityLabel={`Area, ${area}`}
+                accessibilityState={{ expanded: menuOpen }}
+                style={[styles.input, styles.select, menuOpen && styles.inputFocus]}>
+                <AppText variant="bodySmall">{area}</AppText>
+                <Ionicons name={menuOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textSecondary} />
+              </Pressable>
+              {menuOpen && (
+                <View style={styles.menu}>
+                  {areas.map((a) => (
+                    <Pressable
+                      key={a}
+                      onPress={() => {
+                        setArea(a);
+                        setMenuOpen(false);
+                      }}
+                      accessibilityRole="menuitem"
+                      accessibilityState={{ selected: a === area }}
+                      style={({ pressed }) => [styles.menuItem, (pressed || a === area) && { backgroundColor: colors.coralTint }]}>
+                      <AppText variant="bodySmall" style={a === area ? { color: colors.coralTintText } : undefined}>
+                        {a}
+                      </AppText>
+                      {a === area && <Ionicons name="checkmark" size={18} color={colors.coralTintText} />}
+                    </Pressable>
+                  ))}
+                </View>
+              )}
+              <AppText variant="caption" color="textSecondary">
+                Same field style with a chevron. Open = primary border; selected option in coral tint with a check. Long
+                lists open in a bottom sheet instead (like the area picker).
               </AppText>
             </View>
             <View style={styles.wrap}>
@@ -252,6 +308,36 @@ export default function StyleGuide() {
           </View>
         </Section>
 
+        {/* LAYOUT AND GRID */}
+        <Section title="Layout and grid" caption="Mobile-first, single column, built on the 4-pt scale.">
+          <Card style={{ gap: space.md }}>
+            {/* Mini screen: shaded side margins, a full-width card, a 2-column tile row and a sticky bar. */}
+            <View style={styles.gridDemo} accessibilityLabel="Layout example: 20 point side margins, full-width card, two-column tiles, sticky bottom bar">
+              <View style={styles.gridMargin} />
+              <View style={styles.gridBody}>
+                <View style={[styles.gridBlock, { height: 28 }]} />
+                <View style={styles.gridCols}>
+                  <View style={[styles.gridBlock, { flex: 1, height: 40 }]} />
+                  <View style={[styles.gridBlock, { flex: 1, height: 40 }]} />
+                </View>
+                <View style={[styles.gridBlock, { height: 22 }]} />
+                <View style={[styles.gridBlock, styles.gridBar]} />
+              </View>
+              <View style={styles.gridMargin} />
+            </View>
+            {layoutRules.map(([k, v]) => (
+              <View key={k} style={styles.ruleRow}>
+                <AppText variant="label" style={{ width: 120 }}>
+                  {k}
+                </AppText>
+                <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
+                  {v}
+                </AppText>
+              </View>
+            ))}
+          </Card>
+        </Section>
+
         {/* VOICE */}
         <Section title="Voice">
           <Card style={{ gap: space.xs }}>
@@ -307,6 +393,37 @@ const styles = StyleSheet.create({
     ...type.bodySmall,
   },
   inputFocus: { borderColor: colors.primary, borderWidth: 2, backgroundColor: colors.surface },
+  note: { flexDirection: 'row', gap: space.xs, alignItems: 'flex-start', marginTop: space.xxs },
+  select: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  menu: {
+    borderRadius: radius.input,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    overflow: 'hidden',
+  },
+  menuItem: {
+    minHeight: 44,
+    paddingHorizontal: space.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  gridDemo: {
+    flexDirection: 'row',
+    height: 180,
+    borderRadius: radius.input,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.ivory,
+    overflow: 'hidden',
+  },
+  gridMargin: { width: space.lg, backgroundColor: colors.coralTint },
+  gridBody: { flex: 1, paddingVertical: space.sm, gap: space.xs },
+  gridCols: { flexDirection: 'row', gap: space.xs },
+  gridBlock: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 6 },
+  gridBar: { marginTop: 'auto', height: 26, backgroundColor: colors.sageTint, borderColor: colors.sageTint },
+  ruleRow: { flexDirection: 'row', gap: space.sm, alignItems: 'baseline' },
   tabDemo: {
     flexDirection: 'row',
     borderTopWidth: 1,

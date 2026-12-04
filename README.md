@@ -4,7 +4,7 @@
 
 PawConnect is a pet-care marketplace that connects pet owners with trusted local sitters — either the sitter hosts the pet, or the sitter comes to the owner's home. Based on interview research, it puts **care and safety before price**: verified sitters, a free meet-and-greet before every stay, and clear total prices up front.
 
-This repository is a clickable, high-fidelity prototype built in React Native (Expo). It follows **Scenario 1** with the primary persona, **Erin Parker**.
+This repository is a clickable, high-fidelity prototype built in React Native (Expo). It follows **Scenario 1** with the primary persona, **Erin Parker**. Building one scenario in depth as a coded prototype was approved by the professor (the secondary persona, Liam Carter, appears as one of the sitters).
 
 ---
 
@@ -94,9 +94,9 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 
 **Typography:** Plus Jakarta Sans (headings) + Inter (body/UI). H1 32/38 Bold · H2 26/32 Bold · H3 22/28 SemiBold · H4 18/24 · H5 16/22 · H6 14/20 · Body 16/24 · Body small 14/20 · Label 14/20 Medium · Caption 12/16 · Button 16 SemiBold.
 
-**Layout:** 4-pt spacing scale (4–40), 20 px screen padding, 44×44 minimum touch targets. Radii: buttons 14, cards 16, inputs 12, chips pill, sheets 24.
+**Layout and grid:** mobile-first single column on a 4-pt spacing scale (4–40). 20 px screen padding; 2 or 3 equal columns with a 12 px gap for tiles and button pairs; 24–32 px between sections; 16 px padding inside cards; sticky bottom action bar above the safe area; 44×44 minimum touch targets. Radii: buttons 14, cards 16, inputs 12, chips pill, sheets 24.
 
-**Components:** buttons (primary/secondary/outline/text; default, pressed, disabled), inputs (default, focus, error), chips, badges, cards, bottom sheet, nav bar, tab bar. Icons: Ionicons outline (filled only for the active tab).
+**Components:** buttons (primary/secondary/outline/text; default, pressed, disabled — hover isn't used on touch screens, and on web it would use the pressed shade without the scale), inputs (default, focus, error), dropdown (closed, open, selected option), chips, badges, cards, bottom sheet, nav bar, tab bar. Icons: Ionicons outline (filled only for the active tab).
 
 **Voice:** warm, calm, reassuring, plain. Sentence case.
 
