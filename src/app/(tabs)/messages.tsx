@@ -8,12 +8,12 @@ import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { conversationSitters, messagesWith } from '@/data/conversation';
+import { conversationSitters, hasUnread, messagesWith } from '@/data/conversation';
 import { otherConversations } from '@/data/mock';
 
 export default function Messages() {
   const insets = useSafeAreaInsets();
-  const { meet, booking } = useApp();
+  const { meet, booking, seenMessages } = useApp();
   const sitters = conversationSitters(meet, booking);
 
   return (
@@ -36,7 +36,7 @@ export default function Messages() {
             name={sitter.name}
             preview={last.photo ? '📷 Sent a photo' : (last.from === 'me' ? 'You: ' : '') + last.text}
             time={last.time.split(' ')[0]}
-            unread={last.from === 'them'}
+            unread={hasUnread(sitter, meet, booking, seenMessages)}
           />
         );
       })}

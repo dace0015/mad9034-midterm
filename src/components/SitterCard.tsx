@@ -57,7 +57,7 @@ export function SitterCard({ sitter, onPress }: Props) {
               ${p.rate} / {p.unit}
             </AppText>
             <AppText variant="bodySmall" color="textSecondary">
-              · add dates for a total
+              · pick dates for a total
             </AppText>
           </View>
         )}

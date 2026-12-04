@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,18 +9,26 @@ import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { messagesWith } from '@/data/conversation';
+import { messagesWith, sitterMessageCount } from '@/data/conversation';
 import { ChatMessage, getSitter } from '@/data/mock';
 
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
-  const { meet, booking } = useApp();
+  const { meet, booking, markChatRead } = useApp();
   const insets = useSafeAreaInsets();
   const [extra, setExtra] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const msgs = [...messagesWith(s, meet, booking), ...extra];
+  const thread = messagesWith(s, meet, booking);
+  const msgs = [...thread, ...extra];
+  const fromSitter = sitterMessageCount(thread);
+
+  // Erin is reading this chat, so everything the sitter has sent so far counts as read
+  // (including a reply that arrives while it's open).
+  useEffect(() => {
+    markChatRead(s.id, fromSitter);
+  }, [markChatRead, s.id, fromSitter]);
 
   const send = () => {
     const text = draft.trim();

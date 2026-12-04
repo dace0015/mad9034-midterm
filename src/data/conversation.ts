@@ -46,3 +46,15 @@ export function conversationSitters(meet: MeetGreet | null, booking: Booking): S
   const ids = [booking?.sitterId, meet?.sitterId].filter((id): id is string => !!id);
   return [...new Set(ids)].map(getSitter);
 }
+
+/** How many messages the sitter has sent so far in this chat. */
+export const sitterMessageCount = (msgs: ChatMessage[]) => msgs.filter((m) => m.from === 'them').length;
+
+/** True when the sitter has sent something Erin hasn't opened yet. */
+export function hasUnread(s: Sitter, meet: MeetGreet | null, booking: Booking, seen: Record<string, number>) {
+  return sitterMessageCount(messagesWith(s, meet, booking)) > (seen[s.id] ?? 0);
+}
+
+/** Number of conversations with unread sitter messages (the Messages tab badge). */
+export const unreadCount = (meet: MeetGreet | null, booking: Booking, seen: Record<string, number>) =>
+  conversationSitters(meet, booking).filter((s) => hasUnread(s, meet, booking, seen)).length;

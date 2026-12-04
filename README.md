@@ -35,7 +35,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Tap **Sarah Mitchell**.
 5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
 6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
-7. **Sarah replies:** about 4 seconds later she confirms (simulated). A **1** badge appears on the Bookings tab and the card is highlighted: "New · Sarah confirmed your meet-and-greet". Tap the card to open **Meeting details**, read the "Before you go" tips, then tap **Tell us how it went** (this stands in for coming back after the visit).
+7. **Sarah replies:** about 4 seconds later she confirms (simulated). A **1** badge appears on the Bookings tab (and on Messages, since Sarah also sent a message; opening her chat clears it) and the card is highlighted: "New · Sarah confirmed your meet-and-greet". Tap the card to open **Meeting details**, read the "Before you go" tips, then tap **Tell us how it went** (this stands in for coming back after the visit).
 8. **How did it go?:** choose **Comfortable**, optionally tap what you noticed (e.g. "Took treats"), tap **Save**, then **Continue to booking**. ("A bit unsure" and "Not a fit" show the other paths.)
 9. **Review and pay:** see "Meet-and-greet done", your visit notes in the care plan, and the total ($142). Tap **Confirm booking**.
 10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
@@ -47,7 +47,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 **Booking without a meet-and-greet:** on any sitter profile, tap **Book now** instead. Review and pay shows a gentle note, "You haven't met … yet", recommending a free meet-and-greet first, with a link to request one. Erin can still confirm. The chat with that sitter then starts from the booking.
 
-**Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Until Erin picks dates, sitters show their nightly rate ("$65 / night") instead of a total. The profile's **Add dates** button opens a "Care and dates" sheet: type of care (sitter hosts, sitter comes to you, daytime) plus an empty calendar; once she picks her days, the total and the booking buttons appear (with **Change** to adjust). Going through **What kind of care?** → **Show sitters** counts as choosing the dates shown there.
+**Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Until Erin picks dates, sitters show their nightly rate ("$65 / night") instead of a total. The profile's **Pick dates** button opens a "Care and dates" sheet: type of care (sitter hosts, sitter comes to you, daytime) plus an empty calendar; once she picks her days, the total and the booking buttons appear (with **Change** to adjust). Going through **What kind of care?** → **Show sitters** counts as choosing the dates shown there.
 
 ### Screens
 

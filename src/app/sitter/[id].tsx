@@ -139,12 +139,12 @@ export default function SitterProfile() {
               </Card>
             </Section>
           ) : (
-            <Section title="Price" caption="Add your dates to see the total for your stay, fees included.">
+            <Section title="Price" caption="Pick your dates to see the total for your stay, fees included.">
               <Card style={{ gap: space.md }}>
                 <AppText variant="h4">
                   ${p.rate} / {rateUnit}
                 </AppText>
-                <Button label="Add dates" icon="calendar-outline" variant="outline" onPress={() => setPickingDates(true)} />
+                <Button label="Pick dates" icon="calendar-outline" variant="outline" onPress={() => setPickingDates(true)} />
               </Card>
             </Section>
           )}
@@ -200,10 +200,10 @@ export default function SitterProfile() {
                 ${p.rate} / {rateUnit}
               </AppText>
               <AppText variant="caption" color="textSecondary">
-                Add dates for the total
+                Pick dates for the total
               </AppText>
             </View>
-            <Button label="Add dates" icon="calendar-outline" onPress={() => setPickingDates(true)} style={{ flex: 1.2 }} />
+            <Button label="Pick dates" icon="calendar-outline" onPress={() => setPickingDates(true)} style={{ flex: 1.2 }} />
           </View>
         )}
       </BottomBar>

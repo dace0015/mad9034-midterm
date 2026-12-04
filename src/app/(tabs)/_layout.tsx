@@ -4,6 +4,7 @@ import { ComponentProps } from 'react';
 
 import { colors, fonts } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
+import { unreadCount } from '@/data/conversation';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -18,7 +19,9 @@ const icon = (outline: IconName, filled: IconName) => {
 };
 
 export default function TabLayout() {
-  const { meetUpdate } = useApp();
+  const { meetUpdate, meet, booking, seenMessages } = useApp();
+  const unread = unreadCount(meet, booking, seenMessages);
+  const badgeStyle = { backgroundColor: colors.primary, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 11 };
   return (
     <Tabs
       screenOptions={{
@@ -37,13 +40,20 @@ export default function TabLayout() {
           tabBarIcon: icon('calendar-outline', 'calendar'),
           // Badge appears when the sitter has replied and Erin hasn't looked yet.
           tabBarBadge: meetUpdate ? 1 : undefined,
-          tabBarBadgeStyle: { backgroundColor: colors.primary, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 11 },
+          tabBarBadgeStyle: badgeStyle,
           tabBarAccessibilityLabel: meetUpdate ? 'Bookings, 1 new update' : 'Bookings',
         }}
       />
       <Tabs.Screen
         name="messages"
-        options={{ title: 'Messages', tabBarIcon: icon('chatbubble-ellipses-outline', 'chatbubble-ellipses') }}
+        options={{
+          title: 'Messages',
+          tabBarIcon: icon('chatbubble-ellipses-outline', 'chatbubble-ellipses'),
+          // Badge = conversations with a sitter message Erin hasn't opened yet.
+          tabBarBadge: unread > 0 ? unread : undefined,
+          tabBarBadgeStyle: badgeStyle,
+          tabBarAccessibilityLabel: unread > 0 ? `Messages, ${unread} unread` : 'Messages',
+        }}
       />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('person-circle-outline', 'person-circle') }} />
     </Tabs>

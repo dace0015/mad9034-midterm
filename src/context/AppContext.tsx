@@ -30,7 +30,7 @@ type AppState = {
   setDates: (d: Dates) => void;
   /**
    * False until Erin picks dates (calendar) or accepts them in Care search ("Show sitters").
-   * Until then, sitters reached from Home show nightly rates and ask her to add dates.
+   * Until then, sitters reached from Home show nightly rates and ask her to pick dates.
    */
   datesChosen: boolean;
   confirmDates: () => void;
@@ -46,6 +46,9 @@ type AppState = {
   meetUpdate: boolean;
   clearMeetUpdate: () => void;
   completeMeet: (feeling: MeetFeeling, notes: string[]) => void;
+  /** Sitter messages Erin has seen, per sitter id (drives the Messages tab badge). */
+  seenMessages: Record<string, number>;
+  markChatRead: (sitterId: string, count: number) => void;
   booking: Booking | null;
   confirmBooking: (sitterId: string, skippedMeet: boolean) => void;
   resetDemo: () => void;
@@ -62,6 +65,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [meet, setMeet] = useState<MeetGreet | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [meetUpdate, setMeetUpdate] = useState(false);
+  const [seenMessages, setSeenMessages] = useState<Record<string, number>>({});
 
   // Simulate the sitter replying a few seconds after Erin sends a request,
   // wherever she is in the app. The Bookings tab then shows a badge.
@@ -100,6 +104,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       meetUpdate,
       clearMeetUpdate: () => setMeetUpdate(false),
       completeMeet: (feeling, notes) => setMeet((m) => (m ? { ...m, status: 'completed', feeling, notes } : m)),
+      seenMessages,
+      // Returns the same object when nothing changed, so calling it from an effect can't loop.
+      markChatRead: (sitterId, count) => setSeenMessages((prev) => (prev[sitterId] === count ? prev : { ...prev, [sitterId]: count })),
       booking,
       confirmBooking: (sitterId, skippedMeet) => setBooking({ sitterId, reference: 'PC-48213', careType, dates, areaId, skippedMeet }),
       resetDemo: () => {
@@ -111,9 +118,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setMeet(null);
         setBooking(null);
         setMeetUpdate(false);
+        setSeenMessages({});
       },
     }),
-    [careType, dates, datesChosen, areaId, needs, meet, booking, meetUpdate]
+    [careType, dates, datesChosen, areaId, needs, meet, booking, meetUpdate, seenMessages]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
