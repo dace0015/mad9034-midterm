@@ -42,9 +42,11 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 **Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
 
+**Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Both open the sitter's profile, with prices for the care type currently selected.
+
 ### Screens
 
-1. Splash · 2. Loading · 3. Home (Find care) · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide
+1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide
 
 ---
 
@@ -101,7 +103,7 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 src/
   app/              Screens (Expo Router — each file is a screen)
     (tabs)/         Find care · Bookings · Messages · Profile
-    search.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
+    search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
     meeting.tsx, review.tsx, confirmed.tsx, chat/[id].tsx, style-guide.tsx
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
   constants/theme.ts  Design tokens
@@ -131,6 +133,7 @@ All photos are from [Unsplash](https://unsplash.com) under the Unsplash License.
 | Erin Parker | [Beatriz Cattel](https://unsplash.com/photos/a-smiling-woman-with-long-brown-hair--UQ85UBIfwo) |
 | Living room | [Clay Banks](https://unsplash.com/photos/cozy-living-room-with-fireplace-and-sectional-sofa-F0XHA42sHkQ) |
 | Backyard | [Josh Lemmon](https://unsplash.com/photos/backyard-with-wooden-fence-and-houses-McEj5yTaY4A) |
+| Dog playing outdoors (daytime care) | [Ron Fung](https://unsplash.com/photos/dog-jumping-on-lawn-during-daytime-VQJXJ4IaU_o) |
 
 People in the photos are stock models, not the personas. All names, reviews, prices and the payment card ("Visa ending 4242") are fictional.
 

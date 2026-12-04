@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ComponentProps } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -10,9 +10,10 @@ import { Card } from '@/components/Card';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
-import { colors, radius, screenPadding, space } from '@/constants/theme';
+import { SitterMiniCard } from '@/components/SitterMiniCard';
+import { colors, pressedScale, radius, screenPadding, shadow, space, touchTarget } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { CareTypeId, getSitter, pet, user } from '@/data/mock';
+import { CareTypeId, getSitter, pet, photos, sitters, user } from '@/data/mock';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -21,107 +22,191 @@ const greeting = () => {
   return 'Good evening';
 };
 
-const careOptions: { id: CareTypeId; label: string; caption: string; icon: ComponentProps<typeof Ionicons>['name'] }[] = [
-  { id: 'hosts', label: 'Sitter hosts', caption: 'Overnight at their home', icon: 'home-outline' },
-  { id: 'comes', label: 'Sitter comes to you', caption: 'Overnight at your home', icon: 'key-outline' },
-  { id: 'day', label: 'Daytime care', caption: 'Drop-in or day stay', icon: 'sunny-outline' },
+const careOptions: {
+  id: CareTypeId;
+  label: string;
+  caption: string;
+  photo: string;
+  icon: ComponentProps<typeof Ionicons>['name'];
+}[] = [
+  { id: 'hosts', label: 'Sitter hosts', caption: 'Overnight at their home', photo: photos.backyard, icon: 'home-outline' },
+  { id: 'comes', label: 'Sitter comes to you', caption: 'Overnight at your home', photo: photos.livingRoom, icon: 'key-outline' },
+  { id: 'day', label: 'Daytime care', caption: 'Drop-in or day stay', photo: photos.daytime, icon: 'sunny-outline' },
 ];
+
+const nearby = [...sitters].sort((a, b) => a.distanceKm - b.distanceKm);
+const openSitter = (id: string) => router.push({ pathname: '/sitter/[id]', params: { id } });
 
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { booking, setCareType } = useApp();
 
   return (
-    <ScrollView
-      style={{ backgroundColor: colors.ivory, marginTop: insets.top }}
-      contentContainerStyle={[styles.content, { paddingTop: space.sm }]}>
-      <View style={styles.topRow}>
-        <Logo variant="compact" size={36} />
-        <Photo uri={user.photo} style={styles.avatar} label="Your profile photo" />
-      </View>
-
-      <View style={{ gap: space.xxs }}>
-        <AppText variant="h1" accessibilityRole="header">
-          {greeting()}, {user.firstName}
-        </AppText>
-        <AppText variant="body" color="textSecondary">
-          Find calm, trusted care for {pet.name}.
-        </AppText>
-      </View>
-
-      {booking && (
-        <Card onPress={() => router.push('/(tabs)/bookings')} accessibilityLabel="Upcoming stay, view booking">
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-            <Ionicons name="checkmark-circle" size={28} color={colors.success} />
-            <View style={{ flex: 1 }}>
-              <AppText variant="h6">Upcoming booking with {getSitter(booking.sitterId).firstName}</AppText>
-              <AppText variant="bodySmall" color="textSecondary">
-                Fri, Dec 12 – Sun, Dec 14
-              </AppText>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+    <View style={{ flex: 1, backgroundColor: colors.coralTint }}>
+      <ScrollView style={{ marginTop: insets.top, backgroundColor: colors.ivory }} contentContainerStyle={{ paddingBottom: space.xxxl }}>
+        {/* Coral-tint header: greeting, search and Milo */}
+        <View style={styles.header}>
+          {/* Extends the tint upward so pulling down never shows ivory above the header */}
+          <View style={styles.headerBleed} />
+          <View style={styles.topRow}>
+            <Logo variant="compact" size={36} />
+            <Photo uri={user.photo} style={styles.avatar} label="Your profile photo" />
           </View>
-        </Card>
-      )}
 
-      <Section title="What kind of care?">
-        <View style={{ gap: space.sm }}>
-          {careOptions.map((c) => (
-            <Card
-              key={c.id}
-              onPress={() => {
-                setCareType(c.id);
-                router.push('/search');
-              }}
-              accessibilityLabel={`${c.label}, ${c.caption}`}>
-              <View style={styles.careRow}>
-                <View style={styles.careIcon}>
-                  <Ionicons name={c.icon} size={22} color={colors.brandCoral} />
-                </View>
+          <View style={{ gap: space.xxs }}>
+            <AppText variant="h1" accessibilityRole="header">
+              {greeting()}, {user.firstName}
+            </AppText>
+            <AppText variant="body" color="textSecondary">
+              Find calm, trusted care for {pet.name}.
+            </AppText>
+          </View>
+
+          <Pressable
+            onPress={() => router.push('/find-sitter')}
+            accessibilityRole="search"
+            accessibilityLabel="Search sitters or neighbourhoods"
+            style={({ pressed }) => [styles.search, pressed && { transform: [{ scale: pressedScale }] }]}>
+            <Ionicons name="search-outline" size={20} color={colors.textSecondary} />
+            <AppText variant="body" color="textSecondary">
+              Search sitters or neighbourhoods
+            </AppText>
+          </Pressable>
+
+          <Card padded={false} onPress={() => router.push('/(tabs)/profile')} accessibilityLabel={`${pet.name}, ${pet.breed}, ${pet.temperament}`}>
+            <View style={styles.petRow}>
+              <Photo uri={pet.photo} style={styles.petPhoto} />
+              <View style={{ flex: 1, gap: 4 }}>
+                <AppText variant="h5">{pet.name}</AppText>
+                <AppText variant="bodySmall" color="textSecondary">
+                  {pet.breed} · {pet.age}
+                </AppText>
+                <Badge label={pet.temperament} tone="warning" icon="alert-circle-outline" />
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
+            </View>
+          </Card>
+        </View>
+
+        <View style={styles.content}>
+          {booking && (
+            <Card onPress={() => router.push('/(tabs)/bookings')} accessibilityLabel="Upcoming stay, view booking">
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+                <Ionicons name="checkmark-circle" size={28} color={colors.success} />
                 <View style={{ flex: 1 }}>
-                  <AppText variant="h5">{c.label}</AppText>
+                  <AppText variant="h6">Upcoming booking with {getSitter(booking.sitterId).firstName}</AppText>
                   <AppText variant="bodySmall" color="textSecondary">
-                    {c.caption}
+                    Fri, Dec 12 – Sun, Dec 14
                   </AppText>
                 </View>
-                <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
+                <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
               </View>
             </Card>
-          ))}
-        </View>
-      </Section>
+          )}
 
-      <Section title="Your pet">
-        <Card padded={false} onPress={() => router.push('/(tabs)/profile')} accessibilityLabel={`${pet.name}, ${pet.breed}, ${pet.temperament}`}>
-          <View style={styles.petRow}>
-            <Photo uri={pet.photo} style={styles.petPhoto} />
-            <View style={{ flex: 1, gap: 4 }}>
-              <AppText variant="h4">{pet.name}</AppText>
-              <AppText variant="bodySmall" color="textSecondary">
-                {pet.breed} · {pet.age}
-              </AppText>
-              <Badge label={pet.temperament} tone="warning" icon="alert-circle-outline" />
+          <Section title="What kind of care?">
+            <View style={styles.tiles}>
+              {careOptions.map((c) => (
+                <Pressable
+                  key={c.id}
+                  onPress={() => {
+                    setCareType(c.id);
+                    router.push('/search');
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${c.label}, ${c.caption}`}
+                  style={({ pressed }) => [styles.tile, pressed && { transform: [{ scale: pressedScale }] }]}>
+                  <View>
+                    <Photo uri={c.photo} style={styles.tilePhoto} />
+                    <View style={styles.tileIcon}>
+                      <Ionicons name={c.icon} size={16} color={colors.brandCoral} />
+                    </View>
+                  </View>
+                  <View style={styles.tileBody}>
+                    <AppText variant="h6" numberOfLines={2}>
+                      {c.label}
+                    </AppText>
+                    <AppText variant="caption" color="textSecondary" numberOfLines={2}>
+                      {c.caption}
+                    </AppText>
+                  </View>
+                </Pressable>
+              ))}
             </View>
-          </View>
-        </Card>
-      </Section>
-    </ScrollView>
+          </Section>
+
+          <Section
+            title={`Sitters near ${user.area.split(',')[0]}`}
+            right={
+              <Pressable onPress={() => router.push('/find-sitter')} accessibilityRole="button" hitSlop={10} style={styles.seeAll}>
+                <AppText variant="label" color="primary">
+                  See all
+                </AppText>
+              </Pressable>
+            }>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.carousel} contentContainerStyle={styles.carouselContent}>
+              {nearby.map((s) => (
+                <SitterMiniCard key={s.id} sitter={s} onPress={() => openSitter(s.id)} />
+              ))}
+            </ScrollView>
+          </Section>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: screenPadding, paddingBottom: space.xxxl, gap: space.xl },
+  header: {
+    backgroundColor: colors.coralTint,
+    paddingHorizontal: screenPadding,
+    paddingTop: space.sm,
+    paddingBottom: space.xl,
+    gap: space.lg,
+    borderBottomLeftRadius: radius.sheet,
+    borderBottomRightRadius: radius.sheet,
+  },
+  headerBleed: { position: 'absolute', top: -1000, height: 1000, left: 0, right: 0, backgroundColor: colors.coralTint },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   avatar: { width: 40, height: 40, borderRadius: 20 },
-  careRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  careIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.input,
-    backgroundColor: colors.coralTint,
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    minHeight: touchTarget + 8,
+    paddingHorizontal: space.md,
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    ...shadow,
+  },
+  petRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm, paddingRight: space.md },
+  petPhoto: { width: 72, height: 72, borderRadius: radius.input },
+  content: { paddingHorizontal: screenPadding, paddingTop: space.xl, gap: space.xl },
+  tiles: { flexDirection: 'row', gap: space.sm },
+  tile: {
+    flex: 1,
+    backgroundColor: colors.surface,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...shadow,
+  },
+  tilePhoto: { width: '100%', height: 96, borderTopLeftRadius: radius.card - 1, borderTopRightRadius: radius.card - 1 },
+  tileIcon: {
+    position: 'absolute',
+    left: space.xs,
+    bottom: -14,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
   },
-  petRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm },
-  petPhoto: { width: 84, height: 84, borderRadius: radius.input },
+  tileBody: { padding: space.sm, paddingTop: space.md, gap: 2 },
+  seeAll: { minHeight: touchTarget, justifyContent: 'center' },
+  carousel: { marginHorizontal: -screenPadding },
+  carouselContent: { paddingHorizontal: screenPadding, gap: space.sm, paddingBottom: space.xxs },
 });

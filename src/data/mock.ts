@@ -12,6 +12,7 @@ export const photos = {
   daniel: unsplash('1776812565165-e64f32530d23'),
   livingRoom: unsplash('1777895868494-4e01af8487b6'),
   backyard: unsplash('1792628953846-c6101b841068'),
+  daytime: unsplash('1514373941175-0a141072bbc8'),
 };
 
 export const photoCredits = [
@@ -23,6 +24,7 @@ export const photoCredits = [
   { subject: 'Erin Parker', photographer: 'Beatriz Cattel', url: 'https://unsplash.com/photos/a-smiling-woman-with-long-brown-hair--UQ85UBIfwo' },
   { subject: 'Living room', photographer: 'Clay Banks', url: 'https://unsplash.com/photos/cozy-living-room-with-fireplace-and-sectional-sofa-F0XHA42sHkQ' },
   { subject: 'Backyard', photographer: 'Josh Lemmon', url: 'https://unsplash.com/photos/backyard-with-wooden-fence-and-houses-McEj5yTaY4A' },
+  { subject: 'Dog playing outdoors', photographer: 'Ron Fung', url: 'https://unsplash.com/photos/dog-jumping-on-lawn-during-daytime-VQJXJ4IaU_o' },
 ];
 
 export const user = {
