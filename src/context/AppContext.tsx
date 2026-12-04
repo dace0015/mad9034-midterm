@@ -4,12 +4,18 @@ import { CareTypeId, defaultNeeds, meetSlots } from '@/data/mock';
 
 export type MeetStatus = 'none' | 'requested' | 'confirmed' | 'completed';
 
+/** How the pet felt at the meet-and-greet (Erin's answer on the "How did it go?" screen). */
+export type MeetFeeling = 'comfortable' | 'unsure' | 'notFit';
+
 type MeetGreet = {
   sitterId: string;
   slotId: string;
   message: string;
   status: MeetStatus;
-  comfortable: boolean;
+  /** Set after the visit; null until then. */
+  feeling: MeetFeeling | null;
+  /** What Erin noticed during the visit (optional chips). */
+  notes: string[];
 };
 
 type Booking = { sitterId: string; reference: string; careType: CareTypeId };
@@ -22,7 +28,7 @@ type AppState = {
   meet: MeetGreet | null;
   requestMeet: (sitterId: string, slotId: string, message: string) => void;
   confirmMeet: () => void;
-  completeMeet: (comfortable: boolean) => void;
+  completeMeet: (feeling: MeetFeeling, notes: string[]) => void;
   booking: Booking | null;
   confirmBooking: (sitterId: string) => void;
   resetDemo: () => void;
@@ -44,9 +50,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setNeeds,
       meet,
       requestMeet: (sitterId, slotId, message) =>
-        setMeet({ sitterId, slotId, message, status: 'requested', comfortable: false }),
+        setMeet({ sitterId, slotId, message, status: 'requested', feeling: null, notes: [] }),
       confirmMeet: () => setMeet((m) => (m ? { ...m, status: 'confirmed' } : m)),
-      completeMeet: (comfortable) => setMeet((m) => (m ? { ...m, status: 'completed', comfortable } : m)),
+      completeMeet: (feeling, notes) => setMeet((m) => (m ? { ...m, status: 'completed', feeling, notes } : m)),
       booking,
       confirmBooking: (sitterId) => setBooking({ sitterId, reference: 'PC-48213', careType }),
       resetDemo: () => {

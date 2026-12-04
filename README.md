@@ -35,10 +35,11 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Tap **Sarah Mitchell**.
 5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
 6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**.
-7. **Meeting details:** after ~3 seconds Sarah confirms (or tap "Simulate Sarah confirming"). Tap **Milo felt comfortable** → **Book this stay**.
-8. **Review and pay:** check the care plan and total ($142). Tap **Confirm booking**.
-9. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
-10. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
+7. **Meeting details:** after ~3 seconds Sarah confirms (or tap "Simulate Sarah confirming"). Look over the prep checklist, then tap **Tell us how it went** (this stands in for coming back after the visit).
+8. **How did it go?:** choose **Comfortable**, optionally tap what you noticed (e.g. "Took treats"), tap **Save**, then **Continue to booking**. ("A bit unsure" and "Not a fit" show the other paths.)
+9. **Review and pay:** see "Meet-and-greet done", your visit notes in the care plan, and the total ($142). Tap **Confirm booking**.
+10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
+11. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
 
 **Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
 
@@ -46,7 +47,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 ### Screens
 
-1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide
+1. Splash · 2. Loading · 3. Home (Find care) · 3b. Sitter search · 4. Care search · 5. Search results · 6. Sitter profile · 7. Meet-and-greet request · 8. Meeting details · 8b. How did it go? · 9. Review and pay · 10. Booking confirmed · 11. Bookings · 12. Messages (+ conversation) · 13. Profile · 14. Style guide
 
 ---
 
@@ -104,7 +105,7 @@ src/
   app/              Screens (Expo Router — each file is a screen)
     (tabs)/         Find care · Bookings · Messages · Profile
     search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
-    meeting.tsx, review.tsx, confirmed.tsx, chat/[id].tsx, style-guide.tsx
+    meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx, style-guide.tsx
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
   constants/theme.ts  Design tokens
   context/          App state (meet-and-greet and booking status)

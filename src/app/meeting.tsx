@@ -11,8 +11,8 @@ import { Card } from '@/components/Card';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
-import { colors, radius, screenPadding, space } from '@/constants/theme';
-import { MeetStatus, slotFor, useApp } from '@/context/AppContext';
+import { colors, screenPadding, space } from '@/constants/theme';
+import { MeetFeeling, MeetStatus, slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet } from '@/data/mock';
 
 const checklistItems = [
@@ -29,9 +29,8 @@ const steps: { key: MeetStatus; label: string }[] = [
 ];
 
 export default function MeetingDetails() {
-  const { meet, confirmMeet, completeMeet, booking, careType } = useApp();
+  const { meet, confirmMeet, booking } = useApp();
   const [checked, setChecked] = useState<string[]>([]);
-  const [notComfortable, setNotComfortable] = useState(false);
 
   // Simulate the sitter accepting the request after a short delay.
   useEffect(() => {
@@ -119,7 +118,7 @@ export default function MeetingDetails() {
           </Card>
         </Section>
 
-        {meet.status !== 'requested' && (
+        {meet.status === 'confirmed' && (
           <Section title="Prep checklist" caption="Small things that help an anxious dog feel safe.">
             <Card padded={false}>
               {checklistItems.map((item, i) => {
@@ -142,57 +141,71 @@ export default function MeetingDetails() {
           </Section>
         )}
 
-        {meet.status === 'confirmed' && (
-          <Section title="How did it go?" caption={`After meeting ${s.firstName}, how did ${pet.name} feel?`}>
-            <View style={{ gap: space.xs }}>
-              <Choice icon="happy-outline" label={`${pet.name} felt comfortable`} onPress={() => completeMeet(true)} />
-              <Choice icon="sad-outline" label="Not quite — keep looking" onPress={() => setNotComfortable(true)} />
-            </View>
-            {notComfortable && (
-              <Card style={{ gap: space.sm, backgroundColor: colors.sageTint }}>
-                <AppText variant="bodySmall">
-                  {"That's okay — finding the right fit matters. You can meet another sitter at no cost."}
-                </AppText>
-                <Button label="Back to sitters" variant="secondary" size="small" onPress={() => router.navigate('/results')} />
-              </Card>
-            )}
-          </Section>
-        )}
-
-        {meet.status === 'completed' && meet.comfortable && (
-          <Card style={styles.fit}>
-            <Ionicons name="heart-circle" size={32} color={colors.success} />
-            <View style={{ flex: 1 }}>
-              <AppText variant="h5">Care fit agreed</AppText>
-              <AppText variant="bodySmall" color="textSecondary">
-                {pet.name} felt comfortable with {s.firstName}. {"You're ready to book."}
-              </AppText>
-            </View>
-          </Card>
-        )}
+        {meet.status === 'completed' && meet.feeling && <VisitResult feeling={meet.feeling} sitterFirst={s.firstName} notes={meet.notes} />}
       </ScrollView>
 
-      {meet.status === 'completed' && meet.comfortable && !booking && (
+      {meet.status === 'confirmed' && (
         <BottomBar>
-          <Button label={careType === 'day' ? 'Book daytime care' : 'Book this stay'} onPress={() => router.push('/review')} />
+          <Button label="Tell us how it went" icon="chatbubble-ellipses-outline" onPress={() => router.push('/meet-feedback')} />
+          <AppText variant="caption" color="textSecondary" align="center" style={{ marginTop: space.xs }}>
+            After your visit on {slot.day}
+          </AppText>
+        </BottomBar>
+      )}
+
+      {meet.status === 'completed' && !booking && meet.feeling && (
+        <BottomBar>
+          {meet.feeling === 'notFit' ? (
+            <Button label="Meet another sitter" variant="secondary" onPress={() => router.navigate('/results')} />
+          ) : (
+            <Button label="Continue to booking" onPress={() => router.push('/review')} />
+          )}
         </BottomBar>
       )}
     </View>
   );
 }
 
-function Choice({ icon, label, onPress }: { icon: React.ComponentProps<typeof Ionicons>['name']; label: string; onPress: () => void }) {
+const results: Record<MeetFeeling, { icon: React.ComponentProps<typeof Ionicons>['name']; color: string; title: string; text: (first: string) => string }> = {
+  comfortable: {
+    icon: 'heart-circle',
+    color: colors.success,
+    title: 'Care fit agreed',
+    text: (first) => `${pet.name} felt comfortable with ${first}. You're ready to book.`,
+  },
+  unsure: {
+    icon: 'time',
+    color: colors.warning,
+    title: `${pet.name} was a bit unsure`,
+    text: (first) => `That's normal for a shy dog. ${first} knows to go slowly. You can still book, or meet another sitter.`,
+  },
+  notFit: {
+    icon: 'close-circle',
+    color: colors.textSecondary,
+    title: 'Not the right fit',
+    text: () => 'Finding the right person matters. Meet-and-greets are always free.',
+  },
+};
+
+function VisitResult({ feeling, sitterFirst, notes }: { feeling: MeetFeeling; sitterFirst: string; notes: string[] }) {
+  const r = results[feeling];
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      style={({ pressed }) => [styles.choice, pressed && { backgroundColor: colors.coralTint, borderColor: colors.primary }]}>
-      <Ionicons name={icon} size={24} color={colors.brandCoral} />
-      <AppText variant="label" style={{ flex: 1 }}>
-        {label}
-      </AppText>
-      <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
-    </Pressable>
+    <Card style={[styles.fit, { borderColor: r.color }]}>
+      <Ionicons name={r.icon} size={32} color={r.color} />
+      <View style={{ flex: 1, gap: space.xxs }}>
+        <AppText variant="h5">{r.title}</AppText>
+        <AppText variant="bodySmall" color="textSecondary">
+          {r.text(sitterFirst)}
+        </AppText>
+        {notes.length > 0 && (
+          <View style={styles.notes}>
+            {notes.map((n) => (
+              <Badge key={n} label={n} tone="sage" />
+            ))}
+          </View>
+        )}
+      </View>
+    </Card>
   );
 }
 
@@ -219,16 +232,6 @@ const styles = StyleSheet.create({
   lineDone: { backgroundColor: colors.success },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, minHeight: 52 },
   checkBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    minHeight: 56,
-    paddingHorizontal: space.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.input,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  fit: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderColor: colors.success },
+  fit: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  notes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space.xxs },
 });

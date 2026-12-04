@@ -44,6 +44,13 @@ export default function ReviewAndPay() {
 
         <Section title="Your stay">
           <Card style={{ gap: space.md }}>
+            {meet?.status === 'completed' && meet.feeling !== 'notFit' && (
+              <IconRow
+                icon="checkmark-circle-outline"
+                label="Meet-and-greet done"
+                value={meet.feeling === 'comfortable' ? `${pet.name} felt comfortable with ${s.firstName}` : `${pet.name} was a bit unsure · ${s.firstName} will go slowly`}
+              />
+            )}
             <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${stay.length} · ${stay.schedule}`} />
             <IconRow icon="home-outline" label={stay.typeLabel} value={stay.where} />
           </Card>
@@ -59,6 +66,13 @@ export default function ReviewAndPay() {
                 <View key={n} style={styles.need}>
                   <AppText variant="caption" color="coralTintText">
                     {n}
+                  </AppText>
+                </View>
+              ))}
+              {meet?.notes.map((n) => (
+                <View key={n} style={[styles.need, { backgroundColor: colors.sageTint }]}>
+                  <AppText variant="caption" color="sage">
+                    Visit: {n}
                   </AppText>
                 </View>
               ))}
