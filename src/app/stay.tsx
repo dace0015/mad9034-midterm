@@ -107,7 +107,7 @@ export default function StayUpdates() {
       <BottomBar>
         <Button
           label={`Message ${s.firstName}`}
-          variant="outline"
+          variant="secondary"
           icon="chatbubble-ellipses-outline"
           onPress={() => router.push({ pathname: '/chat/[id]', params: { id: s.id } })}
         />

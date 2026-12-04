@@ -26,13 +26,15 @@ const greeting = () => {
 const careOptions: {
   id: CareTypeId;
   label: string;
+  lines: string;
   caption: string;
   photo: string;
   icon: IconName;
 }[] = [
-  { id: 'hosts', label: 'Sitter hosts', caption: 'Overnight at their home', photo: photos.backyard, icon: 'home-outline' },
-  { id: 'comes', label: 'Sitter comes to you', caption: 'Overnight at your home', photo: photos.livingRoom, icon: 'key-outline' },
-  { id: 'day', label: 'Daytime care', caption: 'Drop-in or day stay', photo: photos.daytime, icon: 'sunny-outline' },
+  // `lines` is the label split into two even lines, so all three cards line up.
+  { id: 'hosts', label: 'Sitter hosts', lines: 'Sitter\nhosts', caption: 'At their home', photo: photos.backyard, icon: 'home-outline' },
+  { id: 'comes', label: 'Sitter comes to you', lines: 'Sitter comes\nto you', caption: 'At your home', photo: photos.livingRoom, icon: 'key-outline' },
+  { id: 'day', label: 'Daytime care', lines: 'Daytime\ncare', caption: 'Day visits', photo: photos.daytime, icon: 'sunny-outline' },
 ];
 
 const openSitter = (id: string) => router.push({ pathname: '/sitter/[id]', params: { id } });
@@ -127,9 +129,9 @@ export default function Home() {
                   </View>
                   <View style={styles.tileBody}>
                     <AppText variant="h6" numberOfLines={2}>
-                      {c.label}
+                      {c.lines}
                     </AppText>
-                    <AppText variant="caption" color="textSecondary" numberOfLines={2}>
+                    <AppText variant="caption" color="textSecondary" numberOfLines={1}>
                       {c.caption}
                     </AppText>
                   </View>
