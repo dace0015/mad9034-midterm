@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
@@ -14,11 +14,17 @@ import { useTrip } from '@/hooks/useTrip';
 
 const neighbourhoods = Array.from(new Set(sitters.map((s) => s.neighbourhood)));
 
-/** Search sitters by name or neighbourhood, then open a profile. */
+/**
+ * Search sitters by name or neighbourhood, then open a profile.
+ * Opened from Home's search bar (focus=1) the keyboard comes up ready to type;
+ * from "See all" Erin is browsing, so the list shows without the keyboard.
+ */
 export default function FindSitter() {
   const { careType } = useApp();
   const care = getCareType(careType);
   const trip = useTrip();
+  const { focus } = useLocalSearchParams<{ focus?: string }>();
+  const typing = focus === '1';
   const [query, setQuery] = useState('');
 
   const q = query.trim().toLowerCase();
@@ -28,7 +34,7 @@ export default function FindSitter() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
-      <ScreenHeader title="Search sitters" />
+      <ScreenHeader title={typing ? 'Search sitters' : `Sitters near ${trip.area.name}`} />
       <View style={styles.searchWrap}>
         <View style={styles.search}>
           <Icon name="search-outline" size={20} color={colors.textSecondary} />
@@ -37,7 +43,7 @@ export default function FindSitter() {
             onChangeText={setQuery}
             placeholder="Name or neighbourhood"
             placeholderTextColor={colors.textTertiary}
-            autoFocus
+            autoFocus={typing}
             autoCorrect={false}
             returnKeyType="search"
             style={styles.input}

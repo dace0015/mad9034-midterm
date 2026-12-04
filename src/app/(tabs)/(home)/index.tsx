@@ -66,7 +66,7 @@ export default function Home() {
           </View>
 
           <Pressable
-            onPress={() => router.push('/find-sitter')}
+            onPress={() => router.push({ pathname: '/find-sitter', params: { focus: '1' } })}
             accessibilityRole="search"
             accessibilityLabel="Search sitters or neighbourhoods"
             style={({ pressed }) => [styles.search, pressed && { transform: [{ scale: pressedScale }] }]}>
