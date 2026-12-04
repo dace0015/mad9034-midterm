@@ -30,7 +30,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 ## Flow to test
 
 1. Wait for the **splash** and **loading** screens.
-2. **Home:** tap **"Where and when?"**.
+2. **Home:** under "What kind of care?", tap **Sitter hosts**.
 3. **Care search:** see dates, area and Milo's needs (tap a chip to remove it, or add one). Tap **Show sitters**.
 4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Tap **Sarah Mitchell**.
 5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.

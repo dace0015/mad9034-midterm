@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ComponentProps } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -10,7 +10,7 @@ import { Card } from '@/components/Card';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
-import { colors, radius, screenPadding, shadow, space } from '@/constants/theme';
+import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { CareTypeId, getSitter, pet, user } from '@/data/mock';
 
@@ -48,24 +48,6 @@ export default function Home() {
           Find calm, trusted care for {pet.name}.
         </AppText>
       </View>
-
-      {/* Search card */}
-      <Pressable
-        onPress={() => router.push('/search')}
-        accessibilityRole="search"
-        accessibilityLabel="Where and when? Start a search for care"
-        style={({ pressed }) => [styles.search, pressed && { transform: [{ scale: 0.98 }] }]}>
-        <View style={styles.searchIcon}>
-          <Ionicons name="search" size={22} color={colors.white} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <AppText variant="h5">Where and when?</AppText>
-          <AppText variant="bodySmall" color="textSecondary">
-            {user.area} · Add dates
-          </AppText>
-        </View>
-        <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
-      </Pressable>
 
       {booking && (
         <Card onPress={() => router.push('/(tabs)/bookings')} accessibilityLabel="Upcoming stay, view booking">
@@ -131,26 +113,6 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: screenPadding, paddingBottom: space.xxxl, gap: space.xl },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   avatar: { width: 40, height: 40, borderRadius: 20 },
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    backgroundColor: colors.surface,
-    borderRadius: radius.card + 4,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: space.md,
-    minHeight: 76,
-    ...shadow,
-  },
-  searchIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   careRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   careIcon: {
     width: 44,
