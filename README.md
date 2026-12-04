@@ -6,6 +6,12 @@ PawConnect is a pet-care marketplace that connects pet owners with trusted local
 
 This repository is a clickable, high-fidelity prototype built in React Native (Expo). It follows **Scenario 1** with the primary persona, **Erin Parker**. Building one scenario in depth as a coded prototype was approved by the professor (the secondary persona, Liam Carter, appears as one of the sitters).
 
+### ▶ Walkthrough video (2½ min)
+
+**[Watch the Scenario 1 walkthrough](assets/video/pawconnect-walkthrough.mp4)** (opens GitHub's video player; recorded in the iOS Simulator, no sound).
+
+It follows Erin from start to finish: splash → Home → **Sitter hosts** → Care search with Milo's needs → Results (Within 5 km, fit with Milo's needs) → **Compare** Sarah and Priya → Sarah's profile and price → **Request meet-and-greet** → Sarah confirms → Meeting details → **How did it go? Good fit** → Review and pay ($142) → **Booking confirmed** → Bookings → **Stay updates**.
+
 ---
 
 ## Persona and scenario
@@ -144,6 +150,9 @@ src/
     search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
     meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx,
     pet.tsx (Milo's profile), stay.tsx (stay updates), style-guide.tsx
+assets/
+  screenshots/      README screenshots
+  video/            Scenario 1 walkthrough (MP4)
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)
   constants/theme.ts  Design tokens
   context/          App state (dates, area, Milo's profile and needs, meet-and-greet and booking status)
