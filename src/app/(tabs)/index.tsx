@@ -33,8 +33,8 @@ export default function Home() {
 
   return (
     <ScrollView
-      style={{ backgroundColor: colors.ivory }}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.sm }]}>
+      style={{ backgroundColor: colors.ivory, marginTop: insets.top }}
+      contentContainerStyle={[styles.content, { paddingTop: space.sm }]}>
       <View style={styles.topRow}>
         <Logo variant="compact" size={36} />
         <Photo uri={user.photo} style={styles.avatar} label="Your profile photo" />
@@ -117,27 +117,7 @@ export default function Home() {
           </View>
         </Card>
       </Section>
-
-      <Section title="Why PawConnect">
-        <View style={styles.trustRow}>
-          <Trust icon="shield-checkmark-outline" title="Verified sitters" text="ID and background checked" />
-          <Trust icon="people-outline" title="Meet first" text="Free meet-and-greet before you book" />
-          <Trust icon="camera-outline" title="Daily updates" text="Photos while you're away" />
-        </View>
-      </Section>
     </ScrollView>
-  );
-}
-
-function Trust({ icon, title, text }: { icon: ComponentProps<typeof Ionicons>['name']; title: string; text: string }) {
-  return (
-    <View style={styles.trust}>
-      <Ionicons name={icon} size={22} color={colors.sage} />
-      <AppText variant="h6">{title}</AppText>
-      <AppText variant="caption" color="textSecondary">
-        {text}
-      </AppText>
-    </View>
   );
 }
 
@@ -176,12 +156,4 @@ const styles = StyleSheet.create({
   },
   petRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm },
   petPhoto: { width: 84, height: 84, borderRadius: radius.input },
-  trustRow: { flexDirection: 'row', gap: space.xs },
-  trust: {
-    flex: 1,
-    gap: 4,
-    padding: space.sm,
-    backgroundColor: colors.sageTint,
-    borderRadius: radius.card,
-  },
 });

@@ -20,8 +20,8 @@ export default function Messages() {
 
   return (
     <ScrollView
-      style={{ backgroundColor: colors.ivory }}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.md }]}>
+      style={{ backgroundColor: colors.ivory, marginTop: insets.top }}
+      contentContainerStyle={[styles.content, { paddingTop: space.md }]}>
       <AppText variant="h1" accessibilityRole="header" style={{ marginBottom: space.md }}>
         Messages
       </AppText>
