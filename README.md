@@ -128,7 +128,7 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 
 **Layout and grid:** mobile-first single column on a 4-pt spacing scale (4–40). 20 px screen padding; 2 or 3 equal columns with a 12 px gap for tiles and button pairs; 24–32 px between sections; 16 px padding inside cards; sticky bottom action bar above the safe area; 44×44 minimum touch targets. Radii: buttons 14, cards 16, inputs 12, chips pill, sheets 24.
 
-**Components:** buttons (primary/secondary/outline/text; default, pressed, disabled — hover isn't used on touch screens, and on web it would use the pressed shade without the scale), inputs (default, focus, error), dropdown (closed, open, selected option), chips, badges, cards, bottom sheet, nav bar, tab bar. Icons: Apple's SF Symbols from the Human Interface Guidelines (via `expo-symbols`), outline style with the filled variant only for the active tab. PawConnect is designed iPhone-first; on Android the same icons fall back to matching Ionicons, because SF Symbols are licensed for Apple platforms only.
+**Components:** buttons (primary/secondary/outline/text; default, pressed, disabled — hover isn't used on touch screens, and on web it would use the pressed shade without the scale), inputs (default, focus, error), dropdown (closed, open, selected option), chips, badges, cards, bottom sheet, toast (confirmation after saving), nav bar, tab bar. Icons: Apple's SF Symbols from the Human Interface Guidelines (via `expo-symbols`), outline style with the filled variant only for the active tab. PawConnect is designed iPhone-first; on Android the same icons fall back to matching Ionicons, because SF Symbols are licensed for Apple platforms only.
 
 **Voice:** warm, calm, reassuring, plain. Sentence case.
 

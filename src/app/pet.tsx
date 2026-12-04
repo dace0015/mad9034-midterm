@@ -10,6 +10,7 @@ import { Chip } from '@/components/Chip';
 import { Icon, IconName } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Toast } from '@/components/Toast';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
@@ -24,6 +25,8 @@ export default function PetProfile() {
   const [editing, setEditing] = useState(false);
   // Edits go into a draft so "Cancel" can throw them away.
   const [draft, setDraft] = useState<PetCare>(petCare);
+  // Time of the last save; shows the "Saved" toast.
+  const [savedAt, setSavedAt] = useState<number | null>(null);
   const c = editing ? draft : petCare;
   const headline = petHeadline(c);
 
@@ -177,11 +180,19 @@ export default function PetProfile() {
               onPress={() => {
                 savePetCare(draft);
                 setEditing(false);
+                setSavedAt(Date.now());
               }}
             />
           </BottomBar>
         )}
       </KeyboardAvoidingView>
+      {savedAt && (
+        <Toast
+          id={savedAt}
+          message={`${pet.name}'s profile is saved. His needs in Care search are updated too.`}
+          onHide={() => setSavedAt(null)}
+        />
+      )}
     </View>
   );
 }
