@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -25,16 +26,17 @@ export default function SitterProfile() {
   const p = trip.price(s);
   const insets = useSafeAreaInsets();
   const hasOtherDogs = s.home.some((h) => h.label.includes('dogs live'));
+  // Scroll position drives the app bar: hidden over the photo, fades in as the photo scrolls away.
+  const [scrollY] = useState(() => new Animated.Value(0));
+  const barOpacity = scrollY.interpolate({ inputRange: [heroHeight - 140, heroHeight - 80], outputRange: [0, 1], extrapolate: 'clamp' });
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: space.xxxl }}>
-        <View>
-          <Photo uri={s.photo} style={styles.hero} label={`Photo of ${s.name}`} />
-          <View style={[styles.back, { top: insets.top + space.xs }]}>
-            <IconButton icon="chevron-back" label="Go back" onPress={() => router.back()} filled />
-          </View>
-        </View>
+      <Animated.ScrollView
+        contentContainerStyle={{ paddingBottom: space.xxxl }}
+        scrollEventThrottle={16}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}>
+        <Photo uri={s.photo} style={styles.hero} label={`Photo of ${s.name}`} />
 
         <View style={styles.content}>
           <View style={{ gap: space.xs }}>
@@ -133,7 +135,19 @@ export default function SitterProfile() {
             </Card>
           </Section>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
+
+      {/* App bar: stays pinned so "Go back" is always reachable. */}
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.appBar, { height: insets.top + 56, paddingTop: insets.top, opacity: barOpacity }]}>
+        <AppText variant="h5" numberOfLines={1} style={styles.appBarTitle}>
+          {s.name}
+        </AppText>
+      </Animated.View>
+      <View style={[styles.back, { top: insets.top + 6 }]}>
+        <IconButton icon="chevron-back" label="Go back" onPress={() => router.back()} filled />
+      </View>
 
       <BottomBar>
         <View style={styles.barRow}>
@@ -172,8 +186,21 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
+const heroHeight = 320;
+
 const styles = StyleSheet.create({
-  hero: { width: '100%', height: 320 },
+  hero: { width: '100%', height: heroHeight },
+  appBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    justifyContent: 'center',
+    backgroundColor: colors.ivory,
+    borderBottomColor: colors.border,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  appBarTitle: { textAlign: 'center', paddingHorizontal: 72 },
   back: { position: 'absolute', left: screenPadding - 4 },
   content: { padding: screenPadding, gap: space.xl },
   badges: { flexDirection: 'row', gap: space.xs },
