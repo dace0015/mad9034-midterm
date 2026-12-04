@@ -26,15 +26,13 @@ const greeting = () => {
 const careOptions: {
   id: CareTypeId;
   label: string;
-  lines: string;
   caption: string;
   photo: string;
   icon: IconName;
 }[] = [
-  // `lines` is the label split into two even lines, so all three cards line up.
-  { id: 'hosts', label: 'Sitter hosts', lines: 'Sitter\nhosts', caption: 'At their home', photo: photos.backyard, icon: 'home-outline' },
-  { id: 'comes', label: 'Sitter comes to you', lines: 'Sitter comes\nto you', caption: 'At your home', photo: photos.livingRoom, icon: 'key-outline' },
-  { id: 'day', label: 'Daytime care', lines: 'Daytime\ncare', caption: 'Day visits', photo: photos.daytime, icon: 'sunny-outline' },
+  { id: 'hosts', label: 'Sitter hosts', caption: 'Overnight at their home', photo: photos.backyard, icon: 'home-outline' },
+  { id: 'comes', label: 'Sitter comes to you', caption: 'Overnight at your home', photo: photos.livingRoom, icon: 'key-outline' },
+  { id: 'day', label: 'Daytime care', caption: 'Drop-in or day stay', photo: photos.daytime, icon: 'sunny-outline' },
 ];
 
 const openSitter = (id: string) => router.push({ pathname: '/sitter/[id]', params: { id } });
@@ -124,17 +122,18 @@ export default function Home() {
                   <View>
                     <Photo uri={c.photo} style={styles.tilePhoto} />
                     <View style={styles.tileIcon}>
-                      <Icon name={c.icon} size={16} color={colors.brandCoral} />
+                      <Icon name={c.icon} size={14} color={colors.brandCoral} />
                     </View>
                   </View>
                   <View style={styles.tileBody}>
-                    <AppText variant="h6" numberOfLines={2}>
-                      {c.lines}
+                    <AppText variant="h5" numberOfLines={1}>
+                      {c.label}
                     </AppText>
-                    <AppText variant="caption" color="textSecondary" numberOfLines={1}>
+                    <AppText variant="bodySmall" color="textSecondary" numberOfLines={1}>
                       {c.caption}
                     </AppText>
                   </View>
+                  <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
                 </Pressable>
               ))}
             </View>
@@ -187,30 +186,34 @@ const styles = StyleSheet.create({
   petRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm, paddingRight: space.md },
   petPhoto: { width: 72, height: 72, borderRadius: radius.input },
   content: { paddingHorizontal: screenPadding, paddingTop: space.xl, gap: space.xl },
-  tiles: { flexDirection: 'row', gap: space.sm },
+  tiles: { gap: space.sm },
   tile: {
-    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    padding: space.xs,
+    paddingRight: space.md,
     backgroundColor: colors.surface,
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.border,
     ...shadow,
   },
-  tilePhoto: { width: '100%', height: 96, borderTopLeftRadius: radius.card - 1, borderTopRightRadius: radius.card - 1 },
+  tilePhoto: { width: 72, height: 72, borderRadius: radius.input },
   tileIcon: {
     position: 'absolute',
-    left: space.xs,
-    bottom: -14,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    right: -8,
+    bottom: -8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: colors.border,
   },
-  tileBody: { padding: space.sm, paddingTop: space.md, gap: 2 },
+  tileBody: { flex: 1, gap: 2 },
   seeAll: { minHeight: touchTarget, justifyContent: 'center' },
   carousel: { marginHorizontal: -screenPadding },
   carouselContent: { paddingHorizontal: screenPadding, gap: space.sm, paddingBottom: space.xxs },
