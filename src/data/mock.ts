@@ -1,3 +1,4 @@
+import { AreaId, Dates, datesInfo, defaultDates, getArea, homeArea } from './trip';
 // All prototype data lives here. No backend.
 
 const unsplash = (id: string, w = 900) =>
@@ -62,23 +63,13 @@ export const suggestedNeeds = ['Sleeps in a crate', 'Slow introductions', 'Food 
 
 export type CareTypeId = 'hosts' | 'comes' | 'day';
 
-export const careTypes: { id: CareTypeId; label: string; title: string; length: string }[] = [
-  { id: 'hosts', label: 'Overnight · sitter hosts', title: 'Find overnight care', length: '2 nights' },
-  { id: 'comes', label: 'Overnight · sitter comes to you', title: 'Find in-home care', length: '2 nights' },
-  { id: 'day', label: 'Daytime care', title: 'Find daytime care', length: '3 days' },
+export const careTypes: { id: CareTypeId; label: string; title: string }[] = [
+  { id: 'hosts', label: 'Overnight · sitter hosts', title: 'Find overnight care' },
+  { id: 'comes', label: 'Overnight · sitter comes to you', title: 'Find in-home care' },
+  { id: 'day', label: 'Daytime care', title: 'Find daytime care' },
 ];
 
 export const getCareType = (id: CareTypeId) => careTypes.find((c) => c.id === id) ?? careTypes[0];
-
-export const trip = {
-  careType: 'Overnight · sitter hosts',
-  startLabel: 'Fri, Dec 12',
-  endLabel: 'Sun, Dec 14',
-  datesLabel: 'Fri, Dec 12 – Sun, Dec 14, 2026',
-  shortDates: 'Dec 12 – 14',
-  nights: 2,
-  area: 'Glebe, Ottawa',
-};
 
 export type Review = { author: string; date: string; rating: number; text: string };
 
@@ -299,51 +290,53 @@ export const sitters: Sitter[] = [
 
 export const getSitter = (id?: string) => sitters.find((s) => s.id === id) ?? sitters[0];
 
-/** Length, schedule and location of the stay for each care type (Dec 12–14). */
-export const stayFor = (care: CareTypeId, s: Sitter) => {
+/** Length, schedule and location of the stay, for the chosen care type, dates and area. */
+export const stayFor = (care: CareTypeId, s: Sitter, dates: Dates = defaultDates, areaId: AreaId = homeArea) => {
+  const d = datesInfo(dates);
   if (care === 'day') {
     return {
-      qty: 3,
+      qty: d.days,
       unit: 'day',
-      length: '3 days',
+      length: d.daysLabel,
       title: 'Daytime care',
       typeLabel: 'Daytime care',
       where: `At ${s.firstName}'s home in ${s.neighbourhood}`,
       placeLabel: `${s.firstName}'s home`,
       address: `${s.street}, ${s.neighbourhood}`,
-      schedule: 'Drop-off 8 am, pick-up 6 pm each day',
+      schedule: d.days === 1 ? 'Drop-off 8 am, pick-up 6 pm' : 'Drop-off 8 am, pick-up 6 pm each day',
     };
   }
   if (care === 'comes') {
+    const place = areaId === homeArea ? `your home in ${getArea(areaId).name}, Ottawa` : `${getArea(areaId).name}, Ottawa`;
     return {
-      qty: trip.nights,
+      qty: d.nights,
       unit: 'night',
-      length: `${trip.nights} nights`,
+      length: d.nightsLabel,
       title: 'Overnight stay at home',
       typeLabel: 'Sitter comes to you',
-      where: `At your home in ${trip.area}`,
-      placeLabel: 'Your home',
-      address: `Glebe, Ottawa`,
-      schedule: `${s.firstName} arrives Fri 5 pm, leaves Sun 4 pm`,
+      where: `At ${place}`,
+      placeLabel: areaId === homeArea ? 'Your home' : getArea(areaId).name,
+      address: `${getArea(areaId).name}, Ottawa`,
+      schedule: `${s.firstName} arrives ${d.startDay} 5 pm, leaves ${d.endDay} 4 pm`,
     };
   }
   return {
-    qty: trip.nights,
+    qty: d.nights,
     unit: 'night',
-    length: `${trip.nights} nights`,
+    length: d.nightsLabel,
     title: 'Overnight stay',
     typeLabel: 'Sitter hosts',
     where: `At ${s.firstName}'s home in ${s.neighbourhood}`,
     placeLabel: `${s.firstName}'s home`,
     address: `${s.street}, ${s.neighbourhood}`,
-    schedule: 'Drop-off Fri 5 pm, pick-up Sun 4 pm',
+    schedule: `Drop-off ${d.startDay} 5 pm, pick-up ${d.endDay} 4 pm`,
   };
 };
 
 /** Price for the stay: nightly or daily rate × length + service fee. */
-export const priceFor = (s: Sitter, care: CareTypeId = 'hosts') => {
+export const priceFor = (s: Sitter, care: CareTypeId = 'hosts', dates: Dates = defaultDates) => {
   const day = care === 'day';
-  const { qty, unit, length } = stayFor(care, s);
+  const { qty, unit, length } = stayFor(care, s, dates);
   const rate = day ? s.dailyRate : s.nightly;
   const fee = day ? s.dayFee : s.serviceFee;
   const subtotal = rate * qty;
@@ -362,8 +355,8 @@ const careRequest: Record<CareTypeId, string> = {
   day: 'daytime care',
 };
 
-export const defaultMeetMessage = (sitterFirst: string, care: CareTypeId = 'hosts') =>
-  `Hi ${sitterFirst}! I'm Erin, and I'm looking for ${careRequest[care]} for my dog Milo, Dec 12–14. He's a 7-year-old rescue beagle mix who can be anxious around new people, so I'd love to meet first and let him warm up slowly. He walks at 7am and 6pm and has dinner at 5:30pm. Looking forward to meeting you!`;
+export const defaultMeetMessage = (sitterFirst: string, care: CareTypeId = 'hosts', dates: Dates = defaultDates) =>
+  `Hi ${sitterFirst}! I'm Erin, and I'm looking for ${careRequest[care]} for my dog Milo, ${datesInfo(dates).shortDates.replace(' – ', '–')}. He's a 7-year-old rescue beagle mix who can be anxious around new people, so I'd love to meet first and let him warm up slowly. He walks at 7am and 6pm and has dinner at 5:30pm. Looking forward to meeting you!`;
 
 export type ChatMessage = { id: string; from: 'me' | 'them'; text?: string; photo?: string; time: string };
 

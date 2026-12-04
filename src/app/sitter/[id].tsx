@@ -14,13 +14,15 @@ import { IconButton } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet, priceFor, trip } from '@/data/mock';
+import { getSitter, pet } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 
 export default function SitterProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
   const { careType } = useApp();
-  const p = priceFor(s, careType);
+  const trip = useTrip();
+  const p = trip.price(s);
   const insets = useSafeAreaInsets();
   const hasOtherDogs = s.home.some((h) => h.label.includes('dogs live'));
 
@@ -52,7 +54,7 @@ export default function SitterProfile() {
                 {s.rating.toFixed(1)} · {s.reviewCount} reviews
               </AppText>
               <AppText variant="bodySmall" color="textSecondary">
-                · {s.neighbourhood}, {s.distanceKm} km
+                · {s.neighbourhood}, {trip.distance(s)} km
               </AppText>
             </View>
           </View>
@@ -125,9 +127,9 @@ export default function SitterProfile() {
             ))}
           </Section>
 
-          <Section title="Price for your stay" caption={`${trip.datesLabel}`}>
+          <Section title="Price for your stay" caption={trip.info.datesLabel}>
             <Card>
-              <PriceBreakdown sitter={s} care={careType} />
+              <PriceBreakdown sitter={s} care={careType} dates={trip.dates} />
             </Card>
           </Section>
         </View>
@@ -135,16 +137,23 @@ export default function SitterProfile() {
 
       <BottomBar>
         <View style={styles.barRow}>
-          <View>
-            <AppText variant="h4">${p.total} total</AppText>
-            <AppText variant="caption" color="textSecondary">
-              {trip.shortDates} · {p.length}
-            </AppText>
-          </View>
+          <AppText variant="h4">${p.total} total</AppText>
+          <AppText variant="caption" color="textSecondary">
+            {trip.info.shortDates} · {p.length}
+          </AppText>
+        </View>
+        <View style={styles.barButtons}>
+          {/* Booking straight away is allowed, but the meet-and-greet stays the recommended path. */}
+          <Button
+            label="Book now"
+            variant="outline"
+            onPress={() => router.push({ pathname: '/review', params: { id: s.id } })}
+            style={{ flex: 1, paddingHorizontal: space.sm }}
+          />
           <Button
             label="Request meet-and-greet"
             onPress={() => router.push({ pathname: '/meet/[id]', params: { id: s.id } })}
-            style={{ flex: 1, paddingHorizontal: space.sm }}
+            style={{ flex: 1.7, paddingHorizontal: space.sm }}
           />
         </View>
       </BottomBar>
@@ -196,5 +205,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  barRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  barRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.xs, marginBottom: space.sm },
+  barButtons: { flexDirection: 'row', gap: space.xs },
 });

@@ -12,12 +12,17 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { careTypes, getCareType, pet, suggestedNeeds, trip } from '@/data/mock';
+import { AreaPickerSheet } from '@/components/AreaPickerSheet';
+import { DatePickerSheet } from '@/components/DatePickerSheet';
+import { careTypes, getCareType, pet, suggestedNeeds } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 
 export default function CareSearch() {
-  const { needs, setNeeds, careType, setCareType } = useApp();
+  const { needs, setNeeds, careType, setCareType, dates, setDates, areaId, setAreaId } = useApp();
   const care = getCareType(careType);
+  const trip = useTrip();
   const [newNeed, setNewNeed] = useState('');
+  const [picker, setPicker] = useState<'dates' | 'area' | null>(null);
 
   const removeNeed = (n: string) => setNeeds(needs.filter((x) => x !== n));
   const addNeed = (n: string) => {
@@ -39,9 +44,21 @@ export default function CareSearch() {
         </Section>
 
         <Card padded={false}>
-          <Field icon="calendar-outline" label="Dates" value={trip.datesLabel} hint={care.length} />
+          <Field
+            icon="calendar-outline"
+            label="Dates"
+            value={trip.info.datesLabel}
+            hint={trip.length}
+            onPress={() => setPicker('dates')}
+          />
           <View style={styles.hair} />
-          <Field icon="location-outline" label="Area" value={trip.area} hint="Within 5 km" />
+          <Field
+            icon={trip.isHome ? 'home-outline' : 'location-outline'}
+            label="Area"
+            value={`${trip.area.name}, Ottawa`}
+            hint={trip.isHome ? 'Your home' : undefined}
+            onPress={() => setPicker('area')}
+          />
           <View style={styles.hair} />
           <Field icon="paw-outline" label="Pet" value={`${pet.name} · ${pet.breed}`} />
         </Card>
@@ -79,6 +96,26 @@ export default function CareSearch() {
       <BottomBar>
         <Button label="Show sitters" icon="search" onPress={() => router.push('/results')} />
       </BottomBar>
+
+      <DatePickerSheet
+        visible={picker === 'dates'}
+        value={dates}
+        overnight={careType !== 'day'}
+        onClose={() => setPicker(null)}
+        onDone={(d) => {
+          setDates(d);
+          setPicker(null);
+        }}
+      />
+      <AreaPickerSheet
+        visible={picker === 'area'}
+        value={areaId}
+        onClose={() => setPicker(null)}
+        onSelect={(a) => {
+          setAreaId(a);
+          setPicker(null);
+        }}
+      />
     </View>
   );
 }
@@ -88,14 +125,21 @@ function Field({
   label,
   value,
   hint,
+  onPress,
 }: {
   icon: ComponentProps<typeof Ionicons>['name'];
   label: string;
   value: string;
   hint?: string;
+  onPress?: () => void;
 }) {
   return (
-    <Pressable style={styles.field} accessibilityRole="button" accessibilityLabel={`${label}: ${value}`}>
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      style={({ pressed }) => [styles.field, pressed && { backgroundColor: colors.ivory }]}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={`${label}: ${value}${onPress ? '. Change' : ''}`}>
       <Ionicons name={icon} size={22} color={colors.brandCoral} />
       <View style={{ flex: 1 }}>
         <AppText variant="caption" color="textSecondary">
@@ -108,6 +152,7 @@ function Field({
           {hint}
         </AppText>
       )}
+      {onPress && <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />}
     </Pressable>
   );
 }

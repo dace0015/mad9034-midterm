@@ -17,9 +17,9 @@ import { defaultMeetMessage, getSitter, meetSlots } from '@/data/mock';
 export default function MeetRequest() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
-  const { requestMeet, careType } = useApp();
+  const { requestMeet, careType, dates } = useApp();
   const [slot, setSlot] = useState<string | null>(null);
-  const [message, setMessage] = useState(defaultMeetMessage(s.firstName, careType));
+  const [message, setMessage] = useState(defaultMeetMessage(s.firstName, careType, dates));
 
   const send = () => {
     if (!slot) return;

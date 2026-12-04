@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
@@ -10,7 +10,8 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SitterCard } from '@/components/SitterCard';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getCareType, sitters, trip } from '@/data/mock';
+import { getCareType, sitters } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 
 type FilterKey = 'available' | 'near' | 'anxious';
 const filterLabels: Record<FilterKey, string> = {
@@ -21,24 +22,22 @@ const filterLabels: Record<FilterKey, string> = {
 
 export default function Results() {
   const care = getCareType(useApp().careType);
+  const trip = useTrip();
+  const { distance } = trip;
   const [filters, setFilters] = useState<Record<FilterKey, boolean>>({ available: true, near: false, anxious: false });
   const toggle = (k: FilterKey) => setFilters((f) => ({ ...f, [k]: !f[k] }));
 
-  const list = useMemo(
-    () =>
-      sitters
-        .filter((s) => (!filters.available || s.available) && (!filters.near || s.distanceKm <= 5) && (!filters.anxious || s.anxiousDogExperience))
-        .sort((a, b) => b.rating - a.rating || a.distanceKm - b.distanceKm),
-    [filters]
-  );
+  const list = sitters
+    .filter((s) => (!filters.available || s.available) && (!filters.near || distance(s) <= 5) && (!filters.anxious || s.anxiousDogExperience))
+    .sort((a, b) => b.rating - a.rating || distance(a) - distance(b));
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
-      <ScreenHeader title="Sitters near Glebe" />
+      <ScreenHeader title={`Sitters near ${trip.area.name}`} />
       <View style={styles.summary}>
         <Ionicons name={care.id === 'day' ? 'sunny-outline' : 'moon-outline'} size={16} color={colors.textSecondary} />
         <AppText variant="bodySmall" color="textSecondary">
-          {care.label} · {trip.shortDates} · {care.length}
+          {care.label} · {trip.info.shortDates} · {trip.length}
         </AppText>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters} style={{ flexGrow: 0, flexShrink: 0 }}>

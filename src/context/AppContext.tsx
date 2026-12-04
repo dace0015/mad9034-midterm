@@ -1,13 +1,14 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 
 import { CareTypeId, defaultNeeds, meetSlots } from '@/data/mock';
+import { AreaId, Dates, defaultDates, homeArea } from '@/data/trip';
 
 export type MeetStatus = 'none' | 'requested' | 'confirmed' | 'completed';
 
 /** How the pet felt at the meet-and-greet (Erin's answer on the "How did it go?" screen). */
 export type MeetFeeling = 'comfortable' | 'unsure' | 'notFit';
 
-type MeetGreet = {
+export type MeetGreet = {
   sitterId: string;
   slotId: string;
   message: string;
@@ -18,11 +19,17 @@ type MeetGreet = {
   notes: string[];
 };
 
-type Booking = { sitterId: string; reference: string; careType: CareTypeId };
+type Booking = { sitterId: string; reference: string; careType: CareTypeId; dates: Dates; areaId: AreaId; /** True if Erin booked without a meet-and-greet. */ skippedMeet: boolean };
 
 type AppState = {
   careType: CareTypeId;
   setCareType: (c: CareTypeId) => void;
+  /** Stay dates (days in December 2026). Default: Erin's weekend, Fri Dec 11 – Sun Dec 13. */
+  dates: Dates;
+  setDates: (d: Dates) => void;
+  /** Area to search from. Default: Erin's home, Glebe. */
+  areaId: AreaId;
+  setAreaId: (a: AreaId) => void;
   needs: string[];
   setNeeds: (n: string[]) => void;
   meet: MeetGreet | null;
@@ -33,14 +40,16 @@ type AppState = {
   clearMeetUpdate: () => void;
   completeMeet: (feeling: MeetFeeling, notes: string[]) => void;
   booking: Booking | null;
-  confirmBooking: (sitterId: string) => void;
+  confirmBooking: (sitterId: string, skippedMeet: boolean) => void;
   resetDemo: () => void;
 };
 
 const AppContext = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [careType, setCareType] = useState<CareTypeId>('hosts');
+  const [careType, setCareTypeState] = useState<CareTypeId>('hosts');
+  const [dates, setDates] = useState<Dates>(defaultDates);
+  const [areaId, setAreaId] = useState<AreaId>(homeArea);
   const [needs, setNeeds] = useState<string[]>(defaultNeeds);
   const [meet, setMeet] = useState<MeetGreet | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
@@ -60,7 +69,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppState>(
     () => ({
       careType,
-      setCareType,
+      // Overnight care needs at least one night, so stretch a single-day range.
+      setCareType: (c) => {
+        setCareTypeState(c);
+        if (c !== 'day') setDates((d) => (d.end > d.start ? d : { start: d.start, end: Math.min(d.start + 1, 31) }));
+      },
+      dates,
+      setDates,
+      areaId,
+      setAreaId,
       needs,
       setNeeds,
       meet,
@@ -71,16 +88,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
       clearMeetUpdate: () => setMeetUpdate(false),
       completeMeet: (feeling, notes) => setMeet((m) => (m ? { ...m, status: 'completed', feeling, notes } : m)),
       booking,
-      confirmBooking: (sitterId) => setBooking({ sitterId, reference: 'PC-48213', careType }),
+      confirmBooking: (sitterId, skippedMeet) => setBooking({ sitterId, reference: 'PC-48213', careType, dates, areaId, skippedMeet }),
       resetDemo: () => {
-        setCareType('hosts');
+        setCareTypeState('hosts');
+        setDates(defaultDates);
+        setAreaId(homeArea);
         setNeeds(defaultNeeds);
         setMeet(null);
         setBooking(null);
         setMeetUpdate(false);
       },
     }),
-    [careType, needs, meet, booking, meetUpdate]
+    [careType, dates, areaId, needs, meet, booking, meetUpdate]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

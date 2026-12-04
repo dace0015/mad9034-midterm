@@ -8,15 +8,13 @@ import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { visibleMessages } from '@/data/conversation';
-import { getSitter, otherConversations } from '@/data/mock';
+import { conversationSitters, messagesWith } from '@/data/conversation';
+import { otherConversations } from '@/data/mock';
 
 export default function Messages() {
   const insets = useSafeAreaInsets();
   const { meet, booking } = useApp();
-  const sitter = meet ? getSitter(meet.sitterId) : null;
-  const msgs = sitter ? visibleMessages(sitter, meet?.status, !!booking, meet?.message) : [];
-  const last = msgs[msgs.length - 1];
+  const sitters = conversationSitters(meet, booking);
 
   return (
     <ScrollView
@@ -26,16 +24,22 @@ export default function Messages() {
         Messages
       </AppText>
 
-      {sitter && last && (
-        <Row
-          onPress={() => router.push({ pathname: '/chat/[id]', params: { id: sitter.id } })}
-          avatar={<Photo uri={sitter.photo} style={styles.avatar} />}
-          name={sitter.name}
-          preview={last.photo ? '📷 Sent a photo' : (last.from === 'me' ? 'You: ' : '') + last.text}
-          time={last.time.split(' ')[0]}
-          unread={last.from === 'them'}
-        />
-      )}
+      {sitters.map((sitter) => {
+        const msgs = messagesWith(sitter, meet, booking);
+        const last = msgs[msgs.length - 1];
+        if (!last) return null;
+        return (
+          <Row
+            key={sitter.id}
+            onPress={() => router.push({ pathname: '/chat/[id]', params: { id: sitter.id } })}
+            avatar={<Photo uri={sitter.photo} style={styles.avatar} />}
+            name={sitter.name}
+            preview={last.photo ? '📷 Sent a photo' : (last.from === 'me' ? 'You: ' : '') + last.text}
+            time={last.time.split(' ')[0]}
+            unread={last.from === 'them'}
+          />
+        );
+      })}
 
       {otherConversations.map((c) => (
         <Row
@@ -51,7 +55,7 @@ export default function Messages() {
         />
       ))}
 
-      {!sitter && (
+      {sitters.length === 0 && (
         <View style={styles.hint}>
           <Ionicons name="chatbubbles-outline" size={20} color={colors.textSecondary} />
           <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>

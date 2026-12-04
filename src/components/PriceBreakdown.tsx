@@ -2,10 +2,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { colors, space } from '@/constants/theme';
 import { CareTypeId, priceFor, Sitter } from '@/data/mock';
+import { Dates } from '@/data/trip';
 import { AppText } from './AppText';
 
-export function PriceBreakdown({ sitter, care }: { sitter: Sitter; care: CareTypeId }) {
-  const p = priceFor(sitter, care);
+export function PriceBreakdown({ sitter, care, dates }: { sitter: Sitter; care: CareTypeId; dates: Dates }) {
+  const p = priceFor(sitter, care, dates);
   return (
     <View style={{ gap: space.sm }}>
       <Row label={`$${p.rate} × ${p.length}`} value={`$${p.subtotal}`} />

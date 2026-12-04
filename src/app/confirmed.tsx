@@ -11,14 +11,17 @@ import { Photo } from '@/components/Photo';
 import { Divider, IconRow } from '@/components/Section';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getSitter, pet, priceFor, stayFor, trip } from '@/data/mock';
+import { getSitter, pet, priceFor, stayFor } from '@/data/mock';
+import { datesInfo, defaultDates, homeArea } from '@/data/trip';
 
 export default function BookingConfirmed() {
   const { booking } = useApp();
   const s = getSitter(booking?.sitterId);
   const care = booking?.careType ?? 'hosts';
-  const p = priceFor(s, care);
-  const stay = stayFor(care, s);
+  const dates = booking?.dates ?? defaultDates;
+  const p = priceFor(s, care, dates);
+  const stay = stayFor(care, s, dates, booking?.areaId ?? homeArea);
+  const info = datesInfo(dates);
   const insets = useSafeAreaInsets();
   const pop = useState(() => new Animated.Value(0))[0];
 
@@ -54,7 +57,7 @@ export default function BookingConfirmed() {
           </View>
         </View>
         <Divider />
-        <IconRow icon="calendar-outline" label={trip.datesLabel} value={`${stay.length} · ${stay.schedule}`} />
+        <IconRow icon="calendar-outline" label={info.datesLabel} value={`${stay.length} · ${stay.schedule}`} />
         <IconRow icon="location-outline" label={stay.placeLabel} value={stay.address} />
         <IconRow icon="card-outline" label={`$${p.total} total`} value="Visa ending 4242" />
       </Card>

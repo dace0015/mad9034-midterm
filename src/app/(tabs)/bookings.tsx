@@ -11,7 +11,8 @@ import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { slotFor, useApp } from '@/context/AppContext';
-import { getSitter, pet, priceFor, stayFor, trip } from '@/data/mock';
+import { getSitter, pet, priceFor, stayFor } from '@/data/mock';
+import { datesInfo } from '@/data/trip';
 
 export default function Bookings() {
   const insets = useSafeAreaInsets();
@@ -45,7 +46,7 @@ export default function Bookings() {
         <Section title="Upcoming">
           {(() => {
             const s = getSitter(booking.sitterId);
-            const stay = stayFor(booking.careType, s);
+            const stay = stayFor(booking.careType, s, booking.dates, booking.areaId);
             return (
               <Card padded={false} accessibilityLabel={`${stay.title} with ${s.name}`}>
                 <Photo uri={s.homePhoto} style={styles.cover} />
@@ -55,10 +56,10 @@ export default function Bookings() {
                     {stay.title} with {s.firstName}
                   </AppText>
                   <AppText variant="bodySmall" color="textSecondary">
-                    {trip.datesLabel} · {stay.length}
+                    {datesInfo(booking.dates).datesLabel} · {stay.length}
                   </AppText>
                   <AppText variant="bodySmall" color="textSecondary">
-                    {stay.placeLabel} · ${priceFor(s, booking.careType).total} total · {booking.reference}
+                    {stay.placeLabel} · ${priceFor(s, booking.careType, booking.dates).total} total · {booking.reference}
                   </AppText>
                   <View style={styles.actions}>
                     <Button

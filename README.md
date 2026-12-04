@@ -14,7 +14,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 > "I need to know that whoever looks after my dog understands his needs and will keep me updated while I'm away."
 
-**Scenario 1 — Finding overnight care.** Erin has a weekend trip (Dec 12–14) and her usual relatives can't help. She needs an experienced overnight sitter who will follow Milo's routine.
+**Scenario 1 — Finding overnight care.** Erin has a weekend trip (Fri Dec 11 – Sun Dec 13) and her usual relatives can't help. She needs an experienced overnight sitter who will follow Milo's routine.
 
 | Task | Where it happens in the prototype |
 |---|---|
@@ -31,7 +31,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 1. Wait for the **splash** and **loading** screens.
 2. **Home:** under "What kind of care?", tap **Sitter hosts**.
-3. **Care search:** see dates, area and Milo's needs (tap a chip to remove it, or add one). Tap **Show sitters**.
+3. **Care search:** see dates, area and Milo's needs (tap a chip to remove it, or add one). Tap **Dates** to pick different days in a calendar, or **Area** to search from another neighbourhood (Glebe, Erin's home, is the default). Prices and distances update everywhere. Tap **Show sitters**.
 4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Tap **Sarah Mitchell**.
 5. **Sitter profile:** scroll through experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
 6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
@@ -42,6 +42,8 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 11. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
 
 **Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
+
+**Booking without a meet-and-greet:** on any sitter profile, tap **Book now** instead. Review and pay shows a gentle note, "You haven't met … yet", recommending a free meet-and-greet first, with a link to request one. Erin can still confirm. The chat with that sitter then starts from the booking.
 
 **Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Both open the sitter's profile, with prices for the care type currently selected.
 

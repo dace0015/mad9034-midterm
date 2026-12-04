@@ -14,6 +14,8 @@ import { SitterMiniCard } from '@/components/SitterMiniCard';
 import { colors, pressedScale, radius, screenPadding, shadow, space, touchTarget } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { CareTypeId, getSitter, pet, photos, sitters, user } from '@/data/mock';
+import { datesInfo } from '@/data/trip';
+import { useTrip } from '@/hooks/useTrip';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -34,12 +36,13 @@ const careOptions: {
   { id: 'day', label: 'Daytime care', caption: 'Drop-in or day stay', photo: photos.daytime, icon: 'sunny-outline' },
 ];
 
-const nearby = [...sitters].sort((a, b) => a.distanceKm - b.distanceKm);
 const openSitter = (id: string) => router.push({ pathname: '/sitter/[id]', params: { id } });
 
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { booking, setCareType } = useApp();
+  const trip = useTrip();
+  const nearby = [...sitters].sort((a, b) => trip.distance(a) - trip.distance(b));
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.coralTint }}>
@@ -96,7 +99,7 @@ export default function Home() {
                 <View style={{ flex: 1 }}>
                   <AppText variant="h6">Upcoming booking with {getSitter(booking.sitterId).firstName}</AppText>
                   <AppText variant="bodySmall" color="textSecondary">
-                    Fri, Dec 12 – Sun, Dec 14
+                    {datesInfo(booking.dates).shortLabel}
                   </AppText>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
@@ -136,7 +139,7 @@ export default function Home() {
           </Section>
 
           <Section
-            title={`Sitters near ${user.area.split(',')[0]}`}
+            title={`Sitters near ${trip.area.name}`}
             right={
               <Pressable onPress={() => router.push('/find-sitter')} accessibilityRole="button" hitSlop={10} style={styles.seeAll}>
                 <AppText variant="label" color="primary">

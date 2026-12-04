@@ -122,9 +122,9 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
 1. **Splash** — full coral, ivory paw-pin logo + wordmark, tagline "Trusted care, close to home."
 2. **Loading** — same theme, gentle animated loading indicator (e.g. pulsing pin), ~1.5s, then Home.
 3. **Home (Find care tab)** — "Good evening, Erin" (time-based greeting), care-type cards (Sitter hosts · Sitter comes to you · Daytime care) as the only way into Care search, each preselecting its type, then Milo's card (photo, "Anxious around strangers"). *(Student decision, Dec 3: no "Where and when?" search card and no "Why PawConnect" row — Erin has already chosen PawConnect, and picking the care type comes first.)*
-4. **Care search** — care type pre-selected **Overnight · sitter hosts**; dates (Fri Dec 12 – Sun Dec 14, 2026, 2 nights); area (Glebe, Ottawa); **Milo's needs pre-filled** from his profile as editable chips: Anxious around strangers · Needs a calm home · Walks 7am and 6pm · Dinner at 5:30pm · No other dogs preferred. "Show sitters" button. (Tasks 1 & 2)
+4. **Care search** — care type pre-selected **Overnight · sitter hosts**; dates (Fri Dec 11 – Sun Dec 13, 2026, 2 nights) — tap to change them in a calendar sheet; area (Glebe, Ottawa — Erin's home) — tap to pick another Ottawa neighbourhood, and sitter distances update; **Milo's needs pre-filled** from his profile as editable chips: Anxious around strangers · Needs a calm home · Walks 7am and 6pm · Dinner at 5:30pm · No other dogs preferred. "Show sitters" button. (Tasks 1 & 2)
 5. **Search results** — filter chips (Available these dates ✓, Within 5 km, Anxious-dog experience) that actually filter the list; sort indicator; sitter cards with photo, name, neighbourhood + distance, rating + review count, an experience badge, and **total price for the stay** prominently ("$142 total · 2 nights"). (Tasks 3 & 4)
-6. **Sitter profile** — large photo, name, verified badge (sage), rating, about, "Experience with anxious dogs" section, home details (fenced yard, no other pets, etc.), reviews (2–3), **price breakdown** (nightly × nights + service fee = total), sticky bottom bar with total + "Request meet-and-greet". (Task 4)
+6. **Sitter profile** — large photo, name, verified badge (sage), rating, about, "Experience with anxious dogs" section, home details (fenced yard, no other pets, etc.), reviews (2–3), **price breakdown** (nightly × nights + service fee = total), sticky bottom bar with total + "Book now" (secondary) and "Request meet-and-greet" (primary). (Task 4)
 7. **Meet-and-greet request** — pick one of 3 time slots, location (sitter's home), pre-written editable message about Milo, "Send request". (Task 5)
 8. **Meeting details** — status: Requested → Confirmed (simulate with a short delay or tap) with date/time/place and a short prep checklist; then a "How did it go?" step: "Milo felt comfortable" → reveals "Book this stay" button (matches "care fit agreed"). (Task 6)
 9. **Review and pay** — sitter, dates, Milo's care plan summary, price breakdown, saved card ("Visa ending 4242", fake), cancellation note, "Confirm booking".
@@ -134,13 +134,20 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
 13. **Profile tab** — Erin's info, "My pets" with Milo, settings rows (non-functional OK), and a row "Style guide" → screen 14.
 14. **Style guide** — in-app design system: logo (full + compact), all colors with name + hex + usage, type scale H1–H6/body/caption/label rendered live, buttons (default / pressed / disabled, primary + secondary), input, chips, card, badge, modal/sheet example, tab bar note, icon style, spacing scale and radii.
 
+**Student decisions, Dec 3:**
+- Dates are customizable. Default trip is **Fri Dec 11 – Sun Dec 13, 2026** (the original "Fri Dec 12" was wrong: Dec 12, 2026 is a Saturday). Prices, stay length and labels follow the chosen dates everywhere.
+- Area defaults to Erin's home (Glebe) and can be changed; distances and the "Within 5 km" filter follow the chosen area.
+- "Book now" lets Erin skip the meet-and-greet. Review and pay then shows a gentle note ("You haven't met X yet… we recommend a free meet-and-greet first") with a link to request one; she can still book. The meet-first path stays the main Scenario 1 flow.
+- **No second pet.** Milo stays the only pet, so Erin and Milo remain at the heart of the scenario.
+- Later pass (not yet): the meet-and-greet prep checklist should be defined by the user, not fixed.
+
 Must-haves if time runs short: 1–10. Keep 11–14 simple but present.
 
 ## Mock data
 
 - **Erin Parker** — signed in. Area: Glebe, Ottawa.
 - **Milo** — 7-year-old rescue beagle mix; anxious around strangers; routine: walks 7am and 6pm, dinner 5:30pm, sleeps in his crate with a blanket; likes slow introductions and treats.
-- **Sitters** (Ottawa neighbourhoods, prices in CAD, all available Dec 12–14 unless noted):
+- **Sitters** (Ottawa neighbourhoods, prices in CAD, all available Dec 11–13 unless noted; distances below are from Glebe):
   1. **Sarah Mitchell** — Old Ottawa South, 1.8 km, 4.9 (62 reviews), $65/night, former vet tech, specializes in anxious and rescue dogs, fenced yard, no other pets. Total: $130 + $12 service fee = **$142**. *(The sitter Erin ends up booking.)*
   2. **Liam Carter** — Hintonburg, 3.6 km, 4.8 (41 reviews), $58/night, has 2 friendly dogs (so less ideal for Milo), dog trainer background. Total $116 + $11 = $127.
   3. **Priya Nair** — Westboro, 4.4 km, 4.9 (88 reviews), $72/night, quiet home, works from home. Total $144 + $13 = $157.

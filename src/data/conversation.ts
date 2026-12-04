@@ -1,5 +1,5 @@
-import { MeetStatus } from '@/context/AppContext';
-import { ChatMessage, conversationSeed, Sitter } from './mock';
+import type { MeetGreet, MeetStatus } from '@/context/AppContext';
+import { ChatMessage, conversationSeed, getSitter, Sitter } from './mock';
 
 /**
  * Shows only the messages that have "happened" so far in the flow.
@@ -12,4 +12,37 @@ export function visibleMessages(s: Sitter, status: MeetStatus | undefined, booke
   if (status === 'confirmed') return all.slice(0, 2);
   if (status === 'requested') return all.slice(0, 1);
   return [];
+}
+
+/** Erin booked straight away (no meet-and-greet), so the chat starts from the booking. */
+const bookedWithoutMeet = (s: Sitter): ChatMessage[] => [
+  {
+    id: 'b1',
+    from: 'me',
+    text: `Hi ${s.firstName}! I've just booked a stay for Milo. He's a shy rescue, so slow introductions and a few treats help a lot. His full routine is in the care plan.`,
+    time: 'Now',
+  },
+  {
+    id: 'b2',
+    from: 'them',
+    text: `Thanks Erin! I've read Milo's care plan. If you'd like, you could drop by before the stay so he can sniff around and meet me first. No rush, we'll go at his pace.`,
+    time: 'Now',
+  },
+];
+
+type Booking = { sitterId: string; skippedMeet: boolean } | null;
+
+/** The messages Erin should see with one sitter, given where she is in the flow. */
+export function messagesWith(s: Sitter, meet: MeetGreet | null, booking: Booking): ChatMessage[] {
+  const booked = booking?.sitterId === s.id;
+  if (booked && booking.skippedMeet) return bookedWithoutMeet(s);
+  if (meet?.sitterId === s.id) return visibleMessages(s, meet.status, booked, meet.message);
+  // Opened outside the flow (e.g. from a demo link): show the full story.
+  return conversationSeed(s);
+}
+
+/** Sitters Erin has a conversation with: the booked sitter first, then the meet-and-greet sitter. */
+export function conversationSitters(meet: MeetGreet | null, booking: Booking): Sitter[] {
+  const ids = [booking?.sitterId, meet?.sitterId].filter((id): id is string => !!id);
+  return [...new Set(ids)].map(getSitter);
 }

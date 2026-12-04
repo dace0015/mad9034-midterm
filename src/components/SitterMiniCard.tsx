@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, pressedScale, radius, shadow, space } from '@/constants/theme';
 import { Sitter } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 import { AppText } from './AppText';
 import { Photo } from './Photo';
 
@@ -10,11 +11,12 @@ type Props = { sitter: Sitter; onPress: () => void };
 
 /** Small photo card for horizontal carousels (e.g. "Sitters near Glebe" on Home). */
 export function SitterMiniCard({ sitter, onPress }: Props) {
+  const km = useTrip().distance(sitter);
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${sitter.name}, rated ${sitter.rating}, ${sitter.distanceKm} kilometres away. View profile`}
+      accessibilityLabel={`${sitter.name}, rated ${sitter.rating}, ${km} kilometres away. View profile`}
       style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: pressedScale }] }]}>
       <Photo uri={sitter.photo} style={styles.photo} />
       <View style={styles.body}>
@@ -25,7 +27,7 @@ export function SitterMiniCard({ sitter, onPress }: Props) {
           <Ionicons name="star" size={12} color={colors.text} />
           <AppText variant="caption">{sitter.rating.toFixed(1)}</AppText>
           <AppText variant="caption" color="textSecondary" numberOfLines={1} style={{ flexShrink: 1 }}>
-            · {sitter.distanceKm} km
+            · {km} km
           </AppText>
         </View>
       </View>

@@ -9,7 +9,8 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SitterCard } from '@/components/SitterCard';
 import { colors, radius, screenPadding, space, touchTarget, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { getCareType, sitters, trip } from '@/data/mock';
+import { getCareType, sitters } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 
 const neighbourhoods = Array.from(new Set(sitters.map((s) => s.neighbourhood)));
 
@@ -17,12 +18,13 @@ const neighbourhoods = Array.from(new Set(sitters.map((s) => s.neighbourhood)));
 export default function FindSitter() {
   const { careType } = useApp();
   const care = getCareType(careType);
+  const trip = useTrip();
   const [query, setQuery] = useState('');
 
   const q = query.trim().toLowerCase();
   const matches = sitters
     .filter((s) => !q || s.name.toLowerCase().includes(q) || s.neighbourhood.toLowerCase().includes(q))
-    .sort((a, b) => a.distanceKm - b.distanceKm);
+    .sort((a, b) => trip.distance(a) - trip.distance(b));
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
@@ -57,7 +59,7 @@ export default function FindSitter() {
         </ScrollView>
 
         <AppText variant="caption" color="textSecondary">
-          {matches.length} {matches.length === 1 ? 'sitter' : 'sitters'} · prices for {care.label.toLowerCase()}, {trip.shortDates}
+          {matches.length} {matches.length === 1 ? 'sitter' : 'sitters'} · prices for {care.label.toLowerCase()}, {trip.info.shortDates}
         </AppText>
 
         {matches.length === 0 ? (

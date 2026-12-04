@@ -9,7 +9,7 @@ import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { visibleMessages } from '@/data/conversation';
+import { messagesWith } from '@/data/conversation';
 import { ChatMessage, getSitter } from '@/data/mock';
 
 export default function Chat() {
@@ -20,7 +20,7 @@ export default function Chat() {
   const [extra, setExtra] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const msgs = [...visibleMessages(s, meet?.status ?? 'completed', !!booking || !meet, meet?.message), ...extra];
+  const msgs = [...messagesWith(s, meet, booking), ...extra];
 
   const send = () => {
     const text = draft.trim();

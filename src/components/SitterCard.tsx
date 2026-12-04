@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radius, space } from '@/constants/theme';
-import { useApp } from '@/context/AppContext';
-import { priceFor, Sitter } from '@/data/mock';
+import { Sitter } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 import { AppText } from './AppText';
 import { Badge } from './Badge';
 import { Card } from './Card';
@@ -12,12 +12,14 @@ import { Photo } from './Photo';
 type Props = { sitter: Sitter; onPress: () => void };
 
 export function SitterCard({ sitter, onPress }: Props) {
-  const p = priceFor(sitter, useApp().careType);
+  const trip = useTrip();
+  const p = trip.price(sitter);
+  const km = trip.distance(sitter);
   return (
     <Card
       onPress={onPress}
       padded={false}
-      accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${sitter.distanceKm} kilometres, rated ${sitter.rating}, $${p.total} total for ${p.length}`}>
+      accessibilityLabel={`${sitter.name}, ${sitter.neighbourhood}, ${km} kilometres, rated ${sitter.rating}, $${p.total} total for ${p.length}`}>
       <Photo uri={sitter.photo} style={styles.photo} />
       <View style={styles.body}>
         <View style={styles.top}>
@@ -33,7 +35,7 @@ export function SitterCard({ sitter, onPress }: Props) {
           </View>
         </View>
         <AppText variant="bodySmall" color="textSecondary">
-          {sitter.neighbourhood} · {sitter.distanceKm} km away
+          {sitter.neighbourhood} · {km} km away
         </AppText>
         <View style={styles.badges}>
           <Badge label="Verified" icon="shield-checkmark-outline" />
