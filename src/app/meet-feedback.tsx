@@ -15,7 +15,7 @@ import { getSitter, pet } from '@/data/mock';
 
 const options: { id: MeetFeeling; icon: IconName; label: string; caption: string }[] = [
   { id: 'goodFit', icon: 'thumbs-up-outline', label: 'Good fit', caption: 'You’re happy to book this sitter' },
-  { id: 'notFit', icon: 'thumbs-down-outline', label: 'Not a fit', caption: 'Stayed stressed or kept hiding' },
+  { id: 'notFit', icon: 'thumbs-down-outline', label: 'Not a fit', caption: 'You’d rather keep looking' },
 ];
 
 const outcome: Record<MeetFeeling, { icon: IconName; color: string; bg: string; title: string; text: (first: string) => string }> = {
