@@ -121,7 +121,82 @@ src/
 
 ## Screenshots
 
-_Add screenshots of the key screens here._
+Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fresh start.
+
+### Brand and home
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/01-splash.png" width="220" alt="Splash"><br><sub>Splash</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/02-loading.png" width="220" alt="Loading"><br><sub>Loading</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/03-home.png" width="220" alt="Home"><br><sub>Home</sub></td>
+  </tr>
+</table>
+
+### Scenario 1: find and compare (tasks 1–4)
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/04-care-search.png" width="220" alt="Care search"><br><sub>Care search</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/05-results.png" width="220" alt="Results (Within 5 km on)"><br><sub>Results (Within 5 km on)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/06-sitter-profile.png" width="220" alt="Sitter profile"><br><sub>Sitter profile</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/07-profile-price.png" width="220" alt="Price for the stay"><br><sub>Price for the stay</sub></td>
+  </tr>
+</table>
+
+### Scenario 1: meet-and-greet (task 5)
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/08-meet-request.png" width="220" alt="Meet-and-greet request"><br><sub>Meet-and-greet request</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/09-sarah-confirmed.png" width="220" alt="Sarah confirms"><br><sub>Sarah confirms</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/10-meeting-details.png" width="220" alt="Meeting details"><br><sub>Meeting details</sub></td>
+  </tr>
+</table>
+
+### Scenario 1: confirm comfort and book (task 6)
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/11-how-did-it-go.png" width="220" alt="How did it go?"><br><sub>How did it go?</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/12-great-match.png" width="220" alt="Great match"><br><sub>Great match</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/13-review-and-pay.png" width="220" alt="Review and pay"><br><sub>Review and pay</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/14-review-price-payment.png" width="220" alt="Price and payment"><br><sub>Price and payment</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/15-booking-confirmed.png" width="220" alt="Booking confirmed"><br><sub>Booking confirmed</sub></td>
+  </tr>
+</table>
+
+### Tabs
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/16-bookings.png" width="220" alt="Bookings"><br><sub>Bookings</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/17-messages.png" width="220" alt="Messages"><br><sub>Messages</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/18-chat.png" width="220" alt="Chat with Sarah"><br><sub>Chat with Sarah</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/19-profile.png" width="220" alt="Profile"><br><sub>Profile</sub></td>
+  </tr>
+</table>
+
+### Style guide (in the app: Profile → Style guide)
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/20-style-guide-logo.png" width="220" alt="Logo"><br><sub>Logo</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/21-style-guide-colors.png" width="220" alt="Colors"><br><sub>Colors</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/22-style-guide-type.png" width="220" alt="Typography"><br><sub>Typography</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/23-style-guide-buttons.png" width="220" alt="Buttons"><br><sub>Buttons</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/24-style-guide-inputs.png" width="220" alt="Inputs, dropdown, chips"><br><sub>Inputs, dropdown, chips</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/25-style-guide-layout.png" width="220" alt="Layout and grid"><br><sub>Layout and grid</sub></td>
+  </tr>
+</table>
 
 ---
 
