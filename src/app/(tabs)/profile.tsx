@@ -76,7 +76,7 @@ export default function Profile() {
             detail="Clears bookings"
             onPress={() => {
               resetDemo();
-              router.navigate('/(tabs)');
+              router.navigate('/');
             }}
             last
           />

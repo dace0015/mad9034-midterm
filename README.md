@@ -43,6 +43,8 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 **Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
 
+**Navigation:** the tab bar stays visible while browsing (Home, Care search, Results, Sitter search). From a sitter's profile onward, the booking flow covers it, Airbnb style, so the task has Erin's full attention. Tapping **Find care** again returns to Home.
+
 **Booking without a meet-and-greet:** on any sitter profile, tap **Book now** instead. Review and pay shows a gentle note, "You haven't met … yet", recommending a free meet-and-greet first, with a link to request one. Erin can still confirm. The chat with that sitter then starts from the booking.
 
 **Browsing sitters directly:** on Home, tap the **search bar** to find a sitter by name or neighbourhood (try "Westboro"), or scroll to **Sitters near Glebe** and tap a photo card. Both open the sitter's profile, with prices for the care type currently selected.
@@ -106,6 +108,7 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 src/
   app/              Screens (Expo Router — each file is a screen)
     (tabs)/         Find care · Bookings · Messages · Profile
+      (home)/       Find care stack: Home, Care search, Results, Sitter search
     search.tsx, find-sitter.tsx, results.tsx, sitter/[id].tsx, meet/[id].tsx,
     meeting.tsx, meet-feedback.tsx, review.tsx, confirmed.tsx, chat/[id].tsx, style-guide.tsx
   components/       Reusable UI (Logo, Button, Chip, Card, Badge, SitterCard, ...)

@@ -117,7 +117,7 @@ Warm, calm, reassuring, plain. Sentence case. Short. E.g. "Find care for Milo", 
 
 ## Screens (approved list)
 
-Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; flow screens push on top with a back button.
+Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; flow screens push on top with a back button. *(Student decision, Dec 3 — "Airbnb style": the tab bar also stays on the browsing screens inside Find care (Care search, Results, Sitter search). From the sitter profile onward, the booking flow covers the tab bar so Erin can focus.)*
 
 1. **Splash** — full coral, ivory paw-pin logo + wordmark, tagline "Trusted care, close to home."
 2. **Loading** — same theme, gentle animated loading indicator (e.g. pulsing pin), ~1.5s, then Home.

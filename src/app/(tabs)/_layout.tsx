@@ -29,7 +29,7 @@ export default function TabLayout() {
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
         sceneStyle: { backgroundColor: colors.ivory },
       }}>
-      <Tabs.Screen name="index" options={{ title: 'Find care', tabBarIcon: icon('search-outline', 'search') }} />
+      <Tabs.Screen name="(home)" options={{ title: 'Find care', tabBarIcon: icon('search-outline', 'search') }} />
       <Tabs.Screen
         name="bookings"
         options={{

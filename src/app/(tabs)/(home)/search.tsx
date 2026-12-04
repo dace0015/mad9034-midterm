@@ -93,7 +93,7 @@ export default function CareSearch() {
           </View>
         </Section>
       </ScrollView>
-      <BottomBar>
+      <BottomBar aboveTabBar>
         <Button label="Show sitters" icon="search" onPress={() => router.push('/results')} />
       </BottomBar>
 
