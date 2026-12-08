@@ -8,6 +8,7 @@ import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { Icon, IconName } from '@/components/Icon';
+import { LiveStay } from '@/components/LiveStay';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
@@ -57,6 +58,7 @@ export default function StayUpdates() {
   const { booking } = useApp();
   const [day, setDay] = useState(booking?.dates.start ?? 11);
   if (!booking) return null;
+  if (booking.stay) return <LiveStay sitterId={booking.sitterId} stay={booking.stay} />;
   const s = getSitter(booking.sitterId);
   const { start, end } = booking.dates;
   const days = Array.from({ length: end - start + 1 }, (_, i) => start + i);

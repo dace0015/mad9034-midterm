@@ -8,6 +8,8 @@ const unsplash = (id: string, w = 900) =>
 
 export const photos = {
   milo: unsplash('1776186677353-91f908217fdf'),
+  miloResting: unsplash('1791097997489-7898f19f96bd'),
+  miloAsleep: unsplash('1586917383423-c25e88ac05ce'),
   erin: unsplash('1770058428154-9eee8a6a1fbb', 400),
   sarah: unsplash('1632498301446-5f78baad40d0'),
   liam: unsplash('1782010963746-4b15960c0faf'),
@@ -20,6 +22,8 @@ export const photos = {
 
 export const photoCredits = [
   { subject: 'Milo (beagle)', photographer: 'Дарья Шкаруба', url: 'https://unsplash.com/photos/a-beagle-dog-sits-looking-directly-at-the-camera-X-CdDuLR4u8' },
+  { subject: 'Milo resting (stay update)', photographer: 'Max Bvp', url: 'https://unsplash.com/photos/beagle-dog-on-cream-blanket-DWoh3hwDGq8' },
+  { subject: 'Milo asleep (stay update)', photographer: 'Oliver', url: 'https://unsplash.com/photos/brown-and-white-short-coated-dog-lying-on-white-textile-tUE5JCPg0Co' },
   { subject: 'Sarah Mitchell', photographer: 'Nicholas Brownlow', url: 'https://unsplash.com/photos/a-woman-kissing-her-dog-on-the-cheek-lx_KwA7hlLU' },
   { subject: 'Liam Carter', photographer: 'Jordan Heinz', url: 'https://unsplash.com/photos/happy-man-embracing-his-small-dog-on-lush-green-grass-5H_OvTW8Hio' },
   { subject: 'Priya Nair', photographer: 'Phước Sang', url: 'https://unsplash.com/photos/a-young-woman-smiling-while-sitting-indoors-near-a-window--fQ1hCVLCak' },
@@ -505,7 +509,17 @@ const careRequest: Record<CareTypeId, string> = {
 export const defaultMeetMessage = (sitterFirst: string, care: CareTypeId = 'hosts', dates: Dates = defaultDates) =>
   `Hi ${sitterFirst}! I'm Erin, and I'm looking for ${careRequest[care]} for my dog Milo, ${datesInfo(dates).shortDates.replace(' – ', '–')}. He's a 7-year-old rescue beagle mix who can be anxious around new people, so I'd love to meet first and let him warm up slowly. He walks at 7am and 6pm and has dinner at 5:30pm. Looking forward to meeting you!`;
 
-export type ChatMessage = { id: string; from: 'me' | 'them'; text?: string; photo?: string; time: string };
+export type ChatMessage = {
+  id: string;
+  from: 'me' | 'them';
+  text?: string;
+  photo?: string;
+  time: string;
+  /** Small centered label above the message, e.g. "Later that evening". */
+  divider?: string;
+  /** Shows the sitter's suggested care change, with buttons to approve it. */
+  careChange?: boolean;
+};
 
 export const conversationSeed = (s: Sitter): ChatMessage[] => [
   { id: '1', from: 'me', text: defaultMeetMessage(s.firstName), time: 'Thu 7:12 pm' },

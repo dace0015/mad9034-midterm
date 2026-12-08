@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -6,6 +7,7 @@ import { AppText } from '@/components/AppText';
 import { Icon, IconName } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
+import { Toast } from '@/components/Toast';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { conversationSitters, hasUnread, messagesWith } from '@/data/conversation';
@@ -14,57 +16,62 @@ import { otherConversations } from '@/data/mock';
 export default function Messages() {
   const insets = useSafeAreaInsets();
   const { meet, booking, seenMessages } = useApp();
+  const [soonAt, setSoonAt] = useState<number | null>(null);
   const sitters = conversationSitters(meet, booking);
 
   return (
-    <ScrollView
-      style={{ backgroundColor: colors.ivory, marginTop: insets.top }}
-      contentContainerStyle={[styles.content, { paddingTop: space.md }]}>
-      <AppText variant="h1" accessibilityRole="header" style={{ marginBottom: space.md }}>
-        Messages
-      </AppText>
+    <View style={{ flex: 1 }}>
+      <ScrollView
+        style={{ backgroundColor: colors.ivory, marginTop: insets.top }}
+        contentContainerStyle={[styles.content, { paddingTop: space.md }]}>
+        <AppText variant="h1" accessibilityRole="header" style={{ marginBottom: space.md }}>
+          Messages
+        </AppText>
 
-      {sitters.map((sitter) => {
-        const msgs = messagesWith(sitter, meet, booking);
-        const last = msgs[msgs.length - 1];
-        if (!last) return null;
-        return (
+        {sitters.map((sitter) => {
+          const msgs = messagesWith(sitter, meet, booking);
+          const last = msgs[msgs.length - 1];
+          if (!last) return null;
+          return (
+            <Row
+              key={sitter.id}
+              onPress={() => router.push({ pathname: '/chat/[id]', params: { id: sitter.id } })}
+              avatar={<Photo uri={sitter.photo} style={styles.avatar} />}
+              name={sitter.name}
+              preview={last.photo ? 'Sent a photo' : last.careChange ? "Suggested a change to Milo's dinner" : (last.from === 'me' ? 'You: ' : '') + last.text}
+              previewIcon={last.photo ? 'camera-outline' : undefined}
+              time={last.time.split(' ')[0]}
+              unread={hasUnread(sitter, meet, booking, seenMessages)}
+            />
+          );
+        })}
+
+        {otherConversations.map((c) => (
           <Row
-            key={sitter.id}
-            onPress={() => router.push({ pathname: '/chat/[id]', params: { id: sitter.id } })}
-            avatar={<Photo uri={sitter.photo} style={styles.avatar} />}
-            name={sitter.name}
-            preview={last.photo ? 'Sent a photo' : (last.from === 'me' ? 'You: ' : '') + last.text}
-            previewIcon={last.photo ? 'camera-outline' : undefined}
-            time={last.time.split(' ')[0]}
-            unread={hasUnread(sitter, meet, booking, seenMessages)}
+            key={c.id}
+            onPress={() => setSoonAt(Date.now())}
+            avatar={
+              <View style={[styles.avatar, styles.logoAvatar]}>
+                <Logo variant="compact" size={30} />
+              </View>
+            }
+            name={c.name}
+            preview={c.preview}
+            time={c.time}
           />
-        );
-      })}
+        ))}
 
-      {otherConversations.map((c) => (
-        <Row
-          key={c.id}
-          avatar={
-            <View style={[styles.avatar, styles.logoAvatar]}>
-              <Logo variant="compact" size={30} />
-            </View>
-          }
-          name={c.name}
-          preview={c.preview}
-          time={c.time}
-        />
-      ))}
-
-      {sitters.length === 0 && (
-        <View style={styles.hint}>
-          <Icon name="chatbubbles-outline" size={20} color={colors.textSecondary} />
-          <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
-            Conversations with sitters appear here once you request a meet-and-greet.
-          </AppText>
-        </View>
-      )}
-    </ScrollView>
+        {sitters.length === 0 && (
+          <View style={styles.hint}>
+            <Icon name="chatbubbles-outline" size={20} color={colors.textSecondary} />
+            <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
+              Conversations with sitters appear here once you request a meet-and-greet.
+            </AppText>
+          </View>
+        )}
+      </ScrollView>
+      {soonAt && <Toast id={soonAt} icon="time-outline" message="Coming soon. This part isn't in the prototype yet." onHide={() => setSoonAt(null)} />}
+    </View>
   );
 }
 

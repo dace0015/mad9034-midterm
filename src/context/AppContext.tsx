@@ -1,6 +1,8 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 
-import { CareTypeId, defaultNeeds, defaultPetCare, meetSlots, needsFromPet, PetCare } from '@/data/mock';
+import { messagesWith, sitterMessageCount } from '@/data/conversation';
+import { CareTypeId, defaultMeetMessage, defaultNeeds, defaultPetCare, getSitter, meetSlots, needsFromPet, PetCare } from '@/data/mock';
+import { acceptCareChange, declineCareChange, newStay, replyTo, sendToSitter, settleStay, Stay } from '@/data/stay';
 import { AreaId, Dates, defaultDates, homeArea } from '@/data/trip';
 
 export type MeetStatus = 'none' | 'requested' | 'confirmed' | 'completed';
@@ -17,7 +19,7 @@ export type MeetGreet = {
   feeling: MeetFeeling | null;
 };
 
-type Booking = { sitterId: string; reference: string; careType: CareTypeId; dates: Dates; areaId: AreaId; /** True if Erin booked without a meet-and-greet. */ skippedMeet: boolean };
+type Booking = { sitterId: string; reference: string; careType: CareTypeId; dates: Dates; areaId: AreaId; /** True if Erin booked without a meet-and-greet. */ skippedMeet: boolean; /** Set while the stay is happening (Scenario 3). */ stay?: Stay };
 
 type AppState = {
   careType: CareTypeId;
@@ -53,7 +55,15 @@ type AppState = {
   markChatRead: (sitterId: string, count: number) => void;
   booking: Booking | null;
   confirmBooking: (sitterId: string, skippedMeet: boolean) => void;
-  resetDemo: () => void;
+  /** Scenario 3: send a message during the stay. The sitter answers a moment later. */
+  sendStayMessage: (text: string) => void;
+  answerCareChange: (approve: boolean) => void;
+  /** Erin opened Stay updates, so nothing there is new. */
+  markStaySeen: () => void;
+  /** Goes up with each test start, so tab screens reset their scroll position. */
+  testRun: number;
+  /** Test setup: puts the app at the start of Scenario 1 (nothing booked) or 3 (Milo is with Sarah). */
+  startScenario: (n: 1 | 3) => void;
 };
 
 const AppContext = createContext<AppState | null>(null);
@@ -68,6 +78,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [meet, setMeet] = useState<MeetGreet | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [meetUpdate, setMeetUpdate] = useState(false);
+  const [testRun, setTestRun] = useState(0);
   const [seenMessages, setSeenMessages] = useState<Record<string, number>>({});
 
   // Simulate the sitter replying a few seconds after Erin sends a request,
@@ -80,6 +91,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }, 4000);
     return () => clearTimeout(t);
   }, [meet?.status]);
+
+  // Scenario 3: the sitter answers a moment after Erin's last message.
+  const stay = booking?.stay;
+  const updateStay = (fn: (s: Stay) => Stay) => setBooking((b) => (b?.stay ? { ...b, stay: fn(b.stay) } : b));
+  useEffect(() => {
+    if (!stay?.waiting) return;
+    const t = setTimeout(() => updateStay(replyTo), 2200);
+    return () => clearTimeout(t);
+  }, [stay?.waiting]);
+
+  // Once the care change is answered and the chat is quiet, skip ahead to bedtime.
+  const readyToSettle = stay?.phase === 'evening' && !stay.waiting && (stay.careChange === 'approved' || stay.careChange === 'declined');
+  useEffect(() => {
+    if (!readyToSettle) return;
+    const t = setTimeout(() => updateStay(settleStay), 9000);
+    return () => clearTimeout(t);
+  }, [readyToSettle]);
 
   const value = useMemo<AppState>(
     () => ({
@@ -117,20 +145,42 @@ export function AppProvider({ children }: { children: ReactNode }) {
       markChatRead: (sitterId, count) => setSeenMessages((prev) => (prev[sitterId] === count ? prev : { ...prev, [sitterId]: count })),
       booking,
       confirmBooking: (sitterId, skippedMeet) => setBooking({ sitterId, reference: 'PC-48213', careType, dates, areaId, skippedMeet }),
-      resetDemo: () => {
+      sendStayMessage: (text) => updateStay((s) => sendToSitter(s, text)),
+      answerCareChange: (approve) => updateStay(approve ? acceptCareChange : declineCareChange),
+      markStaySeen: () => updateStay((s) => (s.seen ? s : { ...s, seen: true })),
+      testRun,
+      startScenario: (n) => {
         setCareTypeState('hosts');
         setDatesState(defaultDates);
         setDatesChosen(false);
         setAreaId(homeArea);
         setPetCare(defaultPetCare);
         setNeeds(defaultNeeds);
-        setMeet(null);
-        setBooking(null);
         setMeetUpdate(false);
-        setSeenMessages({});
+        setTestRun((r) => r + 1);
+        if (n === 1) {
+          setMeet(null);
+          setBooking(null);
+          setSeenMessages({});
+          return;
+        }
+        // Scenario 3 always starts with Sarah booked, so every tester sees the same story.
+        const sitter = getSitter('sarah');
+        const started = {
+          sitterId: sitter.id,
+          reference: 'PC-48213',
+          careType: 'hosts' as const,
+          dates: defaultDates,
+          areaId: homeArea,
+          skippedMeet: false,
+          stay: newStay(),
+        };
+        setMeet({ sitterId: sitter.id, slotId: 'a', message: defaultMeetMessage(sitter.firstName), status: 'completed', feeling: 'goodFit' });
+        setBooking(started);
+        setSeenMessages({ [sitter.id]: sitterMessageCount(messagesWith(sitter, null, started)) });
       },
     }),
-    [careType, dates, datesChosen, areaId, petCare, needs, meet, booking, meetUpdate, seenMessages]
+    [careType, dates, datesChosen, areaId, petCare, needs, meet, booking, meetUpdate, seenMessages, testRun]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

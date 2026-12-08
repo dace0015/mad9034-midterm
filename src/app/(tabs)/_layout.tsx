@@ -18,6 +18,8 @@ const icon = (outline: IconName, filled: IconName) => {
 
 export default function TabLayout() {
   const { meetUpdate, meet, booking, seenMessages } = useApp();
+  // A sitter's reply to a meet-and-greet, or a stay update Erin hasn't opened.
+  const bookingNews = meetUpdate || (!!booking?.stay && !booking.stay.seen);
   const unread = unreadCount(meet, booking, seenMessages);
   const badgeStyle = { backgroundColor: colors.primary, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 11 };
   return (
@@ -37,9 +39,9 @@ export default function TabLayout() {
           title: 'Bookings',
           tabBarIcon: icon('calendar-outline', 'calendar'),
           // Badge appears when the sitter has replied and Erin hasn't looked yet.
-          tabBarBadge: meetUpdate ? 1 : undefined,
+          tabBarBadge: bookingNews ? 1 : undefined,
           tabBarBadgeStyle: badgeStyle,
-          tabBarAccessibilityLabel: meetUpdate ? 'Bookings, 1 new update' : 'Bookings',
+          tabBarAccessibilityLabel: bookingNews ? 'Bookings, 1 new update' : 'Bookings',
         }}
       />
       <Tabs.Screen

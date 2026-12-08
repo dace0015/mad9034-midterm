@@ -12,15 +12,19 @@ import { Section } from '@/components/Section';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet, priceFor, stayFor } from '@/data/mock';
+import { latestUpdate } from '@/data/stay';
 import { datesInfo } from '@/data/trip';
 
 export default function Bookings() {
   const insets = useSafeAreaInsets();
-  const { booking, meet, meetUpdate, clearMeetUpdate } = useApp();
+  const { booking, meet, meetUpdate, clearMeetUpdate, testRun } = useApp();
+  const live = booking?.stay;
+  const newUpdate = live && !live.seen;
   const empty = !booking && !meet;
 
   return (
     <ScrollView
+      key={testRun}
       style={{ backgroundColor: colors.ivory, marginTop: insets.top }}
       contentContainerStyle={[styles.content, { paddingTop: space.md }]}>
       <AppText variant="h1" accessibilityRole="header">
@@ -43,7 +47,7 @@ export default function Bookings() {
       )}
 
       {booking && (
-        <Section title="Upcoming">
+        <Section title={live ? 'Happening now' : 'Upcoming'}>
           {(() => {
             const s = getSitter(booking.sitterId);
             const stay = stayFor(booking.careType, s, booking.dates, booking.areaId);
@@ -51,7 +55,11 @@ export default function Bookings() {
               <Card padded={false} accessibilityLabel={`${stay.title} with ${s.name}`}>
                 <Photo uri={s.homePhoto} style={styles.cover} />
                 <View style={styles.body}>
-                  <Badge label="Confirmed" tone="success" icon="checkmark-circle-outline" />
+                  {live ? (
+                    <Badge label="Day 2 of 3" tone="success" icon="paw-outline" />
+                  ) : (
+                    <Badge label="Confirmed" tone="success" icon="checkmark-circle-outline" />
+                  )}
                   <AppText variant="h4">
                     {stay.title} with {s.firstName}
                   </AppText>
@@ -83,17 +91,18 @@ export default function Bookings() {
                 <Pressable
                   onPress={() => router.push('/stay')}
                   accessibilityRole="button"
-                  accessibilityLabel={`Stay updates. ${s.firstName} posts after every walk, meal and bedtime`}
-                  style={({ pressed }) => [styles.updates, pressed && { backgroundColor: colors.ivory }]}>
+                  accessibilityLabel={`Stay updates. ${newUpdate ? 'New. ' : ''}${s.firstName} posts after every walk, meal and bedtime`}
+                  style={({ pressed }) => [styles.updates, newUpdate && { backgroundColor: colors.coralTint }, pressed && { backgroundColor: colors.ivory }]}>
                   <View style={styles.updatesIcon}>
                     <Icon name="camera-outline" size={20} color={colors.sage} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <AppText variant="label">Stay updates</AppText>
                     <AppText variant="caption" color="textSecondary">
-                      {s.firstName} posts after every walk, meal and bedtime
+                      {live ? `${newUpdate ? 'New' : 'Last'} update · ${latestUpdate(live).time}` : `${s.firstName} posts after every walk, meal and bedtime`}
                     </AppText>
                   </View>
+                  {newUpdate && <View style={styles.newDot} />}
                   <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
                 </Pressable>
               </Card>

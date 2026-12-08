@@ -147,6 +147,10 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
   - Results let Erin pick 2–3 sitters to **Compare** side by side: total, fit, rating, distance, experience, other pets, home and replies.
   - "Not a fit" suggests the next best match and moves that sitter to the end of Results.
   - Bookings links to a **Stay updates** preview: a day-by-day timeline of walks, meals, bedtime and photos that follows Milo's routine.
+- **Scenario 3 added (Dec 8, for Assignment 7 usability testing):** "Checking on Milo while away". Scenario 1 stays unchanged in the same build.
+  - Profile → **Test setup** starts Scenario 1 or 3 in a known state (replaces "Restart demo"). Scenario 3 always starts with Sarah booked, on Saturday evening, day 2 of 3.
+  - Story: Milo ate half his dinner → Erin asks → Sarah suggests a change in the chat → Erin approves → settled for the night. Data and replies are in `src/data/stay.ts`.
+  - Ready-made chat questions stay neutral, so they don't give the problem away to testers. Unbuilt rows say "Coming soon".
 - Later pass (not yet): the meet-and-greet prep checklist should be defined by the user, not fixed.
 
 Must-haves if time runs short: 1–10. Keep 11–14 simple but present.

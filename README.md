@@ -1,10 +1,10 @@
-# PawConnect — Mid-term prototype
+# PawConnect prototype
 
 **MAD9034 – UX Design · Major project · Mid-term: Prototype**
 
 PawConnect is a pet-care marketplace that connects pet owners with trusted local sitters — either the sitter hosts the pet, or the sitter comes to the owner's home. Based on interview research, it puts **care and safety before price**: verified sitters, a free meet-and-greet before every stay, and clear total prices up front.
 
-This repository is a clickable, high-fidelity prototype built in React Native (Expo). It follows **Scenario 1** with the primary persona, **Erin Parker**. Building one scenario in depth as a coded prototype was approved by the professor (the secondary persona, Liam Carter, appears as one of the sitters).
+This repository is a clickable, high-fidelity prototype built in React Native (Expo). It follows **Scenario 1** and **Scenario 3** with the primary persona, **Erin Parker**. Scenario 1 was the mid-term; Scenario 3 was added for usability testing (Assignment 7). Building one scenario in depth as a coded prototype for the mid-term was approved by the professor (the secondary persona, Liam Carter, appears as one of the sitters).
 
 ---
 
@@ -27,11 +27,31 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 **Resolution:** after a positive meet-and-greet, Erin books Sarah Mitchell, who knows Milo's routine. Before she leaves, she sees the care plan and the total cost ($65 × 2 nights + $12 service fee = **$142**). The booking then appears in the Bookings tab, and Sarah's chat in Messages.
 
-**Scope:** this prototype covers Scenario 1 in depth with the primary persona, as approved by the professor. The secondary persona, Liam Carter, appears in the prototype as one of the sitters Erin compares.
+**Scenario 3: Checking on Milo while away.** It's Saturday evening and Milo is staying with Sarah. Erin checks her phone between activities. She wants to know he's safe and comfortable without calling all the time.
+
+| Task | Where it happens in the prototype |
+|---|---|
+| 1. Review Milo's active booking | Home ("Happening now" card) or Bookings |
+| 2. Check the sitter's update and photos | Stay updates, newest first |
+| 3. Confirm his routine is being followed | Stay updates → "Milo's routine today" |
+| 4. Ask about anything unclear | "Ask Sarah about this" on the dinner update, or any message in the chat. Sarah replies (simulated). |
+| 5. Clarify a change to his care | Sarah suggests a dinner change in the chat; Erin approves it and it shows in the care plan |
+
+**Resolution:** Milo finishes his dinner and is settled for the night. Stay updates says "You're all caught up. Enjoy your evening."
+
+**Scope:** this prototype covers Scenarios 1 and 3 with the primary persona. The secondary persona, Liam Carter, appears in the prototype as one of the sitters Erin compares.
 
 ---
 
-## Flow to test
+## Running a usability test
+
+In **Profile → Test setup**, tap **Start Scenario 1** or **Start Scenario 3** before handing over the phone. Each one clears the last session and opens Home in the same state every time. Scenario 3 always starts with Sarah booked, whatever happened in Scenario 1.
+
+**Scenario 3 flow:** Home → **Milo is with Sarah** → check the routine (dinner: "Ate about half") → **Ask Sarah about this** → send → **Approve**. About 9 seconds later the story skips to bedtime, with a photo. Testers can also type their own messages.
+
+Rows that aren't built (such as Notifications) say "Coming soon".
+
+## Flow to test (Scenario 1)
 
 1. Wait for the **splash** and **loading** screens.
 2. **Home:** under "What kind of care?", tap **Sitter hosts**.
@@ -44,7 +64,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 9. **Review and pay:** see "Meet-and-greet done", Milo's care plan (routine and needs), and the total ($142). Tap **Confirm booking**.
 10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
 11. **Bookings → Stay updates:** a preview of what Erin sees while she's away: a day-by-day timeline of walks, meals, bedtime and photo updates that follows Milo's routine.
-12. **Profile → Style guide** shows the full design system. **Profile → Restart demo** resets the flow.
+12. **Profile → Style guide** shows the full design system. **Profile → Test setup → Start Scenario 1** resets the flow.
 
 **Milo's profile:** tap Milo's card on Home (or **Profile → My pets**, or **Pet** in Care search). It shows his personality traits grouped by *Around people*, *Around other animals* and *At home*, plus his daily routine, how to help him settle, and health details. Tap **Edit** to change them: traits marked with an alert icon need extra care (like "Anxious around strangers"). After **Save changes**, those traits and his walk and dinner times become the needs pre-filled in Care search, his first extra-care trait becomes the badge on his cards, and the care plan in Review and pay follows. Try adding **Needs slow introductions**, then open Care search.
 
@@ -94,9 +114,9 @@ npx expo start
 
 Scan the QR code with your phone's camera (iPhone) or the Expo Go app (Android). Your phone and computer must be on the same Wi-Fi.
 
-**Can't run it?** The [Screenshots](#screenshots) section below walks through the whole Scenario 1 flow, screen by screen, in order.
+**Can't run it?** The [Screenshots](#screenshots) section below walks through both scenarios, screen by screen, in order.
 
-**Tip:** the prototype has no backend, so app state resets when the app restarts. To replay the flow, use **Profile → Restart demo**.
+**Tip:** the prototype has no backend, so app state resets when the app restarts. To replay the flow, use **Profile → Test setup**.
 
 ---
 
@@ -156,7 +176,7 @@ assets/
 
 ## Screenshots
 
-Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fresh start.
+Taken in the iOS Simulator (iPhone 17) following each scenario from a fresh start.
 
 ### Brand and home
 
@@ -208,6 +228,21 @@ Taken in the iOS Simulator (iPhone 17) following the Scenario 1 flow from a fres
   </tr>
 </table>
 
+### Scenario 3: checking on Milo while away
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/34-home-stay.png" width="220" alt="Home during the stay"><br><sub>Home during the stay</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/35-bookings-stay.png" width="220" alt="Booking happening now"><br><sub>Booking happening now</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/36-stay-live.png" width="220" alt="Live stay updates"><br><sub>Live stay updates</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/37-chat-care-change.png" width="220" alt="Sarah answers and suggests a change"><br><sub>Sarah answers and suggests a change</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/38-stay-settled.png" width="220" alt="Settled for the night"><br><sub>Settled for the night</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/39-test-setup.png" width="220" alt="Test setup in Profile"><br><sub>Test setup in Profile</sub></td>
+  </tr>
+</table>
+
 ### Tabs
 
 <table>
@@ -254,6 +289,8 @@ All photos are from [Unsplash](https://unsplash.com) under the Unsplash License.
 | Used for | Photographer |
 |---|---|
 | Milo (beagle) | [Дарья Шкаруба](https://unsplash.com/photos/a-beagle-dog-sits-looking-directly-at-the-camera-X-CdDuLR4u8) |
+| Milo resting (stay update) | [Max Bvp](https://unsplash.com/photos/beagle-dog-on-cream-blanket-DWoh3hwDGq8) |
+| Milo asleep (stay update) | [Oliver](https://unsplash.com/photos/brown-and-white-short-coated-dog-lying-on-white-textile-tUE5JCPg0Co) |
 | Sarah Mitchell | [Nicholas Brownlow](https://unsplash.com/photos/a-woman-kissing-her-dog-on-the-cheek-lx_KwA7hlLU) |
 | Liam Carter | [Jordan Heinz](https://unsplash.com/photos/happy-man-embracing-his-small-dog-on-lush-green-grass-5H_OvTW8Hio) |
 | Priya Nair | [Phước Sang](https://unsplash.com/photos/a-young-woman-smiling-while-sitting-indoors-near-a-window--fQ1hCVLCak) |

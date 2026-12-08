@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
 import { Icon, IconName } from '@/components/Icon';
+import { CareChangeCard } from '@/components/LiveStay';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Toast } from '@/components/Toast';
@@ -21,7 +22,7 @@ import { PetCare, pet, petHeadline, petRoutine, traitGroups } from '@/data/mock'
  * sitters see it, and the traits that need extra care pre-fill his needs in Care search.
  */
 export default function PetProfile() {
-  const { petCare, savePetCare } = useApp();
+  const { petCare, savePetCare, booking } = useApp();
   const [editing, setEditing] = useState(false);
   // Edits go into a draft so "Cancel" can throw them away.
   const [draft, setDraft] = useState<PetCare>(petCare);
@@ -62,6 +63,8 @@ export default function PetProfile() {
               </View>
             )}
           </View>
+
+          {!editing && booking?.stay?.careChange === 'approved' && <CareChangeCard />}
 
           <Card padded={false}>
             <Fact label="Sex" value={pet.sex} />

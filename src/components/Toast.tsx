@@ -3,14 +3,14 @@ import { AccessibilityInfo, Animated, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
-import { Icon } from '@/components/Icon';
+import { Icon, IconName } from '@/components/Icon';
 import { colors, radius, screenPadding, shadowStrong, space } from '@/constants/theme';
 
 /**
  * Short confirmation that slides up from the bottom, then fades away on its own.
  * Change `id` (e.g. a timestamp) to show it again with the same message.
  */
-export function Toast({ message, id, onHide }: { message: string; id: number; onHide: () => void }) {
+export function Toast({ message, id, onHide, icon = 'checkmark-circle' }: { message: string; id: number; onHide: () => void; icon?: IconName }) {
   const insets = useSafeAreaInsets();
   const [anim] = useState(() => new Animated.Value(0));
 
@@ -39,7 +39,7 @@ export function Toast({ message, id, onHide }: { message: string; id: number; on
           transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }],
         },
       ]}>
-      <Icon name="checkmark-circle" size={20} color={colors.successTint} />
+      <Icon name={icon} size={20} color={colors.successTint} />
       <AppText variant="label" color="surface" style={{ flex: 1 }}>
         {message}
       </AppText>

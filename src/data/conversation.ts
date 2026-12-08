@@ -30,12 +30,14 @@ const bookedWithoutMeet = (s: Sitter): ChatMessage[] => [
   },
 ];
 
-type Booking = { sitterId: string; skippedMeet: boolean } | null;
+type Booking = { sitterId: string; skippedMeet: boolean; stay?: { messages: ChatMessage[] } } | null;
 
 /** The messages Erin should see with one sitter, given where she is in the flow. */
 export function messagesWith(s: Sitter, meet: MeetGreet | null, booking: Booking): ChatMessage[] {
   const booked = booking?.sitterId === s.id;
   if (booked && booking.skippedMeet) return bookedWithoutMeet(s);
+  // While the stay is happening (Scenario 3), new messages follow the earlier conversation.
+  if (booked && booking.stay) return [...visibleMessages(s, 'completed', true), ...booking.stay.messages];
   if (meet?.sitterId === s.id) return visibleMessages(s, meet.status, booked, meet.message);
   // Opened outside the flow (e.g. from a demo link): show the full story.
   return conversationSeed(s);

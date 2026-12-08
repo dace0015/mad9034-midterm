@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
 import { Icon, IconName } from '@/components/Icon';
+import { LiveStayCard } from '@/components/LiveStay';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
@@ -39,31 +40,36 @@ const openSitter = (id: string) => router.push({ pathname: '/sitter/[id]', param
 
 export default function Home() {
   const insets = useSafeAreaInsets();
-  const { booking, setCareType, petCare } = useApp();
+  const { booking, setCareType, petCare, testRun } = useApp();
+  const stay = booking?.stay;
   const headline = petHeadline(petCare);
   const trip = useTrip();
   const nearby = [...sitters].sort((a, b) => trip.distance(a) - trip.distance(b));
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.coralTint }}>
-      <ScrollView style={{ marginTop: insets.top, backgroundColor: colors.ivory }} contentContainerStyle={{ paddingBottom: space.xxxl }}>
+      <ScrollView key={testRun} style={{ marginTop: insets.top, backgroundColor: colors.ivory }} contentContainerStyle={{ paddingBottom: space.xxxl }}>
         {/* Coral-tint header: greeting, search and Milo */}
         <View style={styles.header}>
           {/* Extends the tint upward so pulling down never shows ivory above the header */}
           <View style={styles.headerBleed} />
           <View style={styles.topRow}>
             <Logo variant="compact" size={36} />
-            <Photo uri={user.photo} style={styles.avatar} label="Your profile photo" />
+            <Pressable onPress={() => router.navigate('/profile')} accessibilityRole="button" accessibilityLabel="Your profile" hitSlop={4}>
+              <Photo uri={user.photo} style={styles.avatar} />
+            </Pressable>
           </View>
 
           <View style={{ gap: space.xxs }}>
             <AppText variant="h1" accessibilityRole="header">
-              {greeting()}, {user.firstName}
+              {stay ? 'Good evening' : greeting()}, {user.firstName}
             </AppText>
             <AppText variant="body" color="textSecondary">
-              Find calm, trusted care for {pet.name}.
+              {stay ? `Here's how ${pet.name} is doing.` : `Find calm, trusted care for ${pet.name}.`}
             </AppText>
           </View>
+
+          {booking && stay && <LiveStayCard sitterId={booking.sitterId} stay={stay} />}
 
           <Pressable
             onPress={() => router.push({ pathname: '/find-sitter', params: { focus: '1' } })}
@@ -92,7 +98,7 @@ export default function Home() {
         </View>
 
         <View style={styles.content}>
-          {booking && (
+          {booking && !stay && (
             <Card onPress={() => router.push('/(tabs)/bookings')} accessibilityLabel="Upcoming stay, view booking">
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
                 <Icon name="checkmark-circle" size={28} color={colors.success} />
