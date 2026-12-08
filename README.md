@@ -169,6 +169,7 @@ src/
   constants/theme.ts  Design tokens
   context/          App state (dates, area, Milo's profile and needs, meet-and-greet and booking status)
   data/             Mock data (no backend)
+  hooks/, utils/    Small shared helpers
 assets/
   screenshots/      README screenshots
 ```
@@ -249,7 +250,7 @@ Taken in the iOS Simulator (iPhone 17) following each scenario from a fresh star
 <table>
   <tr>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/16-bookings.png" width="220" alt="Bookings"><br><sub>Bookings</sub></td>
-    <td align="center" valign="top" width="33%"><img src="assets/screenshots/33-stay-updates.png" width="220" alt="Stay updates"><br><sub>Stay updates (preview)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/33-stay-updates.png" width="220" alt="Stay updates before the stay"><br><sub>Stay updates, before the stay</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/17-messages.png" width="220" alt="Messages"><br><sub>Messages</sub></td>
   </tr>
   <tr>
@@ -278,6 +279,7 @@ Taken in the iOS Simulator (iPhone 17) following each scenario from a fresh star
   </tr>
   <tr>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/26-style-guide-icons.png" width="220" alt="Navigation and SF Symbols icons"><br><sub>Navigation and icons (SF Symbols)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/40-style-guide-color-meaning.png" width="220" alt="What the colors mean"><br><sub>What the colors mean</sub></td>
   </tr>
 </table>
 
