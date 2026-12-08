@@ -45,7 +45,7 @@ export default function SitterProfile() {
           <View style={{ gap: space.xs }}>
             <View style={styles.badges}>
               <Badge label="Verified" icon="shield-checkmark-outline" />
-              {s.anxiousDogExperience && <Badge label={s.experienceBadge} tone="coral" />}
+              {s.anxiousDogExperience && <Badge label={s.experienceBadge} />}
             </View>
             <AppText variant="h2" accessibilityRole="header">
               {s.name}
@@ -189,7 +189,7 @@ export default function SitterProfile() {
               {/* Booking straight away is allowed, but the meet-and-greet stays the recommended path. */}
               <Button
                 label="Book now"
-                variant="outline"
+                variant="secondary"
                 onPress={() => router.push({ pathname: '/review', params: { id: s.id } })}
                 style={{ flex: 1, paddingHorizontal: space.sm }}
               />

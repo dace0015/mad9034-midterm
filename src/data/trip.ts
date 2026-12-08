@@ -1,25 +1,59 @@
 /**
  * Trip dates and search area.
- * The prototype only books December 2026, so a date is just the day of the month.
+ * Dates follow the real calendar, so the prototype never shows a trip in the past.
+ *
+ * A date is a day number counted from the 1st of the current month. It can run past the
+ * month's end: in December, 32 means January 1. `toDate` turns it back into a real date.
+ * "Today" is read when the app loads.
  */
 
 export type Dates = { start: number; end: number };
 
-/** Erin's weekend trip (Scenario 1). */
-// Fri Dec 11 – Sun Dec 13, 2026 (the brief said "Fri Dec 12", but Dec 12, 2026 is a Saturday).
-export const defaultDates: Dates = { start: 11, end: 13 };
+const now = new Date();
+export const today = now.getDate();
+const toDate = (day: number) => new Date(now.getFullYear(), now.getMonth(), day);
 
-/** Meet-and-greet slots run Dec 5–9, so stays can start from Dec 10. */
-export const firstBookableDay = 10;
-export const daysInMonth = 31;
-export const monthLabel = 'December 2026';
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-export const weekdayOf = (day: number) => weekdays[new Date(2026, 11, day).getDay()];
-/** 0 = Sunday. Used to offset the first row of the calendar grid. */
-export const firstWeekday = new Date(2026, 11, 1).getDay();
+export const weekdayOf = (day: number) => weekdays[toDate(day).getDay()].slice(0, 3);
+/** "Dec 11" */
+export const monthDay = (day: number) => `${months[toDate(day).getMonth()].slice(0, 3)} ${toDate(day).getDate()}`;
+/** "Fri, Dec 11" */
+export const dayLabel = (day: number) => `${weekdayOf(day)}, ${monthDay(day)}`;
+/** "Friday, December 11" */
+export const longDayLabel = (day: number) => `${weekdays[toDate(day).getDay()]}, ${months[toDate(day).getMonth()]} ${toDate(day).getDate()}`;
 
-export const dayLabel = (day: number) => `${weekdayOf(day)}, Dec ${day}`;
+/** Meet-and-greets happen tomorrow or the day after, so stays can start the day after that. */
+export const firstBookableDay = today + 3;
+
+/** Erin's weekend trip (Scenario 1): the first Friday to Sunday that leaves time for a meet-and-greet. */
+const friday = firstBookableDay + ((5 - toDate(firstBookableDay).getDay() + 7) % 7);
+export const defaultDates: Dates = { start: friday, end: friday + 2 };
+
+/** One calendar page. 0 = the current month, 1 = next month. */
+export function calendarMonth(offset: number) {
+  const first = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const length = new Date(now.getFullYear(), now.getMonth() + offset + 1, 0).getDate();
+  let before = 0; // days in the months between the current one and this page
+  for (let m = 0; m < offset; m++) before += new Date(now.getFullYear(), now.getMonth() + m + 1, 0).getDate();
+  return {
+    label: `${months[first.getMonth()]} ${first.getFullYear()}`,
+    /** Empty cells before the 1st (the grid starts on Sunday). */
+    blanks: first.getDay(),
+    days: Array.from({ length }, (_, i) => before + i + 1),
+  };
+}
+
+/** Which calendar page a day is on. */
+export const monthOffset = (day: number) => {
+  const d = toDate(day);
+  return (d.getFullYear() - now.getFullYear()) * 12 + d.getMonth() - now.getMonth();
+};
+
+/** The number shown in the calendar, e.g. 32 in December shows as 1. */
+export const dayOfMonth = (day: number) => toDate(day).getDate();
+
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Every label the screens need for a date range. */
@@ -27,18 +61,20 @@ export function datesInfo(d: Dates) {
   const nights = d.end - d.start;
   const days = d.end - d.start + 1;
   const single = d.start === d.end;
+  const sameMonth = monthOffset(d.start) === monthOffset(d.end);
+  const shortLabel = single ? dayLabel(d.start) : `${dayLabel(d.start)} – ${dayLabel(d.end)}`;
   return {
     nights,
     days,
     nightsLabel: plural(nights, 'night'),
     daysLabel: plural(days, 'day'),
-    datesLabel: single ? `${dayLabel(d.start)}, 2026` : `${dayLabel(d.start)} – ${dayLabel(d.end)}, 2026`,
-    shortLabel: single ? dayLabel(d.start) : `${dayLabel(d.start)} – ${dayLabel(d.end)}`,
-    shortDates: single ? `Dec ${d.start}` : `Dec ${d.start} – ${d.end}`,
+    datesLabel: `${shortLabel}, ${toDate(d.end).getFullYear()}`,
+    shortLabel,
+    shortDates: single ? monthDay(d.start) : `${monthDay(d.start)} – ${sameMonth ? dayOfMonth(d.end) : monthDay(d.end)}`,
     startDay: weekdayOf(d.start),
     endDay: weekdayOf(d.end),
-    /** Free cancellation until 3 days before the stay starts. */
-    cancelBy: dayLabel(Math.max(d.start - 3, 1)),
+    /** Free cancellation until the day before the stay, so it's still open after the meet-and-greet. */
+    cancelBy: dayLabel(d.start - 1),
   };
 }
 

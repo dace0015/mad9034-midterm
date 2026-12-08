@@ -65,8 +65,8 @@ If `create-expo-app` refuses to run because this folder isn't empty (it contains
 | `brandCoral` | `#E8604C` | Logo, splash background, illustrations, large headings, icons. **Not** for small text or white-text buttons (3.38:1 on white). |
 | `primary` (button coral) | `#C94A3A` | Primary buttons with white text (4.64:1), active tab, links on white. |
 | `primaryPressed` | `#B8432F` | Pressed state; links/coral text on ivory (5.07:1). |
-| `coralTint` | `#FCE9E4` | Selected chips, badges. Text on it: `#9E3A2A` (5.79:1). |
-| `sage` (secondary) | `#4A6B5D` | Secondary buttons, trust/safety badges (e.g. "Verified"), accents. White text 5.9:1. |
+| `coralTint` | `#FCE9E4` | Selected chips, new items. Text on it: `#9E3A2A` (5.79:1). |
+| `sage` (secondary) | `#4A6B5D` | Trust/safety badges (e.g. "Verified"), good news, accents. **Never a button.** 5.9:1 on white. |
 | `sageTint` | `#E7EFEA` | Sage badge backgrounds (text in `sage`). |
 | `ivory` | `#FBF7F2` | App background. |
 | `surface` | `#FFFFFF` | Cards, sheets, inputs. |
@@ -75,7 +75,8 @@ If `create-expo-app` refuses to run because this folder isn't empty (it contains
 | `textTertiary` | `#8A837B` | Placeholders, disabled text and icons only (not body text). |
 | `border` | `#E8E1D9` | Hairlines, card borders, dividers. |
 | `success` | `#1A7F45` | Confirmed states (5.0:1 on white). |
-| `warning` | `#B25E00` | Warnings (4.7:1 on white). |
+| `warning` | `#A65700` | Good to know, e.g. traits that need extra care (4.6:1 on `warningTint` `#FBEEDD`). Darkened slightly Dec 8 from `#B25E00` to pass AA on its tint. |
+| `attention` | `#855600` | On `attentionTint` `#FFECB3` (5.4:1). **Stay updates only:** something was different today. |
 | `error` | `#D92D20` | Errors (4.8:1 on white). |
 | `disabledBg` | `#EDE7E0` | Disabled button background (text `textTertiary`). |
 
@@ -146,11 +147,13 @@ Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; 
   - Each sitter is checked against Milo's extra-care traits. Cards show "Fits all N of Milo's needs" or "Fits X of N · reason", profiles get a "How {sitter} fits Milo" section, and Results sort best match first.
   - Results let Erin pick 2–3 sitters to **Compare** side by side: total, fit, rating, distance, experience, other pets, home and replies.
   - "Not a fit" suggests the next best match and moves that sitter to the end of Results.
-  - Bookings links to a **Stay updates** preview: a day-by-day timeline of walks, meals, bedtime and photos that follows Milo's routine.
+  - Bookings links to **Stay updates**. Before the stay it only says when updates start, with no sample posts (Dec 8). During the stay (Scenario 3) it shows a strip of days with today selected, and that day's posts.
 - **Scenario 3 added (Dec 8, for Assignment 7 usability testing):** "Checking on Milo while away". Scenario 1 stays unchanged in the same build.
   - Profile → **Test setup** starts Scenario 1 or 3 in a known state (replaces "Restart demo"). Scenario 3 always starts with Sarah booked, on Saturday evening, day 2 of 3.
   - Story: Milo ate half his dinner → Erin asks → Sarah suggests a change in the chat → Erin approves → settled for the night. Data and replies are in `src/data/stay.ts`.
-  - Ready-made chat questions stay neutral, so they don't give the problem away to testers. Unbuilt rows say "Coming soon".
+  - No ready-made questions or pre-written messages in Scenario 3: testers must notice the dinner update and write to Sarah in their own words (student decision, Dec 8). Unbuilt rows say "Coming soon".
+- **Color meaning (Dec 8):** coral = you can tap it (solid = main action, outlined = another option); green (sage/success) = good news, never a button; amber = good to know (extra-care traits); yellow = something was different today, only in Stay updates, always with an icon or words. Tags that can't be tapped are never coral.
+- **Dates follow today (Dec 8):** the trip is the first Fri–Sun at least 3 days away, meet-and-greet slots are tomorrow and the day after, and chat dates match (`src/data/trip.ts`). This replaces the fixed Dec 11–13 dates. Free cancellation runs until the day before the stay.
 - Later pass (not yet): the meet-and-greet prep checklist should be defined by the user, not fixed.
 
 Must-haves if time runs short: 1–10. Keep 11–14 simple but present.

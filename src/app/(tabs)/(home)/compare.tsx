@@ -164,7 +164,7 @@ export default function Compare() {
                 <Button
                   label={`View ${s.firstName}`}
                   size="small"
-                  variant="outline"
+                  variant="secondary"
                   onPress={() => router.push({ pathname: '/sitter/[id]', params: { id: s.id } })}
                   style={{ alignSelf: 'stretch' }}
                 />

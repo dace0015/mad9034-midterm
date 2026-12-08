@@ -6,15 +6,14 @@ import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
 import { Icon, IconName } from '@/components/Icon';
-import { LiveStayCard } from '@/components/LiveStay';
+import { LiveStayCard, UpcomingStayCard } from '@/components/LiveStay';
 import { Logo } from '@/components/Logo';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
 import { SitterMiniCard } from '@/components/SitterMiniCard';
 import { colors, pressedScale, radius, screenPadding, shadow, space, touchTarget } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { CareTypeId, getSitter, pet, petHeadline, photos, sitters, user } from '@/data/mock';
-import { datesInfo } from '@/data/trip';
+import { CareTypeId, pet, petHeadline, photos, sitters, user } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 
 const greeting = () => {
@@ -69,10 +68,15 @@ export default function Home() {
             </AppText>
           </View>
 
-          {booking && stay && <LiveStayCard sitterId={booking.sitterId} stay={stay} />}
+          {booking &&
+            (stay ? (
+              <LiveStayCard sitterId={booking.sitterId} stay={stay} />
+            ) : (
+              <UpcomingStayCard sitterId={booking.sitterId} careType={booking.careType} dates={booking.dates} />
+            ))}
 
           <Pressable
-            onPress={() => router.push({ pathname: '/find-sitter', params: { focus: '1' } })}
+            onPress={() => router.push({ pathname: '/find-sitter', params: { from: 'search' } })}
             accessibilityRole="search"
             accessibilityLabel="Search sitters or neighbourhoods"
             style={({ pressed }) => [styles.search, pressed && { transform: [{ scale: pressedScale }] }]}>
@@ -98,21 +102,6 @@ export default function Home() {
         </View>
 
         <View style={styles.content}>
-          {booking && !stay && (
-            <Card onPress={() => router.push('/(tabs)/bookings')} accessibilityLabel="Upcoming stay, view booking">
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                <Icon name="checkmark-circle" size={28} color={colors.success} />
-                <View style={{ flex: 1 }}>
-                  <AppText variant="h6">Upcoming booking with {getSitter(booking.sitterId).firstName}</AppText>
-                  <AppText variant="bodySmall" color="textSecondary">
-                    {datesInfo(booking.dates).shortLabel}
-                  </AppText>
-                </View>
-                <Icon name="chevron-forward" size={20} color={colors.textSecondary} />
-              </View>
-            </Card>
-          )}
-
           <Section title="What kind of care?">
             <View style={styles.tiles}>
               {careOptions.map((c) => (

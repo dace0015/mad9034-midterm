@@ -13,7 +13,7 @@ import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet, priceFor, stayFor } from '@/data/mock';
 import { latestUpdate } from '@/data/stay';
-import { datesInfo } from '@/data/trip';
+import { datesInfo, dayLabel } from '@/data/trip';
 
 export default function Bookings() {
   const insets = useSafeAreaInsets();
@@ -73,7 +73,7 @@ export default function Bookings() {
                     <Button
                       label="Message"
                       size="small"
-                      variant="outline"
+                      variant="secondary"
                       icon="chatbubble-ellipses-outline"
                       onPress={() => router.push({ pathname: '/chat/[id]', params: { id: s.id } })}
                       style={{ flex: 1 }}
@@ -91,7 +91,7 @@ export default function Bookings() {
                 <Pressable
                   onPress={() => router.push('/stay')}
                   accessibilityRole="button"
-                  accessibilityLabel={`Stay updates. ${newUpdate ? 'New. ' : ''}${s.firstName} posts after every walk, meal and bedtime`}
+                  accessibilityLabel={`Stay updates. ${live ? (newUpdate ? 'New update' : 'Last update') : `Starting ${dayLabel(booking.dates.start)}`}`}
                   style={({ pressed }) => [styles.updates, newUpdate && { backgroundColor: colors.coralTint }, pressed && { backgroundColor: colors.ivory }]}>
                   <View style={styles.updatesIcon}>
                     <Icon name="camera-outline" size={20} color={colors.sage} />
@@ -99,7 +99,7 @@ export default function Bookings() {
                   <View style={{ flex: 1 }}>
                     <AppText variant="label">Stay updates</AppText>
                     <AppText variant="caption" color="textSecondary">
-                      {live ? `${newUpdate ? 'New' : 'Last'} update · ${latestUpdate(live).time}` : `${s.firstName} posts after every walk, meal and bedtime`}
+                      {live ? `${newUpdate ? 'New' : 'Last'} update · ${latestUpdate(live).time}` : `Starting ${dayLabel(booking.dates.start)}`}
                     </AppText>
                   </View>
                   {newUpdate && <View style={styles.newDot} />}
@@ -127,7 +127,7 @@ export default function Bookings() {
             const isNew = meetUpdate && meet.status === 'confirmed';
             const hint =
               meet.status === 'requested'
-                ? `Request sent · ${s.firstName} usually replies within an hour`
+                ? `Request sent · ${s.firstName} ${s.responseTime.replace('Usually', 'usually')}`
                 : meet.status === 'confirmed'
                   ? 'Tap to get ready, then tell us how it went'
                   : null;

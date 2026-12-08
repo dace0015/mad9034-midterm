@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { Chip } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -15,18 +14,17 @@ import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { messagesWith, sitterMessageCount } from '@/data/conversation';
 import { ChatMessage, getSitter } from '@/data/mock';
-import { CareChange, careChangeItems, quickQuestions } from '@/data/stay';
+import { CareChange, careChangeItems } from '@/data/stay';
 
 export default function Chat() {
-  // `draft` starts the message, e.g. from "Ask Sarah about this" in Stay updates.
-  const { id, draft: startText } = useLocalSearchParams<{ id: string; draft?: string }>();
+  const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
   const { meet, booking, markChatRead, sendStayMessage, answerCareChange } = useApp();
   // During a stay (Scenario 3) messages are kept and the sitter answers.
   const stay = booking?.sitterId === s.id ? booking.stay : undefined;
   const insets = useSafeAreaInsets();
   const [extra, setExtra] = useState<ChatMessage[]>([]);
-  const [draft, setDraft] = useState(startText ?? '');
+  const [draft, setDraft] = useState('');
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const thread = messagesWith(s, meet, booking);
   const msgs = [...thread, ...extra];
@@ -102,19 +100,6 @@ export default function Chat() {
           </AppText>
         )}
       </ScrollView>
-      {/* Ready-made questions, for when Erin only has a moment. */}
-      {stay?.phase === 'evening' && stay.careChange === 'none' && !stay.waiting && !draft && (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          style={styles.quick}
-          contentContainerStyle={styles.quickContent}>
-          {quickQuestions.map((q) => (
-            <Chip key={q} label={q} onPress={() => sendStayMessage(q)} />
-          ))}
-        </ScrollView>
-      )}
       <View style={[styles.composer, { paddingBottom: Math.max(insets.bottom, space.sm) }]}>
         <TextInput
           value={draft}
@@ -158,7 +143,7 @@ function CareOffer({ status, onAnswer }: { status: CareChange; onAnswer: (approv
       ))}
       {status === 'offered' ? (
         <View style={styles.offerButtons}>
-          <Button label="No, thanks" size="small" variant="outline" onPress={() => onAnswer(false)} style={{ flex: 1 }} />
+          <Button label="No, thanks" size="small" variant="secondary" onPress={() => onAnswer(false)} style={{ flex: 1 }} />
           <Button label="Approve" size="small" onPress={() => onAnswer(true)} style={{ flex: 1 }} />
         </View>
       ) : (
@@ -182,8 +167,6 @@ const styles = StyleSheet.create({
   offer: { gap: space.sm, alignSelf: 'stretch' },
   offerButtons: { flexDirection: 'row', gap: space.xs },
   offerResult: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  quick: { flexGrow: 0, flexShrink: 0 },
-  quickContent: { gap: space.xs, paddingHorizontal: screenPadding, paddingVertical: space.xs },
   headerAvatar: { width: 36, height: 36, borderRadius: 18, marginRight: 4 },
   content: { padding: screenPadding, gap: space.sm },
   bubbleWrap: { maxWidth: '80%' },

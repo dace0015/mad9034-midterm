@@ -67,7 +67,7 @@ export function SitterCard({ sitter, onPress, compare, note }: Props) {
         </AppText>
         <View style={styles.badges}>
           <Badge label="Verified" icon="shield-checkmark-outline" />
-          <Badge label={sitter.experienceBadge} tone={sitter.anxiousDogExperience ? 'coral' : 'neutral'} />
+          <Badge label={sitter.experienceBadge} tone={sitter.anxiousDogExperience ? 'sage' : 'neutral'} />
         </View>
         <View style={{ marginTop: space.xxs }}>
           {note ? (

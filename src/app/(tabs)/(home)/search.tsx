@@ -89,7 +89,7 @@ export default function CareSearch() {
               returnKeyType="done"
               accessibilityLabel="Add another need"
             />
-            <Button label="Add" size="small" variant="outline" onPress={() => addNeed(newNeed)} disabled={!newNeed.trim()} />
+            <Button label="Add" size="small" variant="secondary" onPress={() => addNeed(newNeed)} disabled={!newNeed.trim()} />
           </View>
           <View style={styles.wrap}>
             {suggestedNeeds

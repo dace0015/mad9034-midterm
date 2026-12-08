@@ -66,7 +66,7 @@ export default function BookingConfirmed() {
         <Button label="View booking" onPress={() => router.replace('/(tabs)/bookings')} />
         <Button
           label={`Message ${s.firstName}`}
-          variant="outline"
+          variant="secondary"
           icon="chatbubble-ellipses-outline"
           onPress={() => {
             router.replace('/(tabs)/messages');

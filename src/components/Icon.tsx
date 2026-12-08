@@ -13,6 +13,7 @@ import { Platform, StyleProp, ViewStyle } from 'react-native';
 const sfSymbols = {
   add: 'plus',
   'albums-outline': 'photo.on.rectangle',
+  'alert-circle': 'exclamationmark.circle.fill',
   'alert-circle-outline': 'exclamationmark.circle',
   'arrow-forward': 'arrow.right',
   'bandage-outline': 'bandage',

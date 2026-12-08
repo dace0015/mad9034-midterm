@@ -1,10 +1,11 @@
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { colors, pressedScale, radius, space, touchTarget } from '@/constants/theme';
+import { ColorName, colors, pressedScale, radius, space, touchTarget } from '@/constants/theme';
 import { AppText } from './AppText';
 import { Icon, IconName } from '@/components/Icon';
 
-type Variant = 'primary' | 'secondary' | 'outline' | 'ghost';
+/** Coral always means "you can tap this": solid = the main action, outlined = another option. Green is never a button. */
+type Variant = 'primary' | 'secondary' | 'ghost';
 
 type Props = {
   label: string;
@@ -19,11 +20,10 @@ type Props = {
   accessibilityHint?: string;
 };
 
-const palette: Record<Variant, { bg: string; bgPressed: string; text: 'white' | 'text' | 'primary' | 'sage'; border?: string }> = {
-  primary: { bg: colors.primary, bgPressed: colors.primaryPressed, text: 'white' },
-  secondary: { bg: colors.sage, bgPressed: colors.sagePressed, text: 'white' },
-  outline: { bg: colors.surface, bgPressed: colors.ivory, text: 'text', border: colors.border },
-  ghost: { bg: 'transparent', bgPressed: colors.coralTint, text: 'primary' },
+const palette: Record<Variant, { bg: string; bgPressed: string; text: ColorName; textPressed: ColorName; border?: string }> = {
+  primary: { bg: colors.primary, bgPressed: colors.primaryPressed, text: 'white', textPressed: 'white' },
+  secondary: { bg: colors.surface, bgPressed: colors.coralTint, text: 'primary', textPressed: 'coralTintText', border: colors.primary },
+  ghost: { bg: 'transparent', bgPressed: colors.coralTint, text: 'primary', textPressed: 'coralTintText' },
 };
 
 export function Button({
@@ -57,19 +57,22 @@ export function Button({
           style,
         ];
       }}>
-      <View style={styles.row}>
-        {icon && (
-          <Icon name={icon} size={18} color={disabled ? colors.textTertiary : colors[p.text]} />
-        )}
-        <AppText
-          variant={size === 'small' ? 'label' : 'button'}
-          color={disabled ? 'textTertiary' : p.text}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.85}>
-          {label}
-        </AppText>
-      </View>
+      {({ pressed }) => {
+        const fg: ColorName = disabled ? 'textTertiary' : pressed || forcePressed ? p.textPressed : p.text;
+        return (
+          <View style={styles.row}>
+            {icon && <Icon name={icon} size={18} color={colors[fg]} />}
+            <AppText
+              variant={size === 'small' ? 'label' : 'button'}
+              color={fg}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.85}>
+              {label}
+            </AppText>
+          </View>
+        );
+      }}
     </Pressable>
   );
 }

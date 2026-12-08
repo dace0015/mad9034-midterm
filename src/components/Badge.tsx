@@ -4,13 +4,13 @@ import { colors, radius } from '@/constants/theme';
 import { AppText } from './AppText';
 import { Icon, IconName } from '@/components/Icon';
 
-type Tone = 'sage' | 'coral' | 'success' | 'warning' | 'neutral';
+type Tone = 'sage' | 'success' | 'warning' | 'attention' | 'neutral';
 
 const tones: Record<Tone, { bg: string; fg: string }> = {
   sage: { bg: colors.sageTint, fg: colors.sage },
-  coral: { bg: colors.coralTint, fg: colors.coralTintText },
   success: { bg: colors.successTint, fg: colors.success },
   warning: { bg: colors.warningTint, fg: colors.warning },
+  attention: { bg: colors.attentionTint, fg: colors.attention },
   neutral: { bg: colors.disabledBg, fg: colors.textSecondary },
 };
 

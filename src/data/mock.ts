@@ -1,6 +1,6 @@
 import type { IconName } from '@/components/Icon';
 
-import { AreaId, Dates, datesInfo, defaultDates, getArea, homeArea } from './trip';
+import { AreaId, Dates, dayLabel, datesInfo, defaultDates, getArea, homeArea, monthDay, today, weekdayOf } from './trip';
 // All prototype data lives here. No backend.
 
 const unsplash = (id: string, w = 900) =>
@@ -495,9 +495,9 @@ export const priceFor = (s: Sitter, care: CareTypeId = 'hosts', dates: Dates = d
 };
 
 export const meetSlots = [
-  { id: 'c', day: 'Sat, Dec 5', time: '11:00 am' },
-  { id: 'a', day: 'Tue, Dec 8', time: '6:00 pm' },
-  { id: 'b', day: 'Wed, Dec 9', time: '5:30 pm' },
+  { id: 'a', date: today + 1, day: dayLabel(today + 1), time: '5:30 pm' },
+  { id: 'b', date: today + 1, day: dayLabel(today + 1), time: '7:00 pm' },
+  { id: 'c', date: today + 2, day: dayLabel(today + 2), time: '6:00 pm' },
 ];
 
 const careRequest: Record<CareTypeId, string> = {
@@ -521,20 +521,21 @@ export type ChatMessage = {
   careChange?: boolean;
 };
 
-export const conversationSeed = (s: Sitter): ChatMessage[] => [
-  { id: '1', from: 'me', text: defaultMeetMessage(s.firstName), time: 'Thu 7:12 pm' },
+/** Erin writes today; the sitter's next message comes the evening of the meet-and-greet. */
+export const conversationSeed = (s: Sitter, meetDay = meetSlots[0].date): ChatMessage[] => [
+  { id: '1', from: 'me', text: defaultMeetMessage(s.firstName), time: `${weekdayOf(today)} 8:12 am` },
   {
     id: '2',
     from: 'them',
     text: `Hi Erin! Milo sounds lovely. I've had lots of shy rescues — we'll go at his pace. See you at the meet-and-greet!`,
-    time: 'Thu 7:40 pm',
+    time: `${weekdayOf(today)} 8:40 am`,
   },
-  { id: '3', from: 'them', text: 'It was so nice meeting Milo today. He warmed up quickly once the treats came out 🐾', time: 'Tue 7:05 pm' },
-  { id: '4', from: 'me', text: "Thank you! He seemed really relaxed with you. I've just booked the stay.", time: 'Tue 8:15 pm' },
-  { id: '5', from: 'them', text: "Wonderful! I'll send photo updates every morning and night. Here's his spot ready for the weekend:", time: 'Tue 8:20 pm' },
-  { id: '6', from: 'them', photo: photos.livingRoom, time: 'Tue 8:21 pm' },
+  { id: '3', from: 'them', text: 'It was so nice meeting Milo today. He warmed up quickly once the treats came out 🐾', time: `${weekdayOf(meetDay)} 8:05 pm` },
+  { id: '4', from: 'me', text: "Thank you! He seemed really relaxed with you. I've just booked the stay.", time: `${weekdayOf(meetDay)} 8:45 pm` },
+  { id: '5', from: 'them', text: "Wonderful! I'll send photo updates every morning and night. Here's his spot ready for the weekend:", time: `${weekdayOf(meetDay)} 8:50 pm` },
+  { id: '6', from: 'them', photo: photos.livingRoom, time: `${weekdayOf(meetDay)} 8:51 pm` },
 ];
 
 export const otherConversations = [
-  { id: 'support', name: 'PawConnect support', preview: 'Welcome to PawConnect, Erin! Here are a few tips…', time: 'Nov 28', unread: false },
+  { id: 'support', name: 'PawConnect support', preview: 'Welcome to PawConnect, Erin! Here are a few tips…', time: monthDay(today - 10), unread: false },
 ];

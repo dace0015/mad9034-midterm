@@ -3,19 +3,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, space } from '@/constants/theme';
 import { CareTypeId, careTypes } from '@/data/mock';
-import {
-  Dates,
-  dayLabel,
-  daysInMonth,
-  datesInfo,
-  firstBookableDay,
-  firstWeekday,
-  isValidRange,
-  monthLabel,
-} from '@/data/trip';
+import { calendarMonth, Dates, dayLabel, dayOfMonth, datesInfo, firstBookableDay, isValidRange, monthDay, monthOffset } from '@/data/trip';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { Chip } from './Chip';
+import { IconButton } from './ScreenHeader';
 import { Sheet } from './Sheet';
 
 type Props = {
@@ -33,12 +25,15 @@ type Props = {
   onDone: (d: Dates, care?: CareTypeId) => void;
 };
 
+const lastPage = 2;
 const weekHeader = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
-/** Calendar sheet for picking stay dates in December 2026. Tap a first day, then a last day. */
+/** Calendar sheet for picking stay dates, up to two months ahead. Tap a first day, then a last day. */
 export function DatePickerSheet({ visible, value, overnight: overnightProp, careType, onClose, onDone }: Props) {
   const [start, setStart] = useState<number | null>(value?.start ?? null);
   const [end, setEnd] = useState<number | null>(value?.end ?? null);
+  const openingMonth = monthOffset(value?.start ?? firstBookableDay);
+  const [page, setPage] = useState(openingMonth);
   const [care, setCare] = useState<CareTypeId | undefined>(careType);
   const overnight = care ? care !== 'day' : overnightProp;
 
@@ -72,7 +67,8 @@ export function DatePickerSheet({ visible, value, overnight: overnightProp, care
       : `${info!.shortLabel} · ${overnight ? info!.nightsLabel : info!.daysLabel}`;
 
   // Leading blanks so the 1st lands on the right weekday.
-  const cells: (number | null)[] = [...Array(firstWeekday).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
+  const month = calendarMonth(page);
+  const cells: (number | null)[] = [...Array(month.blanks).fill(null), ...month.days];
 
   return (
     <Sheet
@@ -82,6 +78,7 @@ export function DatePickerSheet({ visible, value, overnight: overnightProp, care
         setStart(value?.start ?? null);
         setEnd(value?.end ?? null);
         setCare(careType);
+        setPage(openingMonth);
       }}
       title={care ? 'Care and dates' : 'When do you need care?'}
       subtitle={overnight ? 'Tap the drop-off day, then the pick-up day.' : 'Tap the first day, then the last day.'}>
@@ -95,11 +92,17 @@ export function DatePickerSheet({ visible, value, overnight: overnightProp, care
           </View>
         </View>
       )}
-      <View style={styles.monthRow}>
-        <AppText variant="h5">{monthLabel}</AppText>
+      <View>
         <AppText variant="label" color="primary" accessibilityLiveRegion="polite">
           {summary}
         </AppText>
+        <View style={styles.monthRow}>
+          <AppText variant="h5" style={{ flex: 1 }}>
+            {month.label}
+          </AppText>
+          {page > monthOffset(firstBookableDay) && <IconButton icon="chevron-back" label="Previous month" onPress={() => setPage(page - 1)} />}
+          {page < lastPage && <IconButton icon="chevron-forward" label="Next month" onPress={() => setPage(page + 1)} />}
+        </View>
       </View>
 
       <View style={styles.grid}>
@@ -133,7 +136,7 @@ export function DatePickerSheet({ visible, value, overnight: overnightProp, care
                 accessibilityState={{ disabled, selected: isEdge || inRange }}
                 style={[styles.day, isEdge && styles.dayEdge]}>
                 <AppText variant="label" color={disabled ? 'textTertiary' : isEdge ? 'white' : 'text'}>
-                  {d}
+                  {dayOfMonth(d)}
                 </AppText>
               </Pressable>
             </View>
@@ -142,7 +145,7 @@ export function DatePickerSheet({ visible, value, overnight: overnightProp, care
       </View>
 
       <AppText variant="caption" color="textSecondary">
-        Stays can start from Dec {firstBookableDay}, after your meet-and-greet.
+        Stays can start from {monthDay(firstBookableDay)}, after your meet-and-greet.
       </AppText>
 
       <View style={styles.actions}>
@@ -162,7 +165,7 @@ export function DatePickerSheet({ visible, value, overnight: overnightProp, care
 }
 
 const styles = StyleSheet.create({
-  monthRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
+  monthRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   // 14.28% (not exactly 1/7) so rounding never pushes Saturday onto the next row.
   cell: { width: "14.28%", height: 44, alignItems: 'center', justifyContent: 'center' },

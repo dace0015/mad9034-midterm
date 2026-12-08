@@ -14,7 +14,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 > "I need to know that whoever looks after my dog understands his needs and will keep me updated while I'm away."
 
-**Scenario 1 — Finding overnight care.** Erin has a weekend trip (Fri Dec 11 – Sun Dec 13) and her usual relatives can't help. She needs an experienced overnight sitter who will follow Milo's routine.
+**Scenario 1 — Finding overnight care.** Erin has a weekend trip (the upcoming Friday to Sunday; dates follow today's date) and her usual relatives can't help. She needs an experienced overnight sitter who will follow Milo's routine.
 
 | Task | Where it happens in the prototype |
 |---|---|
@@ -34,7 +34,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 | 1. Review Milo's active booking | Home ("Happening now" card) or Bookings |
 | 2. Check the sitter's update and photos | Stay updates, newest first |
 | 3. Confirm his routine is being followed | Stay updates → "Milo's routine today" |
-| 4. Ask about anything unclear | "Ask Sarah about this" on the dinner update, or any message in the chat. Sarah replies (simulated). |
+| 4. Ask about anything unclear | Message Sarah, then type anything. Sarah replies (simulated). |
 | 5. Clarify a change to his care | Sarah suggests a dinner change in the chat; Erin approves it and it shows in the care plan |
 
 **Resolution:** Milo finishes his dinner and is settled for the night. Stay updates says "You're all caught up. Enjoy your evening."
@@ -47,7 +47,7 @@ This repository is a clickable, high-fidelity prototype built in React Native (E
 
 In **Profile → Test setup**, tap **Start Scenario 1** or **Start Scenario 3** before handing over the phone. Each one clears the last session and opens Home in the same state every time. Scenario 3 always starts with Sarah booked, whatever happened in Scenario 1.
 
-**Scenario 3 flow:** Home → **Milo is with Sarah** → check the routine (dinner: "Ate about half") → **Ask Sarah about this** → send → **Approve**. About 9 seconds later the story skips to bedtime, with a photo. Testers can also type their own messages.
+**Scenario 3 flow:** Home → **Milo is with Sarah** → check the routine (dinner: "Ate about half") → **Message Sarah** → type a question → **Approve**. About 9 seconds later the story skips to bedtime, with a photo.
 
 Rows that aren't built (such as Notifications) say "Coming soon".
 
@@ -63,7 +63,7 @@ Rows that aren't built (such as Notifications) say "Coming soon".
 8. **How did it go?:** choose **Good fit**, tap **Save**, then **Continue to booking**. (Choosing **Not a fit** instead suggests the next best match for Milo, Priya, and moves Sarah to the end of the results.)
 9. **Review and pay:** see "Meet-and-greet done", Milo's care plan (routine and needs), and the total ($142). Tap **Confirm booking**.
 10. **Booking confirmed:** tap **View booking** (Bookings tab) or **Message Sarah** (conversation with a photo update).
-11. **Bookings → Stay updates:** a preview of what Erin sees while she's away: a day-by-day timeline of walks, meals, bedtime and photo updates that follows Milo's routine.
+11. **Bookings → Stay updates:** tells Erin when Sarah's updates start. The updates themselves appear during the stay (Scenario 3).
 12. **Profile → Style guide** shows the full design system. **Profile → Test setup → Start Scenario 1** resets the flow.
 
 **Milo's profile:** tap Milo's card on Home (or **Profile → My pets**, or **Pet** in Care search). It shows his personality traits grouped by *Around people*, *Around other animals* and *At home*, plus his daily routine, how to help him settle, and health details. Tap **Edit** to change them: traits marked with an alert icon need extra care (like "Anxious around strangers"). After **Save changes**, those traits and his walk and dinner times become the needs pre-filled in Care search, his first extra-care trait becomes the badge on his cards, and the care plan in Review and pay follows. Try adding **Needs slow introductions**, then open Care search.
@@ -131,10 +131,10 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 | Token | Hex | Use |
 |---|---|---|
 | Brand coral | `#E8604C` | Logo, splash, icons, large headings |
-| Primary | `#C94A3A` | Primary buttons (white text 4.64:1), active tab, links |
+| Primary | `#C94A3A` | Buttons (white text 4.64:1), active tab, links: anything you tap |
 | Primary pressed | `#B8432F` | Pressed state |
-| Coral tint | `#FCE9E4` | Selected chips, badges (text `#9E3A2A`, 5.79:1) |
-| Sage (secondary) | `#4A6B5D` | Secondary buttons, trust badges (white text 5.9:1) |
+| Coral tint | `#FCE9E4` | Selected chips, new items (text `#9E3A2A`, 5.79:1) |
+| Sage (secondary) | `#4A6B5D` | Trust and good news, never a button (5.9:1 on white) |
 | Sage tint | `#E7EFEA` | Sage badge backgrounds |
 | Ivory | `#FBF7F2` | App background |
 | Surface | `#FFFFFF` | Cards, sheets, inputs |
@@ -142,13 +142,14 @@ The full, live style guide is inside the app: **Profile → Style guide**. Token
 | Text secondary | `#6B635B` | Secondary text (5.5:1 on ivory) |
 | Text tertiary | `#8A837B` | Placeholders, disabled only |
 | Border | `#E8E1D9` | Hairlines, card borders |
-| Success / Warning / Error | `#1A7F45` / `#B25E00` / `#D92D20` | Status (all ≥ 4.5:1 on white) |
+| Success / Warning / Error | `#1A7F45` / `#A65700` / `#D92D20` | Status (all ≥ 4.5:1 on white) |
+| Attention | `#855600` on `#FFECB3` | Stay updates only: something was different today (5.4:1) |
 
 **Typography:** Plus Jakarta Sans (headings) + Inter (body/UI). H1 32/38 Bold · H2 26/32 Bold · H3 22/28 SemiBold · H4 18/24 · H5 16/22 · H6 14/20 · Body 16/24 · Body small 14/20 · Label 14/20 Medium · Caption 12/16 · Button 16 SemiBold.
 
 **Layout and grid:** mobile-first single column on a 4-pt spacing scale (4–40). 20 px screen padding; 2 or 3 equal columns with a 12 px gap for tiles and button pairs; 24–32 px between sections; 16 px padding inside cards; sticky bottom action bar above the safe area; 44×44 minimum touch targets. Radii: buttons 14, cards 16, inputs 12, chips pill, sheets 24.
 
-**Components:** buttons (primary/secondary/outline/text; default, pressed, disabled — hover isn't used on touch screens, and on web it would use the pressed shade without the scale), inputs (default, focus, error), dropdown (closed, open, selected option), chips, badges, cards, bottom sheet, toast (confirmation after saving), nav bar, tab bar. Icons: Apple's SF Symbols from the Human Interface Guidelines (via `expo-symbols`), outline style with the filled variant only for the active tab. PawConnect is designed iPhone-first; on Android the same icons fall back to matching Ionicons, because SF Symbols are licensed for Apple platforms only.
+**Components:** buttons (primary = solid coral, secondary = coral outline, text; default, pressed, disabled — hover isn't used on touch screens, and on web it would use the pressed shade without the scale), inputs (default, focus, error), dropdown (closed, open, selected option), chips, badges, cards, bottom sheet, toast (confirmation after saving), nav bar, tab bar. Icons: Apple's SF Symbols from the Human Interface Guidelines (via `expo-symbols`), outline style with the filled variant only for the active tab. PawConnect is designed iPhone-first; on Android the same icons fall back to matching Ionicons, because SF Symbols are licensed for Apple platforms only.
 
 **Voice:** warm, calm, reassuring, plain. Sentence case.
 

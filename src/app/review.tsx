@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Badge } from '@/components/Badge';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -89,11 +90,7 @@ export default function ReviewAndPay() {
             ))}
             <View style={styles.needs}>
               {needs.map((n) => (
-                <View key={n} style={styles.need}>
-                  <AppText variant="caption" color="coralTintText">
-                    {n}
-                  </AppText>
-                </View>
+                <Badge key={n} label={n} tone="neutral" />
               ))}
             </View>
             <IconRow icon="camera-outline" label="Updates" value="Photo updates every morning and evening" />
@@ -143,7 +140,6 @@ const styles = StyleSheet.create({
   sitterRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   avatar: { width: 56, height: 56, borderRadius: radius.input },
   needs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space.xxs },
-  need: { backgroundColor: colors.coralTint, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
   payRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   cardIcon: {
     width: 40,

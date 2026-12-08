@@ -10,6 +10,7 @@ import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Section } from '@/components/Section';
 import { SitterCard } from '@/components/SitterCard';
+import { closeFlowTo } from '@/utils/navigation';
 import { colors, radius, screenPadding, space } from '@/constants/theme';
 import { MeetFeeling, slotFor, useApp } from '@/context/AppContext';
 import { byMatch, getSitter, pet, sitters } from '@/data/mock';
@@ -150,10 +151,10 @@ export default function MeetFeedback() {
                 onPress={() => router.push({ pathname: '/sitter/[id]', params: { id: next.id } })}
               />
             )}
-            <Button label="See all sitters" variant="outline" onPress={() => router.navigate('/results')} />
+            <Button label="See all sitters" variant="secondary" onPress={() => closeFlowTo('/results')} />
           </View>
         ) : booking ? (
-          <Button label="View booking" variant="secondary" onPress={() => router.navigate('/(tabs)/bookings')} />
+          <Button label="View booking" onPress={() => closeFlowTo('/(tabs)/bookings')} />
         ) : (
           <Button label="Continue to booking" icon="arrow-forward" onPress={() => router.push('/review')} />
         )}

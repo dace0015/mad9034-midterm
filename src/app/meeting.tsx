@@ -11,6 +11,7 @@ import { Icon, IconName } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
+import { closeFlowTo } from '@/utils/navigation';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { MeetFeeling, MeetStatus, slotFor, useApp } from '@/context/AppContext';
 import { getSitter, pet } from '@/data/mock';
@@ -64,7 +65,7 @@ export default function MeetingDetails() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
-      <ScreenHeader title="Meet-and-greet" onBack={() => router.navigate('/(tabs)/bookings')} />
+      <ScreenHeader title="Meet-and-greet" />
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={{ gap: space.md }}>
           <View style={styles.sitterRow}>
@@ -96,7 +97,7 @@ export default function MeetingDetails() {
           {meet.status === 'requested' && (
             <View style={{ gap: space.xs }}>
               <AppText variant="bodySmall" color="textSecondary">
-                Request sent. {s.firstName} usually replies within an hour.
+                Request sent. {s.firstName} {s.responseTime.replace('Usually', 'usually')}.
               </AppText>
               <Button label={`Simulate ${s.firstName} confirming`} variant="ghost" size="small" onPress={confirmMeet} />
             </View>
@@ -130,7 +131,7 @@ export default function MeetingDetails() {
           </Section>
         )}
 
-        {meet.status === 'completed' && meet.feeling && <VisitResult feeling={meet.feeling} sitterFirst={s.firstName} />}
+        {meet.status === 'completed' && meet.feeling && <VisitResult feeling={meet.feeling} sitterFirst={s.firstName} booked={booking?.sitterId === s.id} />}
       </ScrollView>
 
       {meet.status === 'confirmed' && (
@@ -145,7 +146,7 @@ export default function MeetingDetails() {
       {meet.status === 'completed' && !booking && meet.feeling && (
         <BottomBar>
           {meet.feeling === 'notFit' ? (
-            <Button label="Meet another sitter" variant="secondary" onPress={() => router.navigate('/results')} />
+            <Button label="Meet another sitter" onPress={() => closeFlowTo('/results')} />
           ) : (
             <Button label="Continue to booking" onPress={() => router.push('/review')} />
           )}
@@ -155,12 +156,12 @@ export default function MeetingDetails() {
   );
 }
 
-const results: Record<MeetFeeling, { icon: IconName; color: string; title: string; text: (first: string) => string }> = {
+const results: Record<MeetFeeling, { icon: IconName; color: string; title: string; text: (first: string, booked: boolean) => string }> = {
   goodFit: {
     icon: 'heart-circle',
     color: colors.success,
     title: 'Care fit agreed',
-    text: (first) => `You agreed ${first} is a good fit for ${pet.name}. You're ready to book.`,
+    text: (first, booked) => `You agreed ${first} is a good fit for ${pet.name}. ${booked ? 'His stay is booked.' : "You're ready to book."}`,
   },
   notFit: {
     icon: 'close-circle',
@@ -170,7 +171,7 @@ const results: Record<MeetFeeling, { icon: IconName; color: string; title: strin
   },
 };
 
-function VisitResult({ feeling, sitterFirst }: { feeling: MeetFeeling; sitterFirst: string }) {
+function VisitResult({ feeling, sitterFirst, booked }: { feeling: MeetFeeling; sitterFirst: string; booked: boolean }) {
   const r = results[feeling];
   return (
     <Card style={[styles.fit, { borderColor: r.color }]}>
@@ -178,7 +179,7 @@ function VisitResult({ feeling, sitterFirst }: { feeling: MeetFeeling; sitterFir
       <View style={{ flex: 1, gap: space.xxs }}>
         <AppText variant="h5">{r.title}</AppText>
         <AppText variant="bodySmall" color="textSecondary">
-          {r.text(sitterFirst)}
+          {r.text(sitterFirst, booked)}
         </AppText>
       </View>
     </Card>

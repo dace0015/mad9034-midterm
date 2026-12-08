@@ -80,7 +80,7 @@ export default function Results() {
           <View style={styles.empty}>
             <Icon name="search-outline" size={32} color={colors.textTertiary} />
             <AppText variant="h5">No sitters match all filters</AppText>
-            <Button label="Clear filters" variant="outline" size="small" onPress={() => setFilters({ available: true, near: false, anxious: false })} />
+            <Button label="Clear filters" variant="secondary" size="small" onPress={() => setFilters({ available: true, near: false, anxious: false })} />
           </View>
         )}
       </ScrollView>

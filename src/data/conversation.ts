@@ -1,12 +1,12 @@
 import type { MeetGreet, MeetStatus } from '@/context/AppContext';
-import { ChatMessage, conversationSeed, getSitter, Sitter } from './mock';
+import { ChatMessage, conversationSeed, getSitter, meetSlots, Sitter } from './mock';
 
 /**
  * Shows only the messages that have "happened" so far in the flow.
  * `sentText` replaces the first message with what Erin actually sent.
  */
-export function visibleMessages(s: Sitter, status: MeetStatus | undefined, booked: boolean, sentText?: string): ChatMessage[] {
-  const all = conversationSeed(s).map((m, i) => (i === 0 && sentText ? { ...m, text: sentText } : m));
+export function visibleMessages(s: Sitter, status: MeetStatus | undefined, booked: boolean, sentText?: string, slotId?: string): ChatMessage[] {
+  const all = conversationSeed(s, meetSlots.find((m) => m.id === slotId)?.date).map((m, i) => (i === 0 && sentText ? { ...m, text: sentText } : m));
   if (booked) return all;
   if (status === 'completed') return all.slice(0, 3);
   if (status === 'confirmed') return all.slice(0, 2);
@@ -38,7 +38,7 @@ export function messagesWith(s: Sitter, meet: MeetGreet | null, booking: Booking
   if (booked && booking.skippedMeet) return bookedWithoutMeet(s);
   // While the stay is happening (Scenario 3), new messages follow the earlier conversation.
   if (booked && booking.stay) return [...visibleMessages(s, 'completed', true), ...booking.stay.messages];
-  if (meet?.sitterId === s.id) return visibleMessages(s, meet.status, booked, meet.message);
+  if (meet?.sitterId === s.id) return visibleMessages(s, meet.status, booked, meet.message, meet.slotId);
   // Opened outside the flow (e.g. from a demo link): show the full story.
   return conversationSeed(s);
 }

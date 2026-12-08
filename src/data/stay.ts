@@ -1,5 +1,6 @@
 import type { IconName } from '@/components/Icon';
 import { ChatMessage, photos } from './mock';
+import { defaultDates, longDayLabel } from './trip';
 
 /**
  * Scenario 3: Erin checks on Milo while she's away.
@@ -23,11 +24,6 @@ export type Stay = {
 /** The small change Sarah suggests. No broth: Milo is allergic to chicken. */
 export const careChangeItems = ['A splash of warm water on his food', 'A few of his own treats on top', 'Quiet company while he eats'];
 
-// Neutral on purpose: in a usability test, they shouldn't give away that dinner is the concern.
-export const quickQuestions = ['How is he doing?', 'How did dinner go?', 'How were his walks?'];
-
-export const dinnerQuestion = 'I saw Milo left half his dinner. Is he feeling okay?';
-
 const clock = (s: Stay) => (s.phase === 'evening' ? 'Sat 6:52 pm' : 'Sat 9:36 pm');
 
 const add = (s: Stay, ...msgs: Omit<ChatMessage, 'id' | 'time'>[]): Stay => ({
@@ -44,7 +40,7 @@ export const newStay = (): Stay => ({
     {
       id: 'stay0',
       from: 'them',
-      divider: 'Friday, December 11',
+      divider: longDayLabel(defaultDates.start),
       text: "Milo's here and already sniffing around. I'll post his walks, meals and bedtime in Stay updates, so you can enjoy your trip. Message me any time.",
       time: 'Fri 5:15 pm',
     },
@@ -97,16 +93,16 @@ export function replyTo(s: Stay): Stay {
 
   const isQuestion = t.includes('?');
   if (next.careChange === 'offered' && !isQuestion) {
-    if (has(t, /^(yes|yeah|yep|yup|sure|ok|okay|please|sounds|go ahead|perfect|great|good|approved?|love|do it|let's|that (works|sounds))\b/) || has(t, /\b(good idea|great idea|that's (fine|good|great|perfect)|works for me|happy with that|go for it)\b/))
+    if (has(t, /^(yes|yeah|yep|yup|sure|ok|okay|please|sounds|go ahead|perfect|great|good|approved?|love|do it|let's|that (works|sounds|would be (great|good|nice|perfect|lovely)))\b/) || has(t, /\b(good idea|great idea|that's (fine|good|great|perfect)|works for me|happy with that|go for it)\b/))
       return acceptCareChange(next);
-    if (has(t, /^(no|nope|nah|don't|not now)\b(?! (worries|problem))/)) return declineCareChange(next);
+    if (has(t, /^(no|nope|nah|don't|not now)\b(?! (worries|problem))/) || has(t, /\b(rather not|rather you didn't|prefer not)\b/)) return declineCareChange(next);
   }
 
   const sick = has(t, /\b(sick|ill|vet|vomit\w*|threw up|throw\w*|diarrh\w*|poop\w*|pee\w*|pain|hurt|fever|emergency|drinking)\b/);
   const photo = has(t, /\b(photos?|pics?|pictures?|videos?|selfie|see him)\b/);
   const call = has(t, /\b(call|phone|facetime|ring)\b/);
   const idea = has(t, /\b(try|add|give|mix|water|treats?|hand.?feed|sit|warm|change|suggest\w*|help him)\b/);
-  const food = has(t, /\b(eat\w*|ate|food|dinner|meals?|hungry|appetite|bowl|half|breakfast|kibble)\b/);
+  const food = has(t, /\b(eat\w*|ate|food|feed\w*|fed|finish\w*|supper|chicken|dinner|meals?|hungry|appetite|bowl|half|breakfast|kibble)\b/);
   const walk = has(t, /\b(walk\w*|outside|leash|park)\b/);
   const sleep = has(t, /\b(sle\w+|bed\w*|crate|blanket|night)\b/);
   const mood = has(t, /\b(how is|how's|hows|how are|doing|feeling|okay|ok|alright|anxious|nervous|stressed|scared|calm|settl\w*|comfortable|happy|miss\w*|worried)\b/);
@@ -128,15 +124,16 @@ export function replyTo(s: Stay): Stay {
       : shown;
   }
   if (call) return say("I have my hands full with Milo right now, so messages are quickest. He's safe and calm. What would you like to know?");
-  if (next.careChange === 'offered' && (idea || food)) return say("He's relaxed, so I think he was just distracted. If you're happy with the change above, tap Approve and I'll start now.");
+  if (next.careChange === 'offered' && (idea || food)) return say("He's relaxed, so I think he was just distracted. Are you happy for me to try the change above?");
   if (decided && (idea || food)) return say("He's sniffing at his bowl now. I'll let you know how he does, and I'll keep an eye on breakfast too.");
   if (idea) return offer('Happy to. He does like a little encouragement. I’d skip broth since he’s allergic to chicken, but how about this?');
   if (food) return offer("He's okay! A delivery came during dinner and the doorbell distracted him, so he left about half. He was relaxed again on his walk. Could I try this?");
+  if (has(t, /\b(pick.?up|pick(ing)? him up|late|tomorrow)\b/)) return say("Pick-up is tomorrow at 4 pm. If you're running late, just message me. Milo can stay a little longer.");
   if (walk) return say('His walks were right on time, 7 am and 6 pm. We stuck to quiet streets and he sniffed every tree.');
   if (sleep) return say("He slept through last night in his crate with his blanket. Same plan tonight, around 9:30.");
   if (mood) return offer(`He's calm and resting beside me.${open ? ' The only thing that was different today was dinner: the doorbell distracted him and he left about half. Could I try this?' : ''}`);
   if (thanks) return say("Anytime! I'll post again at bedtime.");
-  if (next.careChange === 'offered') return say('Got it. If you’re happy with the dinner change above, tap Approve and I’ll start now.');
+  if (next.careChange === 'offered') return say('Got it. Are you happy for me to try the dinner change above?');
   return offer(`Thanks for checking in! Milo's calm and resting beside me.${open ? ' The one thing I noticed is that he left half his dinner. Could I try this?' : " I'll keep you posted here."}`);
 }
 

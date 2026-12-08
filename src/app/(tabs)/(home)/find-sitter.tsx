@@ -16,15 +16,14 @@ const neighbourhoods = Array.from(new Set(sitters.map((s) => s.neighbourhood)));
 
 /**
  * Search sitters by name or neighbourhood, then open a profile.
- * Opened from Home's search bar (focus=1) the keyboard comes up ready to type;
- * from "See all" Erin is browsing, so the list shows without the keyboard.
+ * The keyboard only opens when Erin taps the field, so she sees the sitters first.
+ * Opened from Home's search bar (from=search) or "See all"; only the title differs.
  */
 export default function FindSitter() {
   const { careType } = useApp();
   const care = getCareType(careType);
   const trip = useTrip();
-  const { focus } = useLocalSearchParams<{ focus?: string }>();
-  const typing = focus === '1';
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const [query, setQuery] = useState('');
 
   const q = query.trim().toLowerCase();
@@ -34,7 +33,7 @@ export default function FindSitter() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ivory }}>
-      <ScreenHeader title={typing ? 'Search sitters' : `Sitters near ${trip.area.name}`} />
+      <ScreenHeader title={from === 'search' ? 'Search sitters' : `Sitters near ${trip.area.name}`} />
       <View style={styles.searchWrap}>
         <View style={styles.search}>
           <Icon name="search-outline" size={20} color={colors.textSecondary} />
@@ -43,7 +42,6 @@ export default function FindSitter() {
             onChangeText={setQuery}
             placeholder="Name or neighbourhood"
             placeholderTextColor={colors.textTertiary}
-            autoFocus={typing}
             autoCorrect={false}
             returnKeyType="search"
             style={styles.input}

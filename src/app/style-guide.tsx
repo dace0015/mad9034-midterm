@@ -10,7 +10,7 @@ import { Icon, IconName } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Section } from '@/components/Section';
-import { colorDocs, colors, radius, screenPadding, space, type, typeDocs } from '@/constants/theme';
+import { ColorName, colorDocs, colors, radius, screenPadding, space, type, typeDocs } from '@/constants/theme';
 
 const icons: IconName[] = [
   'search-outline',
@@ -101,6 +101,17 @@ export default function StyleGuide() {
               </View>
             ))}
           </View>
+          <Card style={{ gap: space.sm }}>
+            <AppText variant="h6">What the colors mean</AppText>
+            {colorMeanings.map((m) => (
+              <View key={m.color} style={styles.note}>
+                <View style={[styles.meaningDot, { backgroundColor: colors[m.color] }]} />
+                <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
+                  {m.text}
+                </AppText>
+              </View>
+            ))}
+          </Card>
           <Card style={{ gap: space.xs }}>
             <AppText variant="h6">Interaction states</AppText>
             <AppText variant="bodySmall" color="textSecondary">
@@ -127,19 +138,19 @@ export default function StyleGuide() {
         {/* BUTTONS */}
         <Section title="Buttons" caption="Radius 14 · min height 52 · Inter SemiBold 16.">
           <Card style={{ gap: space.sm }}>
-            <AppText variant="h6">Primary</AppText>
+            <AppText variant="h6">Primary: the main action</AppText>
             <Button label="Default" />
             <Button label="Pressed" forcePressed />
             <Button label="Disabled" disabled />
             <AppText variant="h6" style={{ marginTop: space.xs }}>
-              Secondary
+              Secondary: another option
             </AppText>
             <Button label="Default" variant="secondary" />
             <Button label="Pressed" variant="secondary" forcePressed />
+            <Button label="With icon" variant="secondary" icon="chatbubble-ellipses-outline" />
             <AppText variant="h6" style={{ marginTop: space.xs }}>
-              Outline and text
+              Text
             </AppText>
-            <Button label="Outline" variant="outline" icon="chatbubble-ellipses-outline" />
             <Button label="Text button" variant="ghost" />
             <View style={styles.note}>
               <Icon name="hand-left-outline" size={18} color={colors.textSecondary} />
@@ -221,7 +232,7 @@ export default function StyleGuide() {
             </View>
             <View style={styles.wrap}>
               <Badge label="Verified" icon="shield-checkmark-outline" />
-              <Badge label="Anxious dogs" tone="coral" />
+              <Badge label="Anxious dogs" />
               <Badge label="Confirmed" tone="success" />
               <Badge label="Pending" tone="warning" />
               <Badge label="Neutral" tone="neutral" />
@@ -237,7 +248,7 @@ export default function StyleGuide() {
               Supporting text sits in secondary color.
             </AppText>
           </Card>
-          <Button label="Open bottom sheet" variant="outline" icon="albums-outline" onPress={() => setSheet(true)} />
+          <Button label="Open bottom sheet" variant="secondary" icon="albums-outline" onPress={() => setSheet(true)} />
         </Section>
 
         {/* NAVIGATION */}
@@ -366,7 +377,15 @@ export default function StyleGuide() {
   );
 }
 
+const colorMeanings: { color: ColorName; text: string }[] = [
+  { color: 'primary', text: 'Coral: you can tap it. Solid is the main action, outlined is another option.' },
+  { color: 'sage', text: 'Green: good news, like verified, confirmed or a good match. Never a button.' },
+  { color: 'warning', text: 'Amber: good to know, like a trait that needs extra care.' },
+  { color: 'attentionTint', text: 'Yellow: something was different today, like a half-eaten dinner. Only in Stay updates, always with an icon or words.' },
+];
+
 const styles = StyleSheet.create({
+  meaningDot: { width: 16, height: 16, borderRadius: 8, marginTop: 2 },
   content: { padding: screenPadding, gap: space.xxl, paddingBottom: space.xxxl * 2 },
   row: { flexDirection: 'row', gap: space.sm },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },

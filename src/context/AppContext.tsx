@@ -24,7 +24,7 @@ type Booking = { sitterId: string; reference: string; careType: CareTypeId; date
 type AppState = {
   careType: CareTypeId;
   setCareType: (c: CareTypeId) => void;
-  /** Stay dates (days in December 2026). Default: Erin's weekend, Fri Dec 11 – Sun Dec 13. */
+  /** Stay dates (see data/trip.ts). Default: Erin's upcoming weekend trip. */
   dates: Dates;
   /** Picking dates also marks them as chosen. */
   setDates: (d: Dates) => void;
@@ -115,7 +115,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // Overnight care needs at least one night, so stretch a single-day range.
       setCareType: (c) => {
         setCareTypeState(c);
-        if (c !== 'day') setDatesState((d) => (d.end > d.start ? d : { start: d.start, end: Math.min(d.start + 1, 31) }));
+        if (c !== 'day') setDatesState((d) => (d.end > d.start ? d : { start: d.start, end: d.start + 1 }));
       },
       dates,
       setDates: (d) => {
