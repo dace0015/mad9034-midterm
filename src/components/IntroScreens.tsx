@@ -44,10 +44,10 @@ export function IntroScreens({ onDone }: { onDone: () => void }) {
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.root, { opacity: fade }]} pointerEvents="none">
       {phase === 'splash' ? (
-        <View style={styles.center} accessibilityLabel="PawConnect. Trusted care, close to home.">
+        <View style={styles.center} accessibilityLabel="PawConnect. Trusted care, matched to your pet.">
           <Logo variant="full" color="ivory" size={56} />
           <AppText variant="h5" style={styles.tagline}>
-            Trusted care, close to home.
+            Trusted care, matched to your pet.
           </AppText>
         </View>
       ) : (

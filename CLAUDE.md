@@ -120,7 +120,7 @@ Warm, calm, reassuring, plain. Sentence case. Short. E.g. "Find care for Milo", 
 
 Tab bar (Find care · Bookings · Messages · Profile) appears on main screens; flow screens push on top with a back button. *(Student decision, Dec 3 — "Airbnb style": the tab bar also stays on the browsing screens inside Find care (Care search, Results, Sitter search). From the sitter profile onward, the booking flow covers the tab bar so Erin can focus.)*
 
-1. **Splash** — full coral, ivory paw-pin logo + wordmark, tagline "Trusted care, close to home."
+1. **Splash** — full coral, ivory paw-pin logo + wordmark, tagline "Trusted care, matched to your pet." (student decision, Dec 9: was "close to home", but Erin can pick any sitter, not only nearby ones)
 2. **Loading** — same theme, gentle animated loading indicator (e.g. pulsing pin), ~1.5s, then Home.
 3. **Home (Find care tab)** — "Good evening, Erin" (time-based greeting), care-type cards (Sitter hosts · Sitter comes to you · Daytime care) as the only way into Care search, each preselecting its type, then Milo's card (photo, "Anxious around strangers"). *(Student decision, Dec 3: no "Where and when?" search card and no "Why PawConnect" row — Erin has already chosen PawConnect, and picking the care type comes first.)*
 4. **Care search** — care type pre-selected **Overnight · sitter hosts**; dates (Fri Dec 11 – Sun Dec 13, 2026, 2 nights) — tap to change them in a calendar sheet; area (Glebe, Ottawa — Erin's home) — tap to pick another Ottawa neighbourhood, and sitter distances update; **Milo's needs pre-filled** from his profile as editable chips: Anxious around strangers · Needs a calm home · Walks 7am and 6pm · Dinner at 5:30pm · No other dogs preferred. "Show sitters" button. (Tasks 1 & 2)
