@@ -57,7 +57,7 @@ export function IntroScreens({ onDone }: { onDone: () => void }) {
           </Animated.View>
           <Animated.View style={[styles.shadow, { transform: [{ scaleX: shadowScale }] }]} />
           <AppText variant="label" style={styles.loadingText}>
-            Finding care near you…
+            Finding the right care…
           </AppText>
         </View>
       )}
