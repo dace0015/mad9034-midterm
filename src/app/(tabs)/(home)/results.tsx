@@ -11,7 +11,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SitterCard } from '@/components/SitterCard';
 import { colors, screenPadding, space } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { byMatch, getCareType, getSitter, pet, sitters } from '@/data/mock';
+import { byMatch, getCareType, getSitter, matchFor, pet, sitters } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 
 type FilterKey = 'available' | 'near' | 'anxious';
@@ -67,13 +67,14 @@ export default function Results() {
         <AppText variant="caption" color="textSecondary">
           Sitters who fit {pet.name}&apos;s needs come first. Prices are the total for your stay, fees included.
         </AppText>
-        {list.map((s) => (
+        {list.map((s, i) => (
           <SitterCard
             key={s.id}
             sitter={s}
             onPress={() => router.push({ pathname: '/sitter/[id]', params: { id: s.id } })}
             compare={{ selected: comparing.includes(s.id), onToggle: () => toggleCompare(s.id) }}
             note={s.id === notFitId ? `You met ${s.firstName} · not a fit for ${pet.name}` : undefined}
+            bestFit={i === 0 && s.id !== notFitId && matchFor(s, petCare).all}
           />
         ))}
         {list.length === 0 && (

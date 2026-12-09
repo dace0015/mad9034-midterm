@@ -172,6 +172,15 @@ export default function SitterProfile() {
       </View>
 
       <BottomBar>
+        {/* Gentle heads-up, not a block: in testing, a sitter without this experience was picked on price alone (Dec 8). */}
+        {!s.anxiousDogExperience && (
+          <View style={styles.heads} accessibilityRole="text">
+            <Icon name="alert-circle-outline" size={18} color={colors.warning} />
+            <AppText variant="bodySmall" style={{ color: colors.warning, flex: 1 }}>
+              {s.firstName} hasn&apos;t cared for anxious dogs before. A meet-and-greet can help you decide.
+            </AppText>
+          </View>
+        )}
         {trip.datesChosen ? (
           <>
             <View style={styles.barRow}>
@@ -281,6 +290,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.coralTint,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  heads: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    backgroundColor: colors.warningTint,
+    borderRadius: radius.input,
+    paddingHorizontal: space.sm,
+    paddingVertical: space.xs,
+    marginBottom: space.sm,
   },
   barRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.xs, marginBottom: space.sm },
   barButtons: { flexDirection: 'row', gap: space.xs },

@@ -12,12 +12,15 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { IconRow, Section } from '@/components/Section';
 import { colors, radius, screenPadding, space, type } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
-import { defaultMeetMessage, getSitter, meetSlots } from '@/data/mock';
+import { defaultMeetMessage, getCareType, getSitter, meetSlots } from '@/data/mock';
+import { useTrip } from '@/hooks/useTrip';
 
 export default function MeetRequest() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSitter(id);
   const { requestMeet, careType, dates } = useApp();
+  const trip = useTrip();
+  const care = getCareType(careType);
   const [slot, setSlot] = useState<string | null>(null);
   const [message, setMessage] = useState(defaultMeetMessage(s.firstName, careType, dates));
 
@@ -33,12 +36,21 @@ export default function MeetRequest() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.ivory }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScreenHeader title="Meet-and-greet" />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Card style={styles.sitterRow}>
-          <Photo uri={s.photo} style={styles.avatar} />
-          <View style={{ flex: 1 }}>
-            <AppText variant="h5">Meet {s.firstName} before you book</AppText>
-            <AppText variant="bodySmall" color="textSecondary">
-              A free 30-minute visit so Milo can get comfortable.
+        <Card style={{ gap: space.sm }}>
+          <View style={styles.sitterRow}>
+            <Photo uri={s.photo} style={styles.avatar} />
+            <View style={{ flex: 1 }}>
+              <AppText variant="h5">Meet {s.firstName} before you book</AppText>
+              <AppText variant="bodySmall" color="textSecondary">
+                A free 30-minute visit so Milo can get comfortable.
+              </AppText>
+            </View>
+          </View>
+          {/* Reminder of the care Erin chose, so the visit is about the right stay (usability test, Dec 8). */}
+          <View style={styles.stay}>
+            <Icon name={care.id === 'day' ? 'sunny-outline' : 'moon-outline'} size={16} color={colors.textSecondary} />
+            <AppText variant="bodySmall" color="textSecondary" style={{ flex: 1 }}>
+              For: {care.label} · {trip.info.shortDates} · {trip.length}
             </AppText>
           </View>
         </Card>
@@ -103,6 +115,14 @@ const styles = StyleSheet.create({
   content: { padding: screenPadding, gap: space.xl, paddingBottom: space.xxxl },
   sitterRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   avatar: { width: 56, height: 56, borderRadius: 28 },
+  stay: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    paddingTop: space.sm,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
   slot: {
     flexDirection: 'row',
     alignItems: 'center',

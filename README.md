@@ -56,9 +56,9 @@ Rows that aren't built (such as Notifications) say "Coming soon".
 1. Wait for the **splash** and **loading** screens.
 2. **Home:** under "What kind of care?", tap **Sitter hosts**.
 3. **Care search:** see dates, area and Milo's needs (tap a chip to remove it, or add one). Tap **Dates** to pick different days in a calendar, or **Area** to search from another neighbourhood (Glebe, Erin's home, is the default). Prices and distances update everywhere. Tap **Show sitters**.
-4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Each card says how many of Milo's needs the sitter fits (Liam: "Fits 1 of 3 · 2 dogs live here"), and best matches come first. Tap **+ Compare** on two or three sitters, then **Compare** to see total price, fit, rating, distance and home side by side. Go back and tap **Sarah Mitchell**.
+4. **Results:** toggle **Within 5 km** and **Anxious-dog experience** — the list updates. Each card says how many of Milo's needs the sitter fits (Liam: "Fits 1 of 3 · 2 dogs live here"), and best matches come first, with a **Best fit for Milo** tag on the top sitter when they fit all his needs. Tap **+ Compare** on two or three sitters, then **Compare** to see total price, fit, rating, distance and home side by side. Go back and tap **Sarah Mitchell**.
 5. **Sitter profile:** scroll through **How Sarah fits Milo** (each of his needs, checked against her home and experience), experience, home, reviews and price breakdown. Tap **Request meet-and-greet**.
-6. **Meet-and-greet:** pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
+6. **Meet-and-greet:** a line under Sarah's card reminds you of the care type and dates. Pick a time, edit the message if you like, tap **Send request**. You land on the **Bookings** tab, where the request shows as *Requested*.
 7. **Sarah replies:** about 4 seconds later she confirms (simulated). A **1** badge appears on the Bookings tab (and on Messages, since Sarah also sent a message; opening her chat clears it) and the card is highlighted: "New · Sarah confirmed your meet-and-greet". Tap the card to open **Meeting details**, read the "Before you go" tips, then tap **Tell us how it went** (this stands in for coming back after the visit).
 8. **How did it go?:** choose **Good fit**, tap **Save**, then **Continue to booking**. (Choosing **Not a fit** instead suggests the next best match for Milo, Priya, and moves Sarah to the end of the results.)
 9. **Review and pay:** see "Meet-and-greet done", Milo's care plan (routine and needs), and the total ($142). Tap **Confirm booking**.
@@ -67,6 +67,18 @@ Rows that aren't built (such as Notifications) say "Coming soon".
 12. **Profile → Style guide** shows the full design system. **Profile → Test setup → Start Scenario 1** resets the flow.
 
 **Milo's profile:** tap Milo's card on Home (or **Profile → My pets**, or **Pet** in Care search). It shows his personality traits grouped by *Around people*, *Around other animals* and *At home*, plus his daily routine, how to help him settle, and health details. Tap **Edit** to change them: traits marked with an alert icon need extra care (like "Anxious around strangers"). After **Save changes**, those traits and his walk and dinner times become the needs pre-filled in Care search, his first extra-care trait becomes the badge on his cards, and the care plan in Review and pay follows. Try adding **Needs slow introductions**, then open Care search.
+
+**Sitters without anxious-dog experience:** open **Daniel Okafor** (turn off **Within 5 km** first). A note above the buttons says he hasn't cared for anxious dogs before and suggests a meet-and-greet. Erin can still book him.
+
+## Changes after usability testing
+
+Two people tested the app on Dec 8, 2026 (Assignment 7): a dog owner and a student. Three small changes came from what they did:
+
+| What happened | Change |
+|---|---|
+| The tester without a dog chose the cheapest sitter, who has no anxious-dog experience, without reading the profile. | A **Best fit for Milo** tag on the top result, and a note on profiles of sitters without anxious-dog experience. |
+| A tester wanted a reminder of the type of care on the meet-and-greet screen. | The meet-and-greet screen now shows the care type and dates. |
+| A tester found getting to messages after booking confusing. | No change yet. To watch in the next tests. |
 
 **Other care types:** on Home, the **Sitter comes to you** and **Daytime care** cards open the search with that type selected. Prices, stay length and booking details follow the choice. For example, daytime care with Sarah is $40/day × 3 days + $11 fee = **$131**, while Erin's overnight scenario is $65 × 2 nights + $12 fee = **$142**.
 
@@ -202,6 +214,11 @@ Taken in the iOS Simulator (iPhone 17) following each scenario from a fresh star
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/30-compare.png" width="220" alt="Compare sitters"><br><sub>Compare sitters</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/31-sitter-fit.png" width="220" alt="How Sarah fits Milo"><br><sub>How Sarah fits Milo</sub></td>
     <td align="center" valign="top" width="33%"><img src="assets/screenshots/07-profile-price.png" width="220" alt="Price for the stay"><br><sub>Price for the stay</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/screenshots/41-low-fit-note.png" width="220" alt="Note on a sitter without anxious-dog experience"><br><sub>Note on a sitter without anxious-dog experience</sub></td>
+    <td></td>
+    <td></td>
   </tr>
 </table>
 

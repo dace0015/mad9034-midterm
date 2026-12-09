@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius, shadow, space, touchTarget } from '@/constants/theme';
-import { Sitter } from '@/data/mock';
+import { pet, Sitter } from '@/data/mock';
 import { useTrip } from '@/hooks/useTrip';
 import { AppText } from './AppText';
 import { Badge } from './Badge';
@@ -17,9 +17,11 @@ type Props = {
   compare?: { selected: boolean; onToggle: () => void };
   /** Shown instead of the match line, e.g. after Erin marked this sitter "Not a fit". */
   note?: string;
+  /** Top of Results and fits all of Milo's needs. */
+  bestFit?: boolean;
 };
 
-export function SitterCard({ sitter, onPress, compare, note }: Props) {
+export function SitterCard({ sitter, onPress, compare, note, bestFit }: Props) {
   const trip = useTrip();
   const p = trip.price(sitter);
   const km = trip.distance(sitter);
@@ -32,6 +34,11 @@ export function SitterCard({ sitter, onPress, compare, note }: Props) {
       }`}>
       <View>
         <Photo uri={sitter.photo} style={styles.photo} />
+        {bestFit && (
+          <View style={styles.bestFit}>
+            <Badge label={`Best fit for ${pet.name}`} icon="heart-outline" />
+          </View>
+        )}
         {compare && (
           <Pressable
             onPress={compare.onToggle}
@@ -110,6 +117,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   rating: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   badges: { flexDirection: 'row', gap: space.xs, marginTop: space.xxs, flexWrap: 'wrap' },
+  bestFit: { position: 'absolute', top: space.sm, left: space.sm, minHeight: 34, justifyContent: 'center' },
   compareWrap: { position: 'absolute', top: space.xs, right: space.xs, minHeight: touchTarget, justifyContent: 'center' },
   compare: {
     flexDirection: 'row',
